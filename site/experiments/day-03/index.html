@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic and DSP · Redesigned Review</title>
+<style>
+:root{color-scheme:dark;--ink:#edfbff;--muted:#b7c9d3;--accent:#67e9cf;--edge:#415866;--surface:#122332;--base:#0a1722;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--base)}
+a{color:var(--accent);text-underline-offset:.22em}button,select,input{font:inherit}button,select{color:inherit;background:var(--surface);border:1px solid var(--edge);border-radius:.5rem;padding:.42rem .75rem}button{cursor:pointer}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:650}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}input[type=range]{width:100%;accent-color:var(--accent)}label{display:block;color:var(--muted)}output,.mono{font:600 1em ui-monospace,monospace;color:var(--accent)}
+header{border-bottom:1px solid var(--edge);background:var(--base)}.head{max-width:76rem;margin:auto;padding:.8rem 1rem;display:grid;grid-template-columns:auto 1fr auto;gap:.65rem;align-items:center}.logo{border:1px solid var(--accent);border-radius:.32rem;color:var(--accent);padding:.05rem .55rem;font-weight:750}.head a{white-space:nowrap}
+main{max-width:76rem;margin:auto;padding:1rem}.tabs{display:flex;gap:.42rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button{font-size:.85rem}.stage{border:1px solid var(--edge);border-radius:1rem;overflow:hidden;padding:clamp(.9rem,3vw,2.1rem);background:var(--decor)}h1{margin:0 0 .25rem;font-size:clamp(1.8rem,5.8vw,4.2rem);letter-spacing:-.055em;line-height:1.03}h2,h3{margin:.2rem 0 .35rem}p{margin:.45rem 0;color:var(--muted)}.intro{max-width:67ch;margin-bottom:1.1rem}.small{font-size:.82rem}.controls{display:flex;flex-wrap:wrap;gap:.42rem;margin:.65rem 0}.pair,.probe,.scope-grid,.rack,.workbench,.register-view,.dac-grid,.microcode{display:grid;gap:1rem;align-items:start;min-width:0}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.probe{grid-template-columns:minmax(12rem,.7fr) minmax(0,1.4fr)}.scope-grid{grid-template-columns:minmax(0,2fr) minmax(11rem,.65fr)}.meter,.panel,.chip,.instrument,.module{background:var(--surface);border:1px solid var(--edge);border-radius:.7rem;padding:.75rem;min-width:0}.big{display:block;color:var(--accent);font:700 clamp(1.4rem,5.5vw,3rem) ui-monospace,monospace;line-height:1.2;overflow-wrap:anywhere}.rail{height:.5rem;border-radius:1rem;background:linear-gradient(90deg,var(--accent),transparent);margin:.8rem 0;opacity:.8}.gridbits,.banks,.bench-steps,.facts,.samples,.choices{display:flex;flex-wrap:wrap;gap:.5rem}.facts>*{flex:1 1 7rem}.facts strong{display:block;color:var(--accent);font:700 1.07rem ui-monospace,monospace}
+svg.graph{width:100%;height:auto;display:block;border:1px solid var(--edge);border-radius:.65rem;background:#101a27}.graph text{fill:#c8d6df;font:15px system-ui,sans-serif}.graph .grid{stroke:#354558}.graph .axis{stroke:#8194a5}.graph polyline{fill:none;stroke-width:3}.graph .dot{stroke:#111827;stroke-width:2}.graph .cursor{stroke:#e8f4fa;stroke-width:1.5;stroke-dasharray:4 5}.graph .marker{stroke:#e8f4fa;stroke-width:1.5;stroke-dasharray:5 5}
+.junction{display:grid;grid-template-columns:1fr .45fr 1fr;min-height:5.5rem;margin:.6rem 0;align-items:stretch}.junction span{display:grid;place-items:center;font-weight:700}.junction .p{background:#74364d}.junction .n{background:#125d71}.junction .barrier{background:repeating-linear-gradient(135deg,#624a30 0 6px,#3b3043 6px 12px);border-inline:1px dashed #ebc384;transition:opacity .2s}
+.regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.65rem}.regions div{border-top:2px solid var(--edge);padding:.4rem}.regions .active{border-color:var(--accent);color:var(--accent)}
+.sizing{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(11rem,.6fr);gap:1rem}.weights{display:grid;gap:.65rem}.weight{display:grid;grid-template-columns:4rem 1fr;gap:.4rem;align-items:center}.weight i{display:block;height:1.25rem;background:var(--accent);border-radius:.25rem}.legend{font-size:.88rem;color:var(--muted)}
+.scope{background:repeating-linear-gradient(0deg,#071d28 0 22px,#102a36 23px 24px);padding:.55rem;border-radius:.7rem}.scope .graph{background:transparent}.data-links{font-size:.85rem;margin-top:.6rem}
+.dac-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:.9rem 0;gap:.15rem}.ladder div{text-align:center;position:relative;min-width:0}.ladder div::before{content:'';display:block;height:2rem;width:2px;margin:auto;background:var(--accent)}.ladder div::after{content:'';position:absolute;top:0;width:100%;height:2px;background:var(--accent);left:50%}.ladder div:last-child::after{display:none}.ladder button{width:100%;padding:.35rem .05rem}.ladder small{display:block;color:var(--muted)}
+.rack{grid-template-columns:minmax(0,1.45fr) minmax(11rem,.55fr)}.ledger{border-left:2px solid var(--edge);padding-left:.7rem;min-height:12rem}.ledger ol{padding-left:1.35rem}.ledger li{padding:.12rem 0}.ledger b{color:var(--accent)}
+.bench-steps{align-items:center;justify-content:space-between}.bench-steps .chip{flex:1 1 6rem}.bus{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.3rem 0}.bus span{display:block;text-align:center;border:1px solid var(--edge);border-radius:.35rem;padding:.35rem;font:700 1.4rem monospace}.bus span.on{background:var(--accent);color:#111827}.arithmetic{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.45rem}.arrow{color:var(--accent);font-weight:800}
+.tape{position:relative;height:1.3rem;margin:1.25rem .35rem .65rem;border:1px solid var(--edge);border-radius:1rem;background:linear-gradient(90deg,#40506c 0%,#162233 50%,#4c3970 100%)}.tape i{position:absolute;top:-.3rem;height:1.9rem;width:4px;background:#fff0bd;transform:translateX(-50%)}.scale{display:flex;justify-content:space-between;font:600 .85rem ui-monospace,monospace}
+.taps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.taps div{border:1px solid var(--edge);border-radius:.5rem;padding:.5rem;text-align:center}.taps strong{display:block;color:var(--accent);font-size:1.4rem}.samples button{font-variant-numeric:tabular-nums;font-size:.82rem}.notes{font-size:.8rem;margin-top:1rem;overflow-wrap:anywhere}
+@media(max-width:720px){.pair,.probe,.scope-grid,.sizing,.dac-grid,.rack{grid-template-columns:minmax(0,1fr)}.arithmetic{grid-template-columns:minmax(0,1fr);gap:.3rem}.arithmetic>.arrow{display:none}.regions{font-size:.82rem}.head{font-size:.87rem}.stage{padding:.82rem}.tabs button{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="head"><span class="logo" aria-hidden="true">T</span><strong id="brand">Arithmetic and DSP · Redesigned Review</strong><a id="source">Source ↗</a></div></header>
+<main><nav id="tabs" class="tabs" aria-label="Experiments"></nav><div id="stage"></div></main>
+<script>
+const DAY = "digital";
+const DATA = [];
+const $=id=>document.getElementById(id);
+const PALETTE=['#65e4d0','#ffbc80','#d4a8ff'];
+const fmt=(n,p=2)=>Number(n.toFixed(p)).toString();
+const plain=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const setups={
+ diode:['#50e9d5','#0b151d','#14313a','radial-gradient(ellipse at 11% 5%,#274251,transparent 58%),#101e2a'],
+ nmos:['#f8bf78','#18130f','#332619','repeating-linear-gradient(0deg,#21180f 0 30px,#261d14 31px 32px)'],
+ sizing:['#c6a8ff','#181322','#2b203b','linear-gradient(120deg,#2e1d49,#161425 65%)'],
+ delay:['#6fe0ff','#081820','#102c38','radial-gradient(ellipse at 80% 10%,#114259,transparent 60%),#081a26'],
+ dac:['#ffd999','#1c150d','#34281d','linear-gradient(135deg,#49311d,#221a19 65%)'],
+ sar:['#ff9cba','#211722','#352339','radial-gradient(ellipse at 98% 40%,#432536,transparent 55%),#251826'],
+ alu:['#86ebce','#0b1a1d','#163239','radial-gradient(ellipse at 50% 5%,#204341,transparent 75%),#13272d'],
+ mac:['#d6bbff','#20182c','#352447','linear-gradient(120deg,#49355c,#261d37 60%)'],
+ fir:['#ffcf82','#201a14','#392b20','repeating-linear-gradient(125deg,#2b211a 0 52px,#302419 53px 54px)']
+};
+const state={};
+const projects=DAY==='semiconductor'?[
+ ['diode','Diode junction','Diode I–V vs temperature','diode-iv-sweep'],
+ ['nmos','NMOS bias map','NMOS output characteristics','mosfet-curve-tracer'],
+ ['sizing','CMOS sizing','Where does the inverter switch?','cmos-inverter'],
+ ['delay','Delay scope','CMOS propagation delay','cmos-inverter'],
+ ['dac','R–2R patch board','R–2R DAC branch mismatch','r2r-ladder-dac'],
+ ['sar','SAR decision register','SAR ADC linearity','sar-adc-linearity']
+]:[
+ ['alu','ALU bit bench','Signed ALU overflow','4-bit-alu'],
+ ['mac','MAC quantizer','Fixed-point MAC quantization','fixed-point-mac'],
+ ['fir','FIR delay line','Fixed-point FIR error','3-tap-fir-filter']
+];
+const defaults={diode:{mode:1,pos:110},nmos:{mode:2,pos:45},sizing:{mode:1,pos:90},delay:{mode:1,pos:12},dac:{mode:1,pos:8},sar:{mode:0,pos:128,step:0},alu:{a:7,b:1,sub:0},mac:{value:24},fir:{mode:0,pos:3}};
+for(const key in defaults) state[key]={...defaults[key]};
+let current=0;
+const button=(label,action,value,active=false,disabled=false)=>'<button type="button" data-act="'+action+'" data-value="'+value+'" aria-pressed="'+active+'"'+(disabled?' disabled':'')+'>'+plain(label)+'</button>';
+const controls=(names,action,active)=>'<div class="controls">'+names.map((x,i)=>button(x,action,i,i===active)).join('')+'</div>';
+const range=(label,action,max,val,min=0)=>'<label>'+plain(label)+'<input type="range" data-act="'+action+'" min="'+min+'" max="'+max+'" value="'+val+'"></label>';
+const tiles=(rows)=>'<div class="facts">'+rows.map(([k,v])=>'<div class="panel"><span class="small">'+plain(k)+'</span><strong>'+plain(v)+'</strong></div>').join('')+'</div>';
+const node=(key,label,value)=>'<div class="chip"><span class="small">'+plain(label)+'</span><strong class="big">'+plain(value)+'</strong></div>';
+const polylines=(points,i=1)=>points.map(p=>[p[0],p[i]]);
+function plot(series,{xlabel='',ylabel='',markers=[],dots=[],guide=null,transform=null,inverse=null,style='line',label='Data plot',bounds=null}={}){
+ const pts=series.flatMap(s=>s.points), rawX=pts.map(p=>p[0]), rawY=pts.map(p=>p[1]);
+ let x0=bounds?.[0]??Math.min(...rawX), x1=bounds?.[1]??Math.max(...rawX), y0=bounds?.[2]??Math.min(0,...rawY), y1=bounds?.[3]??Math.max(0,...rawY);
+ if(x0===x1)x1++;if(y0===y1)y1++;
+ const map=transform??(v=>v),unmap=inverse??(v=>v);const a=map(y0),b=map(y1);
+ const x=v=>74+461*(v-x0)/(x1-x0),y=v=>247-211*(map(v)-a)/(b-a);
+ const scalar=n=>Math.abs(n)>0&&(Math.abs(n)<.01||Math.abs(n)>=1000)?n.toExponential(1):fmt(n,2);
+ let body='';
+ for(let i=0;i<=4;i++){
+  const xv=x0+(x1-x0)*i/4, yv=unmap(a+(b-a)*i/4);
+  body+='<path class="grid" d="M'+x(xv)+' 36V247M74 '+y(yv)+'H535"/><text x="'+x(xv)+'" y="269" text-anchor="middle">'+scalar(xv)+'</text><text x="66" y="'+(y(yv)+5)+'" text-anchor="end">'+scalar(yv)+'</text>';
+ }
+ if(guide)body+='<path class="marker" d="M'+x(guide[0][0])+' '+y(guide[0][1])+' L'+x(guide[1][0])+' '+y(guide[1][1])+'"/>';
+ for(const s of series){
+  const points=style==='step'?s.points.flatMap((p,i)=>i?[[p[0],s.points[i-1][1]],p]:[p]):s.points;
+  body+='<polyline style="stroke:'+s.color+';opacity:'+(s.opacity??1)+'" points="'+points.map(p=>fmt(x(p[0]),3)+','+fmt(y(p[1]),3)).join(' ')+'"/>';
+ }
+ for(const xx of markers)body+='<path class="cursor" d="M'+x(xx)+' 36V247"/>';
+ for(const [xx,yy,c] of dots)body+='<circle class="dot" cx="'+x(xx)+'" cy="'+y(yy)+'" r="5" fill="'+c+'"/>';
+ return '<svg class="graph" viewBox="0 0 554 305" role="img" aria-label="'+plain(label)+'">'+body+'<text x="305" y="292" text-anchor="middle">'+plain(xlabel)+'</text><text x="19" y="140" text-anchor="middle" transform="rotate(-90 19 140)">'+plain(ylabel)+'</text></svg>';
+}
+const scenarios=(x)=>x.scenarios.map(s=>s.name);
+const annotation=(s)=>'<p class="notes">'+plain(s)+'</p>';
+const numeric=(n)=>Math.abs(n)<.01&&n!==0?n.toExponential(2):fmt(n,3);
+function diode(){
+ const s=state.diode,d=DATA[0],live=d.scenarios[s.mode],p=live.points[s.pos];
+ return '<div class="probe"><div class="meter"><h2>Bias probe</h2><output class="big">'+fmt(p[0],2)+' V</output>'+range('Input bias','pos',120,s.pos)+controls(scenarios(d),'mode',s.mode)+'<div class="junction"><span class="p">P</span><span class="barrier" style="opacity:'+Math.max(.25,1-Math.max(0,p[0]))+'"></span><span class="n">N</span></div><p class="small">'+(p[0]<0?'Reverse bias':p[0]>0?'Forward bias':'Zero bias')+'</p><output class="big">'+numeric(p[1])+' µA</output></div><div>'+plot(d.scenarios.map((c,i)=>({points:c.points,color:PALETTE[i],opacity:i===s.mode?1:.35})),{xlabel:'Diode voltage (V)',ylabel:'Current (µA, signed-log scale)',transform:Math.asinh,inverse:Math.sinh,markers:[p[0]],dots:[[p[0],p[1],PALETTE[s.mode]]],label:'Diode sweeps at three temperatures'})+annotation('Shockley model with a temperature-dependent saturation current. The P–N cross-section is schematic. No breakdown or series resistance.')+'</div></div>';
+}
+function nmos(){
+ const s=state.nmos,d=DATA[1],bias=[.4,.8,1.2][s.mode],p=d.scenarios[s.mode].points[s.pos],boundary=Math.max(0,bias-.45);
+ const region=bias<=.45?0:p[0]<boundary?1:2;
+ return controls(scenarios(d),'mode',s.mode)+'<div>'+plot(d.scenarios.map((c,i)=>({points:c.points,color:PALETTE[i],opacity:i===s.mode?1:.27})),{xlabel:'Drain voltage VDS (V)',ylabel:'Drain current (µA)',markers:[p[0]],dots:[[p[0],p[1],PALETTE[s.mode]]],label:'NMOS output bias map'})+'</div><div class="regions">'+['Cutoff','Linear','Saturation'].map((r,i)=>'<div class="'+(i===region?'active':'')+'">'+r+'</div>').join('')+'</div><div class="pair"><div>'+range('Move the drain-bias cursor','pos',90,s.pos)+'</div>'+tiles([['VDS',fmt(p[0],2)+' V'],['ID',numeric(p[1])+' µA'],['VGS − VT',fmt(bias-.45,2)+' V']])+'</div>'+annotation('Level-1 model. The region boundary uses VDS = VGS − VT and is a model approximation.');
+}
+function sizing(){
+ const s=state.sizing,d=DATA[2],live=d.scenarios[s.mode],p=live.points[s.pos],k=[1,2,4][s.mode];
+ const series=d.scenarios.map((c,i)=>({points:c.points,color:PALETTE[i],opacity:i===s.mode?1:.3}));
+ return '<div class="sizing"><div>'+plot(series,{xlabel:'Vin (V)',ylabel:'Vout (V)',guide:[[0,0],[1.8,1.8]],dots:[[p[0],p[1],PALETTE[s.mode]],[live.columns.trip_V,live.columns.trip_V,'#ffffff']],bounds:[0,1.8,0,1.8],label:'Inverter sizing overlay with Vin equals Vout reference'})+range('Move Vin cursor','pos',180,s.pos)+'</div><div class="instrument"><h2>Transistor widths</h2>'+controls(['1 : 1','2 : 1','4 : 1'],'mode',s.mode)+'<div class="weights"><div class="weight">NMOS <i style="width:25%"></i></div><div class="weight">PMOS <i style="width:'+k*25+'%"></i></div></div><p class="legend">White marker = Vin = Vout</p><output class="big">'+fmt(live.columns.trip_V,3)+' V</output><p>At Vin '+fmt(p[0],2)+' V, Vout = '+fmt(p[1],3)+' V.</p></div></div>'+annotation('Level-1 DC calculation. Bars compare relative widths, and the plot overlays three PMOS/NMOS ratios.');
+}
+function delay(){
+ const s=state.delay,d=DATA[3],c=d.scenarios[s.mode],p=c.points[s.pos];
+ return '<div class="scope-grid"><div class="scope">'+plot([{points:polylines(c.points,1),color:'#74e7ff'},{points:polylines(c.points,2),color:'#ffbf78'}],{xlabel:'Time after input edge (ns)',ylabel:'Output voltage (V)',guide:[[0,.9],[2,.9]],markers:[p[0]],dots:[[p[0],p[1],'#74e7ff'],[p[0],p[2],'#ffbf78']],label:'Two-channel RC scope'})+range('Time cursor','pos',120,s.pos)+'</div><div class="instrument"><h2>Trigger panel</h2>'+controls(['10 fF','30 fF','90 fF'],'mode',s.mode)+'<p class="mono">'+fmt(p[0]*1000,1)+' ps</p><p>Rise '+fmt(p[1],3)+' V · Fall '+fmt(p[2],3)+' V</p>'+tiles([['tPLH',fmt(c.columns.tpLH_ps,1)+' ps'],['tPHL',fmt(c.columns.tpHL_ps,1)+' ps']])+'</div></div><p class="data-links"><a href="https://thinh-2149.github.io/semiconductor-labs/experiments/data/cmos-delay.csv">Independent ngspice measurements (CSV) ↗</a></p>'+annotation('The scope overlays first-order RC estimates. The dashed reference shows the 50% threshold. The CSV contains separate transistor-level ngspice measurements.');
+}
+function dac(){
+ const s=state.dac,d=DATA[4],c=d.scenarios[s.mode],p=c.points[s.pos],ideal=d.scenarios[1].points[s.pos][1];
+ const buttons=[8,4,2,1].map((b,i)=>'<div><small>'+(i===0?'MSB':'Bit '+(3-i))+'</small>'+button((s.pos&b)?'1':'0','bit',b,Boolean(s.pos&b))+'</div>').join('');
+ return '<div class="dac-grid"><div class="instrument"><h2>Resistor ladder</h2><p>Select a bit to drive its branch high or low.</p><div class="ladder">'+buttons+'</div>'+controls(['MSB −10%','Nominal','MSB +10%'],'mode',s.mode)+tiles([['Code',s.pos],['Output',fmt(p[1],3)+' V'],['Error vs nominal',fmt((p[1]-ideal)*1000,2)+' mV'],['Code 7→8 step',fmt(c.columns.midscaleStep_V*1000,2)+' mV']])+'</div><div>'+plot([{points:d.scenarios[1].points,color:'#7ea9c2',opacity:.5},{points:c.points,color:'#ffd999'}],{xlabel:'Digital code',ylabel:'Output (V)',style:'step',dots:[[p[0],p[1],'#ffd999']],label:'DAC transfer against the nominal ladder'})+'</div></div>'+annotation('Nodal calculation for an unloaded 4-bit ladder with a 1.6 V reference. Only the MSB branch resistance varies.');
+}
+function sarTrace(code,mode){
+ let accepted=0;const decisions=[];const offset=mode===1?2:0,weight=mode===2?6:0;
+ for(let mask=128;mask>0;mask>>=1){const candidate=accepted|mask;const threshold=candidate+(candidate&128?weight:0)+offset;const keep=threshold<=code;if(keep)accepted=candidate;decisions.push({mask,candidate,threshold,keep,accepted});}
+ return decisions;
+}
+function sar(){
+ const s=state.sar,d=DATA[5],c=d.scenarios[s.mode],p=c.points[s.pos],trace=sarTrace(s.pos,s.mode);
+ const accepted=s.step?trace[s.step-1].accepted:0;
+ return '<div class="rack"><div><div class="register-view"><div class="instrument"><h2>Successive approximation register</h2>'+controls(['Ideal','+2 LSB offset','+6 LSB MSB weight'],'mode',s.mode)+range('Input in ideal LSB','pos',255,s.pos)+'<p>Input = '+s.pos+' LSB</p>'+bits(accepted,8)+'<div class="controls">'+button('Reset','step',0)+button('Previous bit','step',Math.max(0,s.step-1),false,s.step===0)+button('Next bit','step',Math.min(8,s.step+1),false,s.step===8)+button('Run all bits','step',8,false,s.step===8)+'</div></div>'+plot([{points:c.points,color:'#ff9cba'}],{xlabel:'Input (ideal LSB)',ylabel:'Final code error (LSB)',style:'step',markers:[s.pos],dots:[[s.pos,p[1],'#ff9cba']],label:'Final conversion error over all codes'})+'</div></div><aside class="ledger"><h2>Comparator log</h2><p>'+s.step+' of 8 bit trials</p><ol>'+trace.slice(0,s.step).map(t=>'<li>Bit '+Math.log2(t.mask)+': '+t.candidate+' · threshold '+t.threshold+' · <b>'+(t.keep?'keep':'reject')+'</b></li>').join('')+'</ol><p>Final model code: '+(p[0]+p[1])+'</p></aside></div>'+annotation('Behavioral 8-bit SAR with an ideal comparator. Offset and the MSB error shift the trial threshold.');
+}
+function bits(x,count=4){let h='<div class="bus" style="grid-template-columns:repeat('+count+',minmax(0,1fr))" aria-label="Binary value">';for(let b=count-1;b>=0;b--){const set=(x>>b)&1;h+='<span class="'+(set?'on':'')+'">'+set+'</span>';}return h+'</div>';}
+const signed4=n=>n<8?n:n-16;
+function aluResult(a,b,sub){
+ const full=a+(sub?(b^15)+1:b),y=full&15,exact=signed4(a)+(sub?-signed4(b):signed4(b));
+ const overflow=sub?((a^b)&(a^y)&8)!==0:((~(a^b))&(a^y)&8)!==0;
+ return {y,exact,overflow,carry:!sub&&full>15,borrow:sub&&full<=15};
+}
+function alu(){
+ const s=state.alu,r=aluResult(s.a,s.b,s.sub);
+ return controls(['Positive overflow','Negative overflow','Carry without overflow'],'preset',-1)+
+ '<div class="arithmetic"><div class="module"><h2>Operand A</h2>'+bits(s.a)+range('A = '+signed4(s.a),'a',15,s.a)+'</div><div class="arrow">'+(s.sub?'−':'+')+'</div><div class="module"><h2>Operand B</h2>'+bits(s.b)+range('B = '+signed4(s.b),'b',15,s.b)+'</div><div class="arrow">→</div><div class="module"><h2>Wrapped word</h2>'+bits(r.y)+'<output>'+signed4(r.y)+'</output></div></div>'+controls(['Add','Subtract'],'sub',s.sub)+tiles([['Exact signed result',r.exact],['Overflow',r.overflow?'Set':'Clear'],['Carry',Number(r.carry)],['Borrow',Number(r.borrow)]])+annotation('Two’s-complement reference model. GitHub links to RTL and the baseline exhaustive testbench. Carry and borrow are shown separately.');
+}
+function quantize(n,nearest){const raw=nearest?Math.sign(n)*Math.floor((Math.abs(n)+8)/16):Math.trunc(n/16);return {raw,out:Math.min(127,Math.max(-128,raw))};}
+function mac(){
+ const n=state.mac.value,a=quantize(n,false),b=quantize(n,true),fraction=n/16;
+ const dial=fmt((b.out+128)/255*100);
+ return '<div class="instrument"><h2>Accumulator scrubber</h2><output class="big">'+n+'</output>'+range('Signed accumulator','value',2304,n,-2304)+controls(['+1.5 boundary','−1.5 boundary','Positive clipping','Negative clipping'],'preset',-1)+'</div><div class="bench-steps">'+node('input','Divide by 16',fmt(fraction,4))+'<span class="arrow">→</span>'+node('trunc','Truncate',a.raw)+'<span class="arrow">/</span>'+node('nearest','Round to nearest',b.raw)+'<span class="arrow">→</span>'+node('clip','Clamp nearest',b.out)+'</div><div class="tape" aria-label="Signed output rail"><i style="left:'+dial+'%"></i></div><div class="scale"><span>−128</span><span>0</span><span>127</span></div>'+tiles([['Clamped truncate',a.out],['Truncate error',fmt(a.out-fraction,4)+' LSB'],['Nearest error',fmt(b.out-fraction,4)+' LSB']])+annotation('Reference calculation for proposed nearest rounding with ties away from zero. The existing RTL implements truncation and signed saturation.');
+}
+const SIGNALS=[[2,0,0,0,0,0],[0,1,0,1,0,1,0,1],[0,255,255,255,255,255]];
+function firRows(signal){return signal.map((v,i)=>{const incoming=[v,signal[i-1]??0,signal[i-2]??0];const sum=incoming.reduce((a,b)=>a+b,0);return {incoming,sum,ideal:sum/3,floor:Math.floor(sum/3),nearest:Math.floor((sum+1)/3)};});}
+function fir(){
+ const s=state.fir,rs=firRows(SIGNALS[s.mode]),p=rs[s.pos];
+ return controls(['Impulse','Alternating','Full-scale step'],'mode',s.mode)+'<div class="taps">'+p.incoming.map((v,i)=>'<div><span class="small">x[n'+(i?'−'+i:'')+']</span><strong>'+v+'</strong></div>').join('')+'</div><div class="controls samples">'+rs.map((r,i)=>button('Cycle '+(i+1)+' · '+r.incoming[0],'pos',i,i===s.pos)).join('')+'</div>'+plot([{points:rs.map((r,i)=>[i+1,r.floor-r.ideal]),color:'#ffcf82'},{points:rs.map((r,i)=>[i+1,r.nearest-r.ideal]),color:'#90f1dc'}],{xlabel:'Sample cycle',ylabel:'Quantization error (LSB)',markers:[s.pos+1],bounds:[1,rs.length,-.7,.4],label:'Quantization error across the delay line'})+tiles([['Tap sum',p.sum],['Exact average',fmt(p.ideal,3)],['Floor',p.floor],['Nearest',p.nearest]])+annotation('Amber = current floor behavior. Green = proposed nearest-integer behavior. The delay registers start at zero.');
+}
+const views={diode,nmos,sizing,delay,dac,sar,alu,mac,fir};
+const focusSelector=(a,v)=>'button[data-act="'+a+'"][data-value="'+v+'"]:not(:disabled),input[data-act="'+a+'"]';
+function change(action,value){
+ const key=projects[current][0],s=state[key];
+ if(action==='tab')current=value;
+ else if(action==='bit')s.pos^=value;
+ else if(action==='preset'&&key==='alu'){[s.a,s.b,s.sub]=[[7,1,0],[8,1,1],[15,1,0]][value];}
+ else if(action==='preset'&&key==='mac')s.value=[24,-24,2040,-2072][value];
+ else{s[action]=value;if(key==='sar'&&(action==='mode'||action==='pos'))s.step=0;if(key==='fir'&&action==='mode')s.pos=0;}
+ render();
+ if(typeof document.querySelector==='function')document.querySelector(focusSelector(action,value))?.focus({preventScroll:true});
+}
+function render(){
+ const [key,short,title,slug]=projects[current],theme=setups[key];
+ ['--accent','--base','--surface','--decor'].forEach((name,i)=>document.documentElement.style.setProperty(name,theme[i]));
+ $('brand').textContent=short;
+ const repo=DAY==='semiconductor'?'semiconductor-labs':'digital-design-labs';
+ $('source').href='https://github.com/Thinh-2149/'+repo+'/tree/main/labs/'+slug;
+ $('tabs').innerHTML=projects.map(([,name],i)=>button(name,'tab',i,i===current)).join('');
+ $('stage').innerHTML='<article class="stage"><h1>'+plain(title)+'</h1>'+views[key]()+'</article>';
+}
+function install(){
+ document.addEventListener('click',e=>{const hit=e.target.closest('button[data-act]');if(hit)change(hit.dataset.act,Number(hit.dataset.value));});
+ document.addEventListener('change',e=>{if(e.target.matches('input[data-act]'))change(e.target.dataset.act,Number(e.target.value));});
+ render();
+}
+if(typeof document!=='undefined')install();
+
+
+</script>
+</body>
+</html>

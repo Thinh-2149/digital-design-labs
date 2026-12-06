@@ -41,3 +41,6 @@ for lab in labs/*/; do
     cp -a dist/. "$root/_site/labs/$slug/"
   ) | tee "$out/verification.log"
 done
+mkdir -p _site/experiments/day-03
+cp site/experiments/day-03/index.html _site/experiments/day-03/index.html
+node scripts/check-day-03.cjs > build/verification/day-03-model-checks.log
