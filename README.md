@@ -4,6 +4,8 @@ A consolidated collection of reproducible SystemVerilog experiments. The first b
 
 [Lab portal](https://thinh-2149.github.io/digital-design-labs/) · [Verification](../../actions/workflows/verify.yml) · [Consolidation tracker](https://github.com/Thinh-2149/semiconductor-labs/issues/2)
 
+[Day 3 interactive experiments](https://thinh-2149.github.io/digital-design-labs/experiments/day-03/) cover signed overflow, MAC quantization and FIR error. These design experiments show reference-model results and link to the existing RTL implementations.
+
 | Lab | RTL and testbench | Interactive demo |
 | --- | --- | --- |
 | 4-Bit ALU Signal Lab | [Source](labs/4-bit-alu) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-alu/) |
