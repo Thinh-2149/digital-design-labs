@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+mkdir -p _site/labs build/verification
+cp site/index.html _site/index.html
+touch _site/.nojekyll
+
+for lab in labs/*/; do
+  slug="$(basename "$lab")"
+  out="$root/build/verification/$slug"
+  mkdir -p "$out" "_site/labs/$slug"
+  (
+    cd "$lab"
+    case "$slug" in
+      4-bit-alu)
+        mkdir -p checks dist
+        iverilog -g2012 -s alu4_tb -o checks/alu-test rtl/alu4.sv tb/alu4_tb.sv
+        iverilog -g2012 -s presets_tb -o checks/presets-test rtl/alu4.sv tb/presets_tb.sv
+        (cd checks && vvp alu-test && vvp presets-test)
+        yosys -s scripts/synth.ys | tee "$out/synthesis.log"
+        node scripts/build-preview.cjs --public dist/index.html
+        cp checks/vectors.csv checks/presets.vcd "$out/"
+        ;;
+      four-lane-sorter)
+        bash verify.sh
+        cp build/trace.vcd build/synthesis.log build/simulation.log "$out/"
+        ;;
+      *)
+        iverilog -g2012 -s test -o simulation rtl.sv test.sv
+        vvp simulation
+        yosys -p 'read_verilog -sv rtl.sv; synth -top circuit; check -assert; stat' | tee "$out/synthesis.log"
+        node build.cjs
+        for artifact in trace.vcd trace.tsv trace.json vectors.hex; do
+          if [[ -f "$artifact" ]]; then cp "$artifact" "$out/"; fi
+        done
+        ;;
+    esac
+    test -s dist/index.html
+    cp -a dist/. "$root/_site/labs/$slug/"
+  ) | tee "$out/verification.log"
+done

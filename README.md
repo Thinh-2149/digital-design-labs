@@ -1,7 +1,17 @@
 # Digital Design Labs
 
-SystemVerilog experiments in digital logic, computer architecture, interfaces, clock-domain crossing and design verification.
+A consolidated collection of reproducible SystemVerilog experiments. The first batch covers arithmetic and digital signal processing.
 
-The first imports will include arithmetic, DSP and control labs. Each verified lab will appear here with a source directory, testbench, reproducible commands and results.
+[Lab portal](https://thinh-2149.github.io/digital-design-labs/) · [Verification](../../actions/workflows/verify.yml) · [Consolidation tracker](https://github.com/Thinh-2149/semiconductor-labs/issues/2)
 
-[Semiconductor Labs](https://github.com/Thinh-2149/semiconductor-labs) · [Portfolio](https://github.com/Thinh-2149) · [Consolidation tracker](https://github.com/Thinh-2149/semiconductor-labs/issues/2)
+| Lab | RTL and testbench | Interactive demo |
+| --- | --- | --- |
+| 4-Bit ALU Signal Lab | [Source](labs/4-bit-alu) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-alu/) |
+| 8-Bit Binary-to-BCD Converter | [Source](labs/binary-to-bcd-converter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/binary-to-bcd-converter/) |
+| 4-Bit Unsigned Array Multiplier | [Source](labs/4-bit-array-multiplier) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-array-multiplier/) |
+| 8-Bit Unsigned Restoring Divider | [Source](labs/8-bit-restoring-divider) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/8-bit-restoring-divider/) |
+| 3-Tap Moving-Average FIR Filter | [Source](labs/3-tap-fir-filter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/3-tap-fir-filter/) |
+| Fixed-Point MAC | [Source](labs/fixed-point-mac) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/fixed-point-mac/) |
+| Four-Lane Sorting Network | [Source](labs/four-lane-sorter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/four-lane-sorter/) |
+
+GitHub Actions builds the demos from simulation data. Each lab's SOURCE.md records the original repository and imported commit.

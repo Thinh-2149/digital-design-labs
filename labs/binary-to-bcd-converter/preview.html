@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8-Bit Binary-to-BCD Converter</title><style>:root{--accent:#8ee8ca}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--bg:#0b171d;--panel:#14272f;--border:#36505a;--text:#eef7f7;--soft:#b0c5cc}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 80% 0,#20414a,transparent 58%),var(--bg);min-height:100vh}
+header,main,footer{width:min(100% - 2rem,70rem);margin:auto}header{padding:1rem 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+a{color:var(--accent);text-underline-offset:.2em}h1,h2,p{margin:0}h1{font-size:clamp(2.25rem,6.2vw,4.75rem);max-width:18ch;line-height:1.02;letter-spacing:-.06em;margin:.4rem 0 .85rem}h2{font-size:1rem}p,label{color:var(--soft)}
+.hero{padding:2.6rem 0 1.7rem}.kicker{font: .85rem Consolas,monospace;color:var(--accent)}.bench{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,2.1fr);gap:1rem;align-items:start}.panel{background:var(--panel);border:1px solid var(--border);border-radius:.8rem;padding:clamp(.8rem,2.5vw,1.3rem);min-width:0}
+.stack{display:grid;gap:.75rem}.row{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.readout{font:700 clamp(1.25rem,4vw,2.5rem) Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}
+button,input,select{font:inherit}button,input[type=number],select{padding:.42rem .6rem;min-height:2.65rem;color:var(--text);background:#0e2028;border:1px solid var(--border);border-radius:.42rem}button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary,button[aria-pressed=true]{background:var(--accent);color:#17262a;border-color:var(--accent);font-weight:700}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input[type=range]{width:100%;accent-color:var(--accent)}input[type=number]{width:100%}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}.cells button{padding:.25rem .15rem;font: .92rem Consolas,monospace;min-width:0}.cell{background:#0f222a;border:1px solid var(--border);padding:.36rem .4rem;border-radius:.4rem;color:var(--soft);font: .89rem Consolas,monospace;min-width:0;overflow-wrap:anywhere}.lit{border-color:var(--accent);color:var(--accent)}.digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.digits .cell{display:grid;gap:.3rem}.digits b{font-size:1.52rem;color:var(--text)}
+.note{border-left:2px solid var(--accent);padding-left:.62rem}.list{display:grid;gap:.32rem}.trace-row{display:grid;grid-template-columns:4.8rem minmax(5rem,1fr) 3rem;gap:.4rem;align-items:center}.trace-row b,.trace-row code{font: .9rem Consolas,monospace}.trace-row progress{width:100%;accent-color:var(--accent);grid-column:1/-1;height:.4rem}.history{font:.85rem Consolas,monospace}.wave{background:repeating-linear-gradient(0deg,transparent 0 19px,#35515b80 19px 20px),#0e2028;border:1px solid var(--border);border-radius:.45rem}.wave svg{display:block;width:100%;height:auto}.wave path{stroke:var(--accent);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}footer{padding:1.3rem 0 2rem;color:var(--soft);font-size:.88rem}
+@media(max-width:670px){.bench{grid-template-columns:1fr}.hero{padding-top:1.7rem}}
+
+/* Project name and repository link */
+.project-header .project-identity{display:flex;align-items:center;gap:.65rem;min-width:0;color:inherit;font-weight:700;line-height:1.22}
+.project-header .project-name{min-width:0;overflow-wrap:anywhere;white-space:normal;color:inherit}
+.project-header .project-monogram{display:grid;place-items:center;flex:0 0 2rem;height:2rem;border:1px solid #40735f;border-radius:.45rem;background:#16302a;color:#88f2c9;font:700 1rem Consolas,monospace}
+.project-header .project-source{flex:0 0 auto;color:inherit;font:700 .875rem/1.2 "Segoe UI",system-ui,sans-serif;white-space:nowrap;text-decoration:none;text-underline-offset:.2em}
+.project-header .project-source:hover,.project-header .project-source:focus-visible{text-decoration:underline}
+.project-header .project-source:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style><style>
+.lab-series {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: min(100%, 76rem);
+  margin: 0 auto;
+  padding: .6rem clamp(.75rem, 3vw, 2.5rem);
+  font: 600 .875rem/1.3 system-ui, sans-serif;
+}
+.lab-series button, .lab-series a, .lab-series output {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: .35rem .7rem;
+  margin: 0;
+  border: 1px solid #a4b0ac;
+  border-radius: .45rem;
+  background: #f7faf8;
+  color: #19372e;
+  font: inherit;
+  text-decoration: none;
+}
+.lab-series button, .lab-series a { cursor: pointer; }
+.lab-series output { min-width: 4.4rem; font-variant-numeric: tabular-nums; }
+.lab-series button:hover, .lab-series a:hover { background: #deece5; }
+.lab-directory {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(35rem, calc(100vw - 2rem));
+  height: fit-content;
+  max-height: 80vh;
+  margin: auto;
+  padding: 1.1rem;
+  overflow: auto;
+  border: 1px solid #85988c;
+  border-radius: .8rem;
+  background: #f7faf8;
+  color: #19372e;
+  box-shadow: 0 .8rem 3rem #10271f40;
+  font: 400 1rem/1.4 system-ui, sans-serif;
+}
+.lab-directory:not([open]) { display: none; }
+.lab-directory::backdrop { background: #0b201ac4; }
+.lab-directory .directory-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.lab-directory h2 { margin: 0; font: 700 1.15rem/1.3 system-ui, sans-serif; color: inherit; }
+.lab-directory form { margin: 0; }
+.lab-directory button { padding: .45rem .7rem; border: 1px solid #a4b0ac; border-radius: .4rem; background: white; color: inherit; font: inherit; cursor: pointer; }
+.lab-directory ol { margin: .8rem 0 0; padding: 0; list-style: none; }
+.lab-directory li { margin: 0; padding: 0; }
+.lab-directory a { display: flex; align-items: baseline; gap: .8rem; padding: .55rem .65rem; border-radius: .35rem; color: #19372e; font: inherit; text-decoration: none; }
+.lab-directory a span { font-size: .8rem; font-variant-numeric: tabular-nums; color: #52685e; }
+.lab-directory a:hover, .lab-directory a[aria-current="page"] { background: #deece5; }
+.lab-directory a[aria-current="page"] { font-weight: 700; }
+.lab-series :focus-visible, .lab-directory :focus-visible { outline: 3px solid #167957; outline-offset: 2px; }
+</style>
+<style>
+.companion-demo {
+  box-sizing: border-box;
+  width: min(100%, 76rem);
+  margin: 0 auto;
+  padding: .3rem clamp(.75rem, 3vw, 2.5rem) .7rem;
+  color: inherit;
+  font: 400 .875rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.companion-demo a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .16em; }
+.companion-demo a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.companion-demo p { display: inline; margin: 0; padding: 0; font: inherit; color: inherit; }
+@media (max-width: 48rem) { .companion-demo p { display: block; margin-top: .15rem; } }
+</style>
+</head>
+<body><header class="project-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="project-identity"><span class="project-monogram" aria-hidden="true">T</span><span class="project-name">8-Bit Binary-to-BCD Converter</span></div><a class="project-source" href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/binary-to-bcd-converter">Source <span aria-hidden="true">↗</span></a></header>
+<nav class="lab-series" aria-label="Project navigation">
+  <button type="button" aria-haspopup="dialog" aria-controls="lab-directory" data-open-directory><span aria-hidden="true">▦&nbsp;</span> All 10 demos</button>
+  <a href="https://thinh-2149.github.io/1011-sequence-detector/" aria-label="Previous demo: Overlapping 1011 Sequence Detector">←</a>
+  <output aria-label="Position in this group">4 / 10</output>
+  <a href="https://thinh-2149.github.io/digital-design-labs/labs/4-bit-array-multiplier/" aria-label="Next demo: 4-Bit Unsigned Array Multiplier">→</a>
+</nav>
+<aside class="companion-demo" aria-label="Related demo">
+  <a href="https://thinh-2149.github.io/digital-design-labs/labs/4-bit-array-multiplier/">Related demo · 4-Bit Unsigned Array Multiplier</a>
+  <p>Trace binary operands through two arithmetic circuits, one for decimal conversion and one for multiplication.</p>
+</aside>
+<main><div class="hero"><p class="kicker">SystemVerilog / Digital arithmetic</p><h1>8-Bit Binary-to-BCD Converter</h1><p>Follow eight shift-and-add-3 steps as a binary byte becomes three decimal digits.</p></div>
+<div class="bench"><section class="panel stack" aria-label="Experiment controls"><h2>Controls</h2><label for="value">Unsigned input byte</label><input id="value" type="number" min="0" max="255" value="99"><div class="row"><button data-value="9">9</button><button data-value="10">10</button><button data-value="99">99</button><button data-value="100">100</button><button data-value="255">255</button></div><label for="step">Conversion stage</label><input id="step" type="range" min="0" max="8" value="8"><div class="row"><button id="prev">Previous step</button><button class="primary" id="next">Next step</button></div></section><section class="panel stack" aria-label="Experiment results"><h2>Input bit stream</h2><div id="bits" class="cells"></div><h2>Packed BCD</h2><output id="result" class="readout" aria-live="polite"></output><div id="digits" class="digits"></div><p id="hint" class="note"></p><h2>Decimal value after each stage</h2><div class="wave" id="wave"></div></section></div></main>
+<footer id="provenance"></footer><script id="data" type="application/json">{"source":"reference","values":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1,2],[0,0,0,0,0,0,0,1,3],[0,0,0,0,0,0,1,2,4],[0,0,0,0,0,0,1,2,5],[0,0,0,0,0,0,1,3,6],[0,0,0,0,0,0,1,3,7],[0,0,0,0,0,1,2,4,8],[0,0,0,0,0,1,2,4,9],[0,0,0,0,0,1,2,5,16],[0,0,0,0,0,1,2,5,17],[0,0,0,0,0,1,3,6,18],[0,0,0,0,0,1,3,6,19],[0,0,0,0,0,1,3,7,20],[0,0,0,0,0,1,3,7,21],[0,0,0,0,1,2,4,8,22],[0,0,0,0,1,2,4,8,23],[0,0,0,0,1,2,4,9,24],[0,0,0,0,1,2,4,9,25],[0,0,0,0,1,2,5,16,32],[0,0,0,0,1,2,5,16,33],[0,0,0,0,1,2,5,17,34],[0,0,0,0,1,2,5,17,35],[0,0,0,0,1,3,6,18,36],[0,0,0,0,1,3,6,18,37],[0,0,0,0,1,3,6,19,38],[0,0,0,0,1,3,6,19,39],[0,0,0,0,1,3,7,20,40],[0,0,0,0,1,3,7,20,41],[0,0,0,0,1,3,7,21,48],[0,0,0,0,1,3,7,21,49],[0,0,0,1,2,4,8,22,50],[0,0,0,1,2,4,8,22,51],[0,0,0,1,2,4,8,23,52],[0,0,0,1,2,4,8,23,53],[0,0,0,1,2,4,9,24,54],[0,0,0,1,2,4,9,24,55],[0,0,0,1,2,4,9,25,56],[0,0,0,1,2,4,9,25,57],[0,0,0,1,2,5,16,32,64],[0,0,0,1,2,5,16,32,65],[0,0,0,1,2,5,16,33,66],[0,0,0,1,2,5,16,33,67],[0,0,0,1,2,5,17,34,68],[0,0,0,1,2,5,17,34,69],[0,0,0,1,2,5,17,35,70],[0,0,0,1,2,5,17,35,71],[0,0,0,1,3,6,18,36,72],[0,0,0,1,3,6,18,36,73],[0,0,0,1,3,6,18,37,80],[0,0,0,1,3,6,18,37,81],[0,0,0,1,3,6,19,38,82],[0,0,0,1,3,6,19,38,83],[0,0,0,1,3,6,19,39,84],[0,0,0,1,3,6,19,39,85],[0,0,0,1,3,7,20,40,86],[0,0,0,1,3,7,20,40,87],[0,0,0,1,3,7,20,41,88],[0,0,0,1,3,7,20,41,89],[0,0,0,1,3,7,21,48,96],[0,0,0,1,3,7,21,48,97],[0,0,0,1,3,7,21,49,98],[0,0,0,1,3,7,21,49,99],[0,0,1,2,4,8,22,50,100],[0,0,1,2,4,8,22,50,101],[0,0,1,2,4,8,22,51,102],[0,0,1,2,4,8,22,51,103],[0,0,1,2,4,8,23,52,104],[0,0,1,2,4,8,23,52,105],[0,0,1,2,4,8,23,53,112],[0,0,1,2,4,8,23,53,113],[0,0,1,2,4,9,24,54,114],[0,0,1,2,4,9,24,54,115],[0,0,1,2,4,9,24,55,116],[0,0,1,2,4,9,24,55,117],[0,0,1,2,4,9,25,56,118],[0,0,1,2,4,9,25,56,119],[0,0,1,2,4,9,25,57,120],[0,0,1,2,4,9,25,57,121],[0,0,1,2,5,16,32,64,128],[0,0,1,2,5,16,32,64,129],[0,0,1,2,5,16,32,65,130],[0,0,1,2,5,16,32,65,131],[0,0,1,2,5,16,33,66,132],[0,0,1,2,5,16,33,66,133],[0,0,1,2,5,16,33,67,134],[0,0,1,2,5,16,33,67,135],[0,0,1,2,5,17,34,68,136],[0,0,1,2,5,17,34,68,137],[0,0,1,2,5,17,34,69,144],[0,0,1,2,5,17,34,69,145],[0,0,1,2,5,17,35,70,146],[0,0,1,2,5,17,35,70,147],[0,0,1,2,5,17,35,71,148],[0,0,1,2,5,17,35,71,149],[0,0,1,3,6,18,36,72,150],[0,0,1,3,6,18,36,72,151],[0,0,1,3,6,18,36,73,152],[0,0,1,3,6,18,36,73,153],[0,0,1,3,6,18,37,80,256],[0,0,1,3,6,18,37,80,257],[0,0,1,3,6,18,37,81,258],[0,0,1,3,6,18,37,81,259],[0,0,1,3,6,19,38,82,260],[0,0,1,3,6,19,38,82,261],[0,0,1,3,6,19,38,83,262],[0,0,1,3,6,19,38,83,263],[0,0,1,3,6,19,39,84,264],[0,0,1,3,6,19,39,84,265],[0,0,1,3,6,19,39,85,272],[0,0,1,3,6,19,39,85,273],[0,0,1,3,7,20,40,86,274],[0,0,1,3,7,20,40,86,275],[0,0,1,3,7,20,40,87,276],[0,0,1,3,7,20,40,87,277],[0,0,1,3,7,20,41,88,278],[0,0,1,3,7,20,41,88,279],[0,0,1,3,7,20,41,89,280],[0,0,1,3,7,20,41,89,281],[0,0,1,3,7,21,48,96,288],[0,0,1,3,7,21,48,96,289],[0,0,1,3,7,21,48,97,290],[0,0,1,3,7,21,48,97,291],[0,0,1,3,7,21,49,98,292],[0,0,1,3,7,21,49,98,293],[0,0,1,3,7,21,49,99,294],[0,0,1,3,7,21,49,99,295],[0,1,2,4,8,22,50,100,296],[0,1,2,4,8,22,50,100,297],[0,1,2,4,8,22,50,101,304],[0,1,2,4,8,22,50,101,305],[0,1,2,4,8,22,51,102,306],[0,1,2,4,8,22,51,102,307],[0,1,2,4,8,22,51,103,308],[0,1,2,4,8,22,51,103,309],[0,1,2,4,8,23,52,104,310],[0,1,2,4,8,23,52,104,311],[0,1,2,4,8,23,52,105,312],[0,1,2,4,8,23,52,105,313],[0,1,2,4,8,23,53,112,320],[0,1,2,4,8,23,53,112,321],[0,1,2,4,8,23,53,113,322],[0,1,2,4,8,23,53,113,323],[0,1,2,4,9,24,54,114,324],[0,1,2,4,9,24,54,114,325],[0,1,2,4,9,24,54,115,326],[0,1,2,4,9,24,54,115,327],[0,1,2,4,9,24,55,116,328],[0,1,2,4,9,24,55,116,329],[0,1,2,4,9,24,55,117,336],[0,1,2,4,9,24,55,117,337],[0,1,2,4,9,25,56,118,338],[0,1,2,4,9,25,56,118,339],[0,1,2,4,9,25,56,119,340],[0,1,2,4,9,25,56,119,341],[0,1,2,4,9,25,57,120,342],[0,1,2,4,9,25,57,120,343],[0,1,2,4,9,25,57,121,344],[0,1,2,4,9,25,57,121,345],[0,1,2,5,16,32,64,128,352],[0,1,2,5,16,32,64,128,353],[0,1,2,5,16,32,64,129,354],[0,1,2,5,16,32,64,129,355],[0,1,2,5,16,32,65,130,356],[0,1,2,5,16,32,65,130,357],[0,1,2,5,16,32,65,131,358],[0,1,2,5,16,32,65,131,359],[0,1,2,5,16,33,66,132,360],[0,1,2,5,16,33,66,132,361],[0,1,2,5,16,33,66,133,368],[0,1,2,5,16,33,66,133,369],[0,1,2,5,16,33,67,134,370],[0,1,2,5,16,33,67,134,371],[0,1,2,5,16,33,67,135,372],[0,1,2,5,16,33,67,135,373],[0,1,2,5,17,34,68,136,374],[0,1,2,5,17,34,68,136,375],[0,1,2,5,17,34,68,137,376],[0,1,2,5,17,34,68,137,377],[0,1,2,5,17,34,69,144,384],[0,1,2,5,17,34,69,144,385],[0,1,2,5,17,34,69,145,386],[0,1,2,5,17,34,69,145,387],[0,1,2,5,17,35,70,146,388],[0,1,2,5,17,35,70,146,389],[0,1,2,5,17,35,70,147,390],[0,1,2,5,17,35,70,147,391],[0,1,2,5,17,35,71,148,392],[0,1,2,5,17,35,71,148,393],[0,1,2,5,17,35,71,149,400],[0,1,2,5,17,35,71,149,401],[0,1,3,6,18,36,72,150,402],[0,1,3,6,18,36,72,150,403],[0,1,3,6,18,36,72,151,404],[0,1,3,6,18,36,72,151,405],[0,1,3,6,18,36,73,152,406],[0,1,3,6,18,36,73,152,407],[0,1,3,6,18,36,73,153,408],[0,1,3,6,18,36,73,153,409],[0,1,3,6,18,37,80,256,512],[0,1,3,6,18,37,80,256,513],[0,1,3,6,18,37,80,257,514],[0,1,3,6,18,37,80,257,515],[0,1,3,6,18,37,81,258,516],[0,1,3,6,18,37,81,258,517],[0,1,3,6,18,37,81,259,518],[0,1,3,6,18,37,81,259,519],[0,1,3,6,19,38,82,260,520],[0,1,3,6,19,38,82,260,521],[0,1,3,6,19,38,82,261,528],[0,1,3,6,19,38,82,261,529],[0,1,3,6,19,38,83,262,530],[0,1,3,6,19,38,83,262,531],[0,1,3,6,19,38,83,263,532],[0,1,3,6,19,38,83,263,533],[0,1,3,6,19,39,84,264,534],[0,1,3,6,19,39,84,264,535],[0,1,3,6,19,39,84,265,536],[0,1,3,6,19,39,84,265,537],[0,1,3,6,19,39,85,272,544],[0,1,3,6,19,39,85,272,545],[0,1,3,6,19,39,85,273,546],[0,1,3,6,19,39,85,273,547],[0,1,3,7,20,40,86,274,548],[0,1,3,7,20,40,86,274,549],[0,1,3,7,20,40,86,275,550],[0,1,3,7,20,40,86,275,551],[0,1,3,7,20,40,87,276,552],[0,1,3,7,20,40,87,276,553],[0,1,3,7,20,40,87,277,560],[0,1,3,7,20,40,87,277,561],[0,1,3,7,20,41,88,278,562],[0,1,3,7,20,41,88,278,563],[0,1,3,7,20,41,88,279,564],[0,1,3,7,20,41,88,279,565],[0,1,3,7,20,41,89,280,566],[0,1,3,7,20,41,89,280,567],[0,1,3,7,20,41,89,281,568],[0,1,3,7,20,41,89,281,569],[0,1,3,7,21,48,96,288,576],[0,1,3,7,21,48,96,288,577],[0,1,3,7,21,48,96,289,578],[0,1,3,7,21,48,96,289,579],[0,1,3,7,21,48,97,290,580],[0,1,3,7,21,48,97,290,581],[0,1,3,7,21,48,97,291,582],[0,1,3,7,21,48,97,291,583],[0,1,3,7,21,49,98,292,584],[0,1,3,7,21,49,98,292,585],[0,1,3,7,21,49,98,293,592],[0,1,3,7,21,49,98,293,593],[0,1,3,7,21,49,99,294,594],[0,1,3,7,21,49,99,294,595],[0,1,3,7,21,49,99,295,596],[0,1,3,7,21,49,99,295,597]]}</script><script>
+const evidence=JSON.parse(document.getElementById('data').textContent);
+const by=id=>document.getElementById(id);
+function cell(text,active){const el=document.createElement('span');el.className='cell'+(active?' lit':'');el.textContent=text;return el;}
+function wave(values,max){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 620 114');svg.setAttribute('role','img');svg.setAttribute('aria-label','Sample trace: '+values.map(x=>x===null?'unknown':x).join(', '));const layer=document.createElementNS(ns,'path');const step=596/Math.max(1,values.length);let d='', previous=null;values.forEach((n,i)=>{if(n===null){previous=null;return;}const x=12+i*step,y=102-90*n/max;d+=(previous===null?' M':' L')+x+' '+y+' H'+(x+step);previous=n;});layer.setAttribute('d',d);svg.append(layer);by('wave').replaceChildren(svg);}
+by('provenance').textContent=evidence.source==='rtl'?"Samples captured by the Icarus Verilog testbench.": 'Reference-model preview. RTL simulation and synthesis results are pending.';
+(function() {
+   let value=99;
+   const numbers=['Hundreds','Tens','Ones'];
+   function digitsAt(packed){return [8,4,0].map(shift=>(packed>>shift)&15);}
+   function render(){
+     const stage=Number(by('step').value), trace=evidence.values[value], current=digitsAt(trace[stage]);
+     by('bits').replaceChildren(...Array.from({length:8},(_,i)=>cell(String((value>>(7-i))&1),i<stage)));
+     by('result').textContent=current.join('')+' · stage '+stage+' / 8';
+     by('digits').replaceChildren(...current.map((n,i)=>{const item=cell(numbers[i],true);const big=document.createElement('b');big.textContent=n+' · '+n.toString(2).padStart(4,'0');item.append(big);return item;}));
+     const adjusted=stage?digitsAt(trace[stage-1]).filter(n=>n>=5).length:0;
+     by('hint').textContent=stage===0?'The packed register starts at 000.': 'Shifted in bit '+((value>>(8-stage))&1)+'. '+(adjusted?'Add 3 applied to '+adjusted+' digit(s) before the shift.':'Every digit was below 5 before the shift.');
+     wave(trace.map(x=>Number(digitsAt(x).join(''))),255);
+   }
+   by('value').addEventListener('input',()=>{if(by('value').checkValidity()&&by('value').value!==''){value=Number(by('value').value);render();}});
+   for(const item of document.querySelectorAll('[data-value]'))item.onclick=()=>{value=Number(item.dataset.value);by('value').value=value;by('step').value=8;render();};
+   by('step').oninput=render;
+   by('prev').onclick=()=>{by('step').stepDown();render();};
+   by('next').onclick=()=>{by('step').stepUp();render();};
+   render();
+ })();
+</script><dialog class="lab-directory" id="lab-directory" aria-labelledby="directory-title">
+  <div class="directory-heading">
+    <h2 id="directory-title">Digital logic foundations</h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </div>
+  <ol>
+    <li><a href="https://thinh-2149.github.io/4-bit-up-down-counter/"><span aria-hidden="true">01</span>4-Bit Up/Down Counter</a></li>
+    <li><a href="https://thinh-2149.github.io/8-bit-pwm-generator/"><span aria-hidden="true">02</span>8-Bit PWM Generator</a></li>
+    <li><a href="https://thinh-2149.github.io/1011-sequence-detector/"><span aria-hidden="true">03</span>Overlapping 1011 Sequence Detector</a></li>
+    <li><a href="https://thinh-2149.github.io/digital-design-labs/labs/binary-to-bcd-converter/" aria-current="page"><span aria-hidden="true">04</span>8-Bit Binary-to-BCD Converter</a></li>
+    <li><a href="https://thinh-2149.github.io/digital-design-labs/labs/4-bit-array-multiplier/"><span aria-hidden="true">05</span>4-Bit Unsigned Array Multiplier</a></li>
+    <li><a href="https://thinh-2149.github.io/single-port-ram-16x8/"><span aria-hidden="true">06</span>16×8 Synchronous Single-Port RAM</a></li>
+    <li><a href="https://thinh-2149.github.io/8-entry-sync-fifo/"><span aria-hidden="true">07</span>8-Entry Synchronous FIFO</a></li>
+    <li><a href="https://thinh-2149.github.io/uart-8n1-transceiver/"><span aria-hidden="true">08</span>UART Transmitter and Receiver (8N1)</a></li>
+    <li><a href="https://thinh-2149.github.io/spi-mode-0-master/"><span aria-hidden="true">09</span>SPI Mode 0 Master</a></li>
+    <li><a href="https://thinh-2149.github.io/4-bit-cpu/"><span aria-hidden="true">10</span>Tiny 4-Bit CPU</a></li>
+  </ol>
+</dialog>
+<script>
+document.addEventListener('click', function (event) {
+  if (event.target.closest('[data-open-directory]')) {
+    document.getElementById('lab-directory').showModal();
+  }
+});
+</script>
+</body></html>
