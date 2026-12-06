@@ -17,3 +17,19 @@ A consolidated collection of reproducible SystemVerilog experiments. The first b
 | Four-Lane Sorting Network | [Source](labs/four-lane-sorter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/four-lane-sorter/) |
 
 GitHub Actions builds the demos from simulation data. Each lab's SOURCE.md records the original repository and imported commit.
+
+## Mixed-signal and control RTL labs
+
+[Open the seven-demo gallery](https://thinh-2149.github.io/digital-design-labs/experiments/rtl-mini-labs/)
+
+| Lab | Source and testbench | Demo |
+| --- | --- | --- |
+| Sigma–Delta Pulse Density | [Source](labs/sigma-delta-pdm) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sigma-delta-pdm/) |
+| Thermometer Bubble Correction | [Source](labs/thermometer-bubble-correction) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/thermometer-bubble-correction/) |
+| ADC Offset Calibrator | [Source](labs/adc-offset-calibrator) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/adc-offset-calibrator/) |
+| Chopper Demodulator | [Source](labs/chopper-demodulator) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/chopper-demodulator/) |
+| Window Peak Detector | [Source](labs/window-peak-detector) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/window-peak-detector/) |
+| Gray Transition Validator | [Source](labs/gray-transition-validator) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/gray-transition-validator/) |
+| Reset Release Synchronizer | [Source](labs/reset-release-synchronizer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/reset-release-synchronizer/) |
+
+Each lab runs separately under Icarus Verilog and Yosys. The demos are interactive reference models. GitHub Actions archives simulation logs, synthesis reports and VCD traces.

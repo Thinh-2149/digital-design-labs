@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thermometer Bubble Correction</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:clamp(.65rem,2.5vw,1.6rem);font:16px/1.45 system-ui,sans-serif}header{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.83rem}header strong{border:1px solid currentColor;padding:.15rem .4rem}header a{white-space:nowrap;color:inherit}h1{font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.04;margin:.55em 0 .23em;letter-spacing:-.045em}p{max-width:70ch}strong,output{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.4rem .65rem;border-radius:.35rem}button{cursor:pointer}button[aria-pressed=true]{background:#fff1c7;color:#17253c}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cf7347;outline-offset:2px}input[type=range]{display:block;width:100%;accent-color:#d1885b}label{display:block;margin:.35rem 0}.note{font-size:.79rem;opacity:.85;margin-top:1.1rem}main{max-width:67rem;margin:auto}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}h2{font-size:1.18rem;margin:.4rem 0}svg{width:100%;height:auto;display:block} .mobile-grid>*{min-width:0}@media(max-width:620px){.mobile-grid{grid-template-columns:minmax(0,1fr)!important}header{font-size:.78rem}}body{color:#3b2418;background:#f2dbbb}.wall{border-inline-start:.5rem solid #ab603e;padding:.65rem 1rem;background:#e8c5a3}.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.25rem}.tiles>*{text-align:center;font:700 .94rem monospace;border:1px solid #996451;padding:.48rem .02rem}.tiles .on{background:#58372b;color:#fff3de}.tiles .fixed{background:#39705a;color:white;border-style:dashed}.seal{float:right;background:#58372b;color:white;padding:.2rem .55rem;border-radius:.25rem}.wall p{font-size:.87rem}</style><main><header><strong>T</strong><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/thermometer-bubble-correction" target="_blank" rel="noopener">Source ↗</a></header><h1>Comparator wall</h1><p>A single interior zero between asserted comparators is filled. The output is the population count; wider gaps can remain.</p><section class="wall"><span class="seal" id="count"></span><h2>Raw comparator bank</h2><p>Click a comparator cell to flip its bit.</p><div class="tiles" id="front"></div><h2>Corrected thermometer word</h2><div class="tiles" id="back"></div><div class="buttons" style="margin-top:.8rem"><button id="ok">Clean</button><button id="one">Single bubble</button><button id="two">Wider gap</button></div></section><p class="note">Interactive reference model. The Source link opens the corresponding RTL and self-checking testbench.</p></main><script>const E={pulse(level, length) {
+  let residue=0;
+  return Array.from({length},()=>{const sum=residue+level;residue=sum&255;return {pulse:Number(sum>=256),residue};});
+ },correct(raw) {
+  const corrected=raw|((raw<<1)&(raw>>1));
+  return {corrected,count:corrected.toString(2).replaceAll('0','').length};
+ },calibrate(raw,offset) {
+  const delta=raw-offset;
+  return {delta,corrected:Math.max(-128,Math.min(127,delta))};
+ },chop(signal,offset,count) {
+  let acc=0;
+  return Array.from({length:count},(_,i)=>{const phase=i%2, sample=offset+(phase?-signal:signal);acc+=phase?-sample:sample;return{phase,sample,acc};});
+ },capture(peak,seen,sample,accept,newWindow) {
+  if(newWindow)return {peak:0,seen:false};
+  return accept?{peak:seen?Math.max(peak,sample):sample,seen:true}:{peak,seen};
+ },gray(before,after) {
+  const changed=before^after,count=changed.toString(2).replaceAll('0','').length;
+  return {changed,count,violation:count>1};
+ },reset(stages,resetN,edge) {
+  return resetN?(edge?(stages<<1|1)&3:stages):0;
+ }};;(function($,E){
+   let raw=55;
+   const draw=()=>{const r=E.correct(raw);
+    $('count').textContent=r.count+' trips';
+    $('front').innerHTML=Array.from({length:8},(_,i)=>{const bit=7-i,v=(raw>>bit)&1;return'<button data-bit="'+bit+'" class="'+(v?'on':'')+'" aria-label="Raw bit '+bit+'" aria-pressed="'+Boolean(v)+'">'+v+'</button>';}).join('');
+    $('back').innerHTML=Array.from({length:8},(_,i)=>{const bit=7-i,v=(r.corrected>>bit)&1,changed=(((r.corrected^raw)>>bit)&1);return'<span class="'+(changed?'fixed':v?'on':'')+'">'+v+'</span>';}).join('');
+   };
+   $('front').onclick=e=>{const b=e.target.closest('[data-bit]');if(b){raw^=1<<Number(b.dataset.bit);draw();}};for(const [id,v] of Object.entries({ok:31,one:55,two:99}))$(id).onclick=()=>{raw=v;draw();};draw();
+  })(id=>document.getElementById(id),E);</script></html>

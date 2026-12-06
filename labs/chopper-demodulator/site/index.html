@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chopper Demodulator</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:clamp(.65rem,2.5vw,1.6rem);font:16px/1.45 system-ui,sans-serif}header{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.83rem}header strong{border:1px solid currentColor;padding:.15rem .4rem}header a{white-space:nowrap;color:inherit}h1{font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.04;margin:.55em 0 .23em;letter-spacing:-.045em}p{max-width:70ch}strong,output{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.4rem .65rem;border-radius:.35rem}button{cursor:pointer}button[aria-pressed=true]{background:#fff1c7;color:#17253c}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cf7347;outline-offset:2px}input[type=range]{display:block;width:100%;accent-color:#d1885b}label{display:block;margin:.35rem 0}.note{font-size:.79rem;opacity:.85;margin-top:1.1rem}main{max-width:67rem;margin:auto}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}h2{font-size:1.18rem;margin:.4rem 0}svg{width:100%;height:auto;display:block} .mobile-grid>*{min-width:0}@media(max-width:620px){.mobile-grid{grid-template-columns:minmax(0,1fr)!important}header{font-size:.78rem}}body{color:#dff6ff;background:#112838}.desk{display:grid;grid-template-columns:.75fr 1.3fr;gap:1.2rem}.banner{border-bottom:2px solid #6c9ab5}.tracks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.15rem;text-align:center}.tracks span{border:1px solid #4f839e;padding:.15rem .05rem;min-width:0;font:600 .76rem monospace}.tracks .alternate{background:#294b6c}.strip{padding:.5rem;background:#0b1e2a}.strip svg path{fill:none;stroke:#73e8c0;stroke-width:3}.strip svg line{stroke:#6c8da4;stroke-dasharray:4 4}.total{font:700 1.2rem monospace;color:#9df1d2}</style><main><header><strong>T</strong><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/chopper-demodulator" target="_blank" rel="noopener">Source ↗</a></header><h1>Two-phase signal desk</h1><p>Flip sample polarity on alternating chop phases, then accumulate. A constant offset cancels over two phases when their dwell times match.</p><div class="desk mobile-grid"><aside><h2 class="banner">Signal injection</h2><label for="signal">True signal</label><input id="signal" type="range" min="0" max="50" value="11"><label for="offset">Constant offset</label><input id="offset" type="range" min="-60" max="60" value="20"><p id="inputs"></p><div class="buttons"><button id="zero">Offset only</button><button id="both">Signal + offset</button><button id="negative">Negative offset</button></div></aside><section class="strip"><h2>Alternating phases</h2><div class="tracks" id="phases"></div><h2>Demodulated accumulation</h2><div id="wave"></div><p id="total" class="total"></p></section></div><p class="note">Interactive reference model. The Source link opens the corresponding RTL and self-checking testbench.</p></main><script>const E={pulse(level, length) {
+  let residue=0;
+  return Array.from({length},()=>{const sum=residue+level;residue=sum&255;return {pulse:Number(sum>=256),residue};});
+ },correct(raw) {
+  const corrected=raw|((raw<<1)&(raw>>1));
+  return {corrected,count:corrected.toString(2).replaceAll('0','').length};
+ },calibrate(raw,offset) {
+  const delta=raw-offset;
+  return {delta,corrected:Math.max(-128,Math.min(127,delta))};
+ },chop(signal,offset,count) {
+  let acc=0;
+  return Array.from({length:count},(_,i)=>{const phase=i%2, sample=offset+(phase?-signal:signal);acc+=phase?-sample:sample;return{phase,sample,acc};});
+ },capture(peak,seen,sample,accept,newWindow) {
+  if(newWindow)return {peak:0,seen:false};
+  return accept?{peak:seen?Math.max(peak,sample):sample,seen:true}:{peak,seen};
+ },gray(before,after) {
+  const changed=before^after,count=changed.toString(2).replaceAll('0','').length;
+  return {changed,count,violation:count>1};
+ },reset(stages,resetN,edge) {
+  return resetN?(edge?(stages<<1|1)&3:stages):0;
+ }};;(function($,E){
+   const draw=()=>{const signal=+$('signal').value,offset=+$('offset').value,rows=E.chop(signal,offset,8),scale=Math.max(1,...rows.map(r=>Math.abs(r.acc)));
+    $('inputs').textContent='Signal '+signal+' · Offset '+offset;
+    $('phases').innerHTML=rows.map(r=>'<span class="'+(r.phase?'alternate':'')+'">'+(r.phase?'−':'＋')+'<br>'+r.sample+'</span>').join('');
+    $('wave').innerHTML='<svg viewBox="0 0 550 112" role="img" aria-label="Accumulated waveform"><line x1="0" x2="550" y1="56" y2="56"/><path d="M0 56 '+rows.map((r,i)=>'L'+((i+1)*66)+' '+(56-r.acc*48/scale)).join(' ')+'"/></svg>';
+    $('total').textContent='After four phase pairs: '+rows.at(-1).acc;
+   };
+   $('signal').oninput=$('offset').oninput=draw;for(const [id,p] of Object.entries({zero:[0,16],both:[11,20],negative:[11,-60]}))$(id).onclick=()=>{$('signal').value=p[0];$('offset').value=p[1];draw();};draw();
+  })(id=>document.getElementById(id),E);</script></html>
