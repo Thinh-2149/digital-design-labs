@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gray Transition Validator</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:clamp(.65rem,2.5vw,1.6rem);font:16px/1.45 system-ui,sans-serif}header{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.83rem}header strong{border:1px solid currentColor;padding:.15rem .4rem}header a{white-space:nowrap;color:inherit}h1{font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.04;margin:.55em 0 .23em;letter-spacing:-.045em}p{max-width:70ch}strong,output{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.4rem .65rem;border-radius:.35rem}button{cursor:pointer}button[aria-pressed=true]{background:#fff1c7;color:#17253c}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cf7347;outline-offset:2px}input[type=range]{display:block;width:100%;accent-color:#d1885b}label{display:block;margin:.35rem 0}.note{font-size:.79rem;opacity:.85;margin-top:1.1rem}main{max-width:67rem;margin:auto}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}h2{font-size:1.18rem;margin:.4rem 0}svg{width:100%;height:auto;display:block} .mobile-grid>*{min-width:0}@media(max-width:620px){.mobile-grid{grid-template-columns:minmax(0,1fr)!important}header{font-size:.78rem}}body{background:#f5e9ee;color:#421e39}.sheet{margin:0 auto;max-width:47rem;border-top:6px solid #7d3f60;padding:.75rem;background:#fbeff7}.row{display:grid;grid-template-columns:5.5rem repeat(8,minmax(0,1fr));gap:.25rem;align-items:center;margin:.4rem 0}.row>*{min-width:0;font:650 .9rem monospace;text-align:center;padding:.3rem .05rem}.row .set{background:#84436a;color:white}.row .diff{background:#c46076;color:white}.badge{font:700 1.25rem monospace;margin:.6rem 0}.sheet .invalid{color:#872444}@media(max-width:450px){.row{grid-template-columns:3.2rem repeat(8,minmax(0,1fr));gap:.12rem}.row>*{font-size:.73rem}}</style><main><header><strong>T</strong><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/gray-transition-validator" target="_blank" rel="noopener">Source ↗</a></header><h1>Gray bus inspection card</h1><p>Compare two successive Gray words. A hold or one changing bit passes. Multiple differences raise a flag; this is a monitor, not a synchronizer.</p><section class="sheet"><p>Click any bit in either register.</p><div id="banks"></div><div id="verdict" class="badge" aria-live="polite"></div><div class="buttons"><button id="hold">Hold</button><button id="one">One-bit transition</button><button id="fault">Multiple bits</button></div></section><p class="note">Interactive reference model. The Source link opens the corresponding RTL and self-checking testbench.</p></main><script>const E={pulse(level, length) {
+  let residue=0;
+  return Array.from({length},()=>{const sum=residue+level;residue=sum&255;return {pulse:Number(sum>=256),residue};});
+ },correct(raw) {
+  const corrected=raw|((raw<<1)&(raw>>1));
+  return {corrected,count:corrected.toString(2).replaceAll('0','').length};
+ },calibrate(raw,offset) {
+  const delta=raw-offset;
+  return {delta,corrected:Math.max(-128,Math.min(127,delta))};
+ },chop(signal,offset,count) {
+  let acc=0;
+  return Array.from({length:count},(_,i)=>{const phase=i%2, sample=offset+(phase?-signal:signal);acc+=phase?-sample:sample;return{phase,sample,acc};});
+ },capture(peak,seen,sample,accept,newWindow) {
+  if(newWindow)return {peak:0,seen:false};
+  return accept?{peak:seen?Math.max(peak,sample):sample,seen:true}:{peak,seen};
+ },gray(before,after) {
+  const changed=before^after,count=changed.toString(2).replaceAll('0','').length;
+  return {changed,count,violation:count>1};
+ },reset(stages,resetN,edge) {
+  return resetN?(edge?(stages<<1|1)&3:stages):0;
+ }};;(function($,E){
+   const words=[5,7];
+   const draw=()=>{const r=E.gray(...words);
+    $('banks').innerHTML=[...words,r.changed].map((word,j)=>'<div class="row"><strong>'+['Before','After','XOR'][j]+'</strong>'+Array.from({length:8},(_,i)=>{const bit=7-i,v=(word>>bit)&1;return j===2?'<span class="'+(v?'diff':'')+'">'+v+'</span>':'<button data-word="'+j+'" data-bit="'+bit+'" class="'+(v?'set':'')+'" aria-label="'+['Before','After'][j]+' bit '+bit+'">'+v+'</button>';}).join('')+'</div>').join('');
+    $('verdict').textContent=r.count+' changed · '+(r.violation?'VIOLATION':'PASS');$('verdict').className='badge '+(r.violation?'invalid':'');
+   };
+   $('banks').onclick=e=>{const hit=e.target.closest('[data-word]');if(hit){words[Number(hit.dataset.word)]^=1<<Number(hit.dataset.bit);draw();}};
+   for(const [id,after] of Object.entries({hold:5,one:7,fault:2}))$(id).onclick=()=>{words[0]=5;words[1]=after;draw();};draw();
+  })(id=>document.getElementById(id),E);</script></html>

@@ -27,6 +27,16 @@ for lab in labs/*/; do
         bash verify.sh
         cp build/trace.vcd build/synthesis.log build/simulation.log "$out/"
         ;;
+      sigma-delta-pdm|thermometer-bubble-correction|adc-offset-calibrator|chopper-demodulator|window-peak-detector|gray-transition-validator|reset-release-synchronizer)
+        mkdir -p dist
+        iverilog -g2012 -s tb -o simulation rtl.sv test.sv
+        vvp simulation | tee "$out/simulation.log"
+        grep -Fx "PASS $slug" "$out/simulation.log"
+        yosys -p 'read_verilog -sv rtl.sv; synth -top lab; check -assert; stat' | tee "$out/synthesis.log"
+        test -s trace.vcd
+        cp trace.vcd "$out/"
+        cp site/index.html dist/index.html
+        ;;
       *)
         iverilog -g2012 -s test -o simulation rtl.sv test.sv
         vvp simulation
@@ -44,3 +54,5 @@ done
 mkdir -p _site/experiments/day-03
 cp site/experiments/day-03/index.html _site/experiments/day-03/index.html
 node scripts/check-day-03.cjs > build/verification/day-03-model-checks.log
+mkdir -p _site/experiments/rtl-mini-labs
+cp site/experiments/rtl-mini-labs/index.html _site/experiments/rtl-mini-labs/index.html

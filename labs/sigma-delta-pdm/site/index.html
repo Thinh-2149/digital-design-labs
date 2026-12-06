@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sigma–Delta Pulse Density</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:clamp(.65rem,2.5vw,1.6rem);font:16px/1.45 system-ui,sans-serif}header{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.83rem}header strong{border:1px solid currentColor;padding:.15rem .4rem}header a{white-space:nowrap;color:inherit}h1{font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.04;margin:.55em 0 .23em;letter-spacing:-.045em}p{max-width:70ch}strong,output{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.4rem .65rem;border-radius:.35rem}button{cursor:pointer}button[aria-pressed=true]{background:#fff1c7;color:#17253c}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cf7347;outline-offset:2px}input[type=range]{display:block;width:100%;accent-color:#d1885b}label{display:block;margin:.35rem 0}.note{font-size:.79rem;opacity:.85;margin-top:1.1rem}main{max-width:67rem;margin:auto}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}h2{font-size:1.18rem;margin:.4rem 0}svg{width:100%;height:auto;display:block} .mobile-grid>*{min-width:0}@media(max-width:620px){.mobile-grid{grid-template-columns:minmax(0,1fr)!important}header{font-size:.78rem}}body{background:#071925;color:#d7fbff}.rack{display:grid;grid-template-columns:11.5rem 1fr;gap:1rem;background:#102d3c;border:3px double #4b8292;padding:1rem}.rack aside{border-right:1px solid #4b8292;padding-right:.8rem}.screen{background:#051724;border:1px solid #537888;min-height:8rem;padding:.6rem}.screen svg{max-height:10rem}.lamp{display:block;background:#dbff9c;color:#182c21;font-weight:bold;border-radius:.2rem;padding:.4rem}.trace{stroke:#71f0d4;stroke-width:3;fill:none}.grid{stroke:#2d5061}.rack strong{font:700 1.2rem monospace}</style><main><header><strong>T</strong><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/sigma-delta-pdm" target="_blank" rel="noopener">Source ↗</a></header><h1>Pulse-density lab</h1><p>The running residue turns an 8-bit level into a one-bit pulse stream. Count the ones rather than reading one bit as an amplitude.</p><div class="rack mobile-grid"><aside><h2>Signal generator</h2><label for="level">Input level</label><input id="level" type="range" min="0" max="255" value="64"><output id="value" class="lamp"></output><div class="buttons"><button id="step">Step clock</button><button id="burst">Run 256</button><button id="clear">Clear</button></div></aside><section><h2>Logic trace</h2><div class="screen"><div id="trace"></div><p id="stats" aria-live="polite"></p></div></section></div><p class="note">Interactive reference model. The Source link opens the corresponding RTL and self-checking testbench.</p></main><script>const E={pulse(level, length) {
+  let residue=0;
+  return Array.from({length},()=>{const sum=residue+level;residue=sum&255;return {pulse:Number(sum>=256),residue};});
+ },correct(raw) {
+  const corrected=raw|((raw<<1)&(raw>>1));
+  return {corrected,count:corrected.toString(2).replaceAll('0','').length};
+ },calibrate(raw,offset) {
+  const delta=raw-offset;
+  return {delta,corrected:Math.max(-128,Math.min(127,delta))};
+ },chop(signal,offset,count) {
+  let acc=0;
+  return Array.from({length:count},(_,i)=>{const phase=i%2, sample=offset+(phase?-signal:signal);acc+=phase?-sample:sample;return{phase,sample,acc};});
+ },capture(peak,seen,sample,accept,newWindow) {
+  if(newWindow)return {peak:0,seen:false};
+  return accept?{peak:seen?Math.max(peak,sample):sample,seen:true}:{peak,seen};
+ },gray(before,after) {
+  const changed=before^after,count=changed.toString(2).replaceAll('0','').length;
+  return {changed,count,violation:count>1};
+ },reset(stages,resetN,edge) {
+  return resetN?(edge?(stages<<1|1)&3:stages):0;
+ }};;(function($,E){
+   let ticks=32;
+   const draw=()=>{const level=+$('level').value, samples=E.pulse(level,ticks), ones=samples.reduce((a,b)=>a+b.pulse,0),tail=samples.slice(-64);
+    $('value').textContent=level+' / 255';
+    $('trace').innerHTML='<svg viewBox="0 0 620 108" role="img" aria-label="One-bit waveform"><path class="grid" d="M6 30H614M6 78H614"/><path class="trace" d="'+tail.map((r,i)=>{const x=6+i*608/Math.max(1,tail.length),y=r.pulse?30:78;return(i?'V':'M'+x+' ')+y+' H'+(6+(i+1)*608/Math.max(1,tail.length));}).join(' ')+'"/></svg>';
+    $('stats').textContent=ones+' high pulses in '+ticks+' clocks · residue '+(samples.at(-1)?.residue??0);
+   };
+   $('level').oninput=draw;$('step').onclick=()=>{ticks=Math.min(256,ticks+1);draw();};$('burst').onclick=()=>{ticks=256;draw();};$('clear').onclick=()=>{ticks=0;draw();};draw();
+  })(id=>document.getElementById(id),E);</script></html>

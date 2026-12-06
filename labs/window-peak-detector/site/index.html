@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Window Peak Detector</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:clamp(.65rem,2.5vw,1.6rem);font:16px/1.45 system-ui,sans-serif}header{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.83rem}header strong{border:1px solid currentColor;padding:.15rem .4rem}header a{white-space:nowrap;color:inherit}h1{font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.04;margin:.55em 0 .23em;letter-spacing:-.045em}p{max-width:70ch}strong,output{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.4rem .65rem;border-radius:.35rem}button{cursor:pointer}button[aria-pressed=true]{background:#fff1c7;color:#17253c}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cf7347;outline-offset:2px}input[type=range]{display:block;width:100%;accent-color:#d1885b}label{display:block;margin:.35rem 0}.note{font-size:.79rem;opacity:.85;margin-top:1.1rem}main{max-width:67rem;margin:auto}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}h2{font-size:1.18rem;margin:.4rem 0}svg{width:100%;height:auto;display:block} .mobile-grid>*{min-width:0}@media(max-width:620px){.mobile-grid{grid-template-columns:minmax(0,1fr)!important}header{font-size:.78rem}}body{background:#292013;color:#fff0cd}.timeline{display:flex;align-items:end;gap:.35rem;min-height:8rem;border-bottom:2px solid #d6a45e}.bar{flex:1;min-width:0;text-align:center;font-size:.68rem}.bar i{display:block;width:65%;margin:.2rem auto 0;background:#edb867}.bar .ignored{background:#655741}.bar .clear{background:#99dacb}.capture{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem}.capture label{flex:1 1 11rem}.capture output{margin-left:auto;font:700 1.3rem monospace;color:#e9c378}.legend{font-size:.82rem}.key{background:#4d3721;border-radius:.5rem;padding:.55rem}</style><main><header><strong>T</strong><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/window-peak-detector" target="_blank" rel="noopener">Source ↗</a></header><h1>Peak capture console</h1><p>Track a maximum per capture window. Reading the retained maximum and resetting the window are separate operations.</p><section><div class="capture"><label>Sample<input id="sample" type="range" min="0" max="255" value="99"></label><button id="accept">Accept</button><button id="ignore">Ignore</button><button id="window">New window</button><output id="peak"></output></div><p class="legend" id="sample-text"></p><div class="timeline" id="bars"></div><p class="key" id="event" aria-live="polite"></p><div class="buttons"><button id="rise">Rising sequence</button><button id="hold">Peak holds</button><button id="restart">Window reset</button></div></section><p class="note">Interactive reference model. The Source link opens the corresponding RTL and self-checking testbench.</p></main><script>const E={pulse(level, length) {
+  let residue=0;
+  return Array.from({length},()=>{const sum=residue+level;residue=sum&255;return {pulse:Number(sum>=256),residue};});
+ },correct(raw) {
+  const corrected=raw|((raw<<1)&(raw>>1));
+  return {corrected,count:corrected.toString(2).replaceAll('0','').length};
+ },calibrate(raw,offset) {
+  const delta=raw-offset;
+  return {delta,corrected:Math.max(-128,Math.min(127,delta))};
+ },chop(signal,offset,count) {
+  let acc=0;
+  return Array.from({length:count},(_,i)=>{const phase=i%2, sample=offset+(phase?-signal:signal);acc+=phase?-sample:sample;return{phase,sample,acc};});
+ },capture(peak,seen,sample,accept,newWindow) {
+  if(newWindow)return {peak:0,seen:false};
+  return accept?{peak:seen?Math.max(peak,sample):sample,seen:true}:{peak,seen};
+ },gray(before,after) {
+  const changed=before^after,count=changed.toString(2).replaceAll('0','').length;
+  return {changed,count,violation:count>1};
+ },reset(stages,resetN,edge) {
+  return resetN?(edge?(stages<<1|1)&3:stages):0;
+ }};;(function($,E){
+   let p={peak:0,seen:false},history=[];
+   const draw=()=>{$('sample-text').textContent='Current sample: '+$('sample').value;$('peak').textContent=p.seen?'Peak: '+p.peak:'Window empty';$('bars').innerHTML=history.slice(-12).map(x=>'<div class="bar">'+(x.kind==='clear'?'RESET':x.sample)+'<i class="'+x.kind+'" style="height:'+Math.max(3,x.sample/255*110)+'px"></i></div>').join('');$('event').textContent=history.at(-1)?.result??'Choose a sample to begin.';};
+   function push(sample,kind){p=E.capture(p.peak,p.seen,sample,kind==='accept',kind==='clear');history.push({sample,kind,result:kind==='clear'?'Started a new window.':kind==='ignored'?'Sample ignored.':'Accepted '+sample+'.'});draw();}
+   $('sample').oninput=draw;$('accept').onclick=()=>push(+$('sample').value,'accept');$('ignore').onclick=()=>push(+$('sample').value,'ignored');$('window').onclick=()=>push(0,'clear');
+   for(const [id,steps] of Object.entries({rise:[5,40,28,99],hold:[255,12,11],restart:[42,null,75]}))$(id).onclick=()=>{p={peak:0,seen:false};history=[];for(const x of steps)push(x??0,x===null?'clear':'accept');};draw();
+  })(id=>document.getElementById(id),E);</script></html>

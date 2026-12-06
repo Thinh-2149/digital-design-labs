@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADC Offset Calibrator</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:clamp(.65rem,2.5vw,1.6rem);font:16px/1.45 system-ui,sans-serif}header{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:.83rem}header strong{border:1px solid currentColor;padding:.15rem .4rem}header a{white-space:nowrap;color:inherit}h1{font-size:clamp(1.7rem,6vw,3.5rem);line-height:1.04;margin:.55em 0 .23em;letter-spacing:-.045em}p{max-width:70ch}strong,output{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:.4rem .65rem;border-radius:.35rem}button{cursor:pointer}button[aria-pressed=true]{background:#fff1c7;color:#17253c}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cf7347;outline-offset:2px}input[type=range]{display:block;width:100%;accent-color:#d1885b}label{display:block;margin:.35rem 0}.note{font-size:.79rem;opacity:.85;margin-top:1.1rem}main{max-width:67rem;margin:auto}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}h2{font-size:1.18rem;margin:.4rem 0}svg{width:100%;height:auto;display:block} .mobile-grid>*{min-width:0}@media(max-width:620px){.mobile-grid{grid-template-columns:minmax(0,1fr)!important}header{font-size:.78rem}}body{background:#eee9fb;color:#352354}.split{display:grid;grid-template-columns:1fr .85fr;gap:1.2rem}.ruler{height:3rem;background:repeating-linear-gradient(90deg,#5f488a 0 1px,transparent 1px 8%);border-bottom:2px solid #674d8c;position:relative}.ruler i{position:absolute;top:0;width:4px;height:100%;background:#b05278}.ruler i+i{background:#246655;top:.85rem;height:2.15rem}.display{background:#392858;color:#efdafa;text-align:center;padding:1.5rem .7rem;border-radius:.5rem}.display output{display:block;font:700 clamp(2rem,7vw,4rem) ui-monospace,monospace}.knobs{background:#ded2f4;padding:.8rem;border-radius:.5rem}</style><main><header><strong>T</strong><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/adc-offset-calibrator" target="_blank" rel="noopener">Source ↗</a></header><h1>Calibration workbench</h1><p>Subtract a signed calibration code and clamp to the 8-bit signed ADC range. Inspect offset cancellation and both rails.</p><div class="split mobile-grid"><section class="knobs"><h2>Trim controls</h2><label for="sample">Raw ADC code</label><input id="sample" type="range" min="-128" max="127" value="32"><label for="offset">Estimated offset</label><input id="offset" type="range" min="-128" max="127" value="12"><p id="params"></p><div class="ruler" id="ruler"></div><p>Magenta: raw · green: corrected</p><div class="buttons"><button id="neutral">Cancel offset</button><button id="high">Positive rail</button><button id="low">Negative rail</button></div></section><aside class="display"><span>Corrected signed output</span><output id="corrected"></output><p id="clamp" aria-live="polite"></p></aside></div><p class="note">Interactive reference model. The Source link opens the corresponding RTL and self-checking testbench.</p></main><script>const E={pulse(level, length) {
+  let residue=0;
+  return Array.from({length},()=>{const sum=residue+level;residue=sum&255;return {pulse:Number(sum>=256),residue};});
+ },correct(raw) {
+  const corrected=raw|((raw<<1)&(raw>>1));
+  return {corrected,count:corrected.toString(2).replaceAll('0','').length};
+ },calibrate(raw,offset) {
+  const delta=raw-offset;
+  return {delta,corrected:Math.max(-128,Math.min(127,delta))};
+ },chop(signal,offset,count) {
+  let acc=0;
+  return Array.from({length:count},(_,i)=>{const phase=i%2, sample=offset+(phase?-signal:signal);acc+=phase?-sample:sample;return{phase,sample,acc};});
+ },capture(peak,seen,sample,accept,newWindow) {
+  if(newWindow)return {peak:0,seen:false};
+  return accept?{peak:seen?Math.max(peak,sample):sample,seen:true}:{peak,seen};
+ },gray(before,after) {
+  const changed=before^after,count=changed.toString(2).replaceAll('0','').length;
+  return {changed,count,violation:count>1};
+ },reset(stages,resetN,edge) {
+  return resetN?(edge?(stages<<1|1)&3:stages):0;
+ }};;(function($,E){
+   const draw=()=>{const raw=+$('sample').value,offset=+$('offset').value,r=E.calibrate(raw,offset);$('corrected').textContent=r.corrected;$('params').textContent='Raw '+raw+' · Offset '+offset;$('clamp').textContent=r.delta===r.corrected?'Linear range':'Rail clamp active';$('ruler').innerHTML='<i style="left:'+100*(raw+128)/255+'%"></i><i style="left:'+100*(r.corrected+128)/255+'%"></i>';};
+   $('sample').oninput=$('offset').oninput=draw;for(const [id,p] of Object.entries({neutral:[12,12],high:[120,-18],low:[-120,20]}))$(id).onclick=()=>{$('sample').value=p[0];$('offset').value=p[1];draw();};draw();
+  })(id=>document.getElementById(id),E);</script></html>
