@@ -1,0 +1,6 @@
+/build/
+/_site/
+/labs/*/dist/
+/labs/*/build/
+/labs/*/checks/
+/labs/*/simulation
