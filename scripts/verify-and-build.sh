@@ -13,6 +13,23 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
+    if [[ -f day04-vectors.csv ]]; then
+      mkdir -p dist
+      sources=(rtl.sv)
+      if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
+      iverilog -g2012 -s tb -o simulation "${sources[@]}" test.sv
+      vvp simulation > "$out/simulation.log"
+      grep -E "^PASS ${slug}: [0-9]+ vectors$" "$out/simulation.log"
+      {
+        head -n 1 day04-vectors.csv
+        sed -n 's/^ROW //p' "$out/simulation.log"
+      } > "$out/vectors.csv"
+      diff -u day04-vectors.csv "$out/vectors.csv"
+      yosys -p "read_verilog -sv ${sources[*]}; synth -top lab; check -assert; stat" | tee "$out/synthesis.log"
+      test -s trace.vcd
+      cp trace.vcd "$out/"
+      cp site/index.html dist/index.html
+    else
     case "$slug" in
       4-bit-alu)
         mkdir -p checks dist
@@ -56,6 +73,7 @@ for lab in labs/*/; do
         done
         ;;
     esac
+    fi
     test -s dist/index.html
     cp -a dist/. "$root/_site/labs/$slug/"
   ) | tee "$out/verification.log"
@@ -65,3 +83,5 @@ cp site/experiments/day-03/index.html _site/experiments/day-03/index.html
 node scripts/check-day-03.cjs > build/verification/day-03-model-checks.log
 mkdir -p _site/experiments/rtl-mini-labs
 cp site/experiments/rtl-mini-labs/index.html _site/experiments/rtl-mini-labs/index.html
+mkdir -p _site/experiments/day-04
+cp site/experiments/day-04/index.html _site/experiments/day-04/index.html

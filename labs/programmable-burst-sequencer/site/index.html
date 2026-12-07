@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmable Burst Sequencer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#111721;color:#edf3ff}
+body{margin:0}
+header{border-bottom:1px solid #384350;background:#161e2b}
+header>div,main{max-width:1140px;margin:auto;padding:22px clamp(14px,4vw,44px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.65rem,4vw,2.9rem);letter-spacing:-.04em}
+header p,.caption,summary{color:#bac7dc}
+a{color:#a9dcff}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:6px;margin:0 0 20px}
+button,select,input{font:inherit}
+button,select{color:inherit;border:1px solid #657487;background:#222c3b;border-radius:6px;padding:.42rem .65rem;min-height:42px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ecfcff;outline-offset:2px}
+.catalog[hidden]{display:none}
+.catalog button{text-align:left;font-size:.88rem;line-height:1.22}
+.catalog button[aria-current=true]{color:#162034;background:#9fe3ff;border-color:#9fe3ff;font-weight:700}
+.lab{padding:clamp(12px,3vw,30px);min-width:0;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--bg);accent-color:var(--accent)}
+.lab h2{font-size:clamp(1.4rem,3vw,2.25rem);line-height:1.13}
+.lab .desc{margin:.65rem 0 1rem;max-width:70ch}
+.lab button,.lab select{background:var(--control);border-color:var(--line);color:var(--ink)}
+.lab button:focus-visible,.lab select:focus-visible,.lab input:focus-visible{outline-color:var(--accent)}
+.lab button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:750}
+.case{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.9rem;margin-bottom:.9rem}
+.case select{max-width:100%}
+.viz{margin:14px 0;min-width:0}
+.line{display:flex;flex-wrap:wrap;gap:.48rem;align-items:center}
+.line button{flex-shrink:0}
+.lab label input[type=range]{width:min(280px,100%);margin:0}
+.under{margin-top:.8rem}
+details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.7rem;font-size:.86rem}
+summary{color:inherit;cursor:pointer}
+dl{display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin:.5rem 0}
+dl div{display:flex;gap:.3rem}
+dt,dd{margin:0;font-family:ui-monospace,monospace}
+dd{font-weight:800}
+mark{background:var(--accent);color:var(--on);border-radius:.2rem;padding:.04rem .25rem}
+.fsm{--bg:#26213f;--ink:#f6eeff;--line:#8f80be;--accent:#fdd296;--on:#2b1931;--control:#393059}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,2vw,20px);margin:16px 0}
+.route div{border-radius:48% 48% 28% 28%;border:1px dashed var(--line);padding:.65rem .2rem;text-align:center;font-family:ui-monospace,monospace}
+.route div.active{background:var(--accent);color:var(--on);border-style:solid}
+.route strong{display:block;font-size:clamp(.98rem,4vw,1.55rem)}
+.tape{display:flex;flex-wrap:wrap;gap:4px;margin:.65rem 0}
+.tape button{padding:.2rem .3rem;min-width:2.25rem;font:700 .82rem/1.2 ui-monospace,monospace}
+.debounce{--bg:#142f30;--ink:#e4fff5;--line:#6b9f8d;--accent:#aefbc5;--on:#173427;--control:#1d423c}
+.bench{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ladder{min-height:11rem;display:flex;flex-direction:column-reverse;gap:.18rem}
+.ladder b{display:block;border-left:3px solid var(--line);background:#24554a;margin-left:calc(var(--i) * 4%);padding:.14rem .4rem;font: .8rem/1.3 ui-monospace,monospace}
+.ladder b.on{background:var(--accent);color:var(--on)}
+.debounce .meter{font-size:clamp(2.1rem,7vw,4.5rem);line-height:1;font-weight:300;margin:.5rem 0}
+.pwm{--bg:#071e3c;--ink:#e8f7ff;--line:#5f8fb7;--accent:#71e8fe;--on:#072939;--control:#163756}
+.raster{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:12px 0}
+.raster i{height:clamp(9px,1.6vw,17px);background:#193b5b}
+.raster i.high{background:#6cf2fa}
+.raster i.cursor{outline:2px solid #ffda85;z-index:1}
+.counter{--bg:#342613;--ink:#fff3d4;--line:#a98249;--accent:#ffd978;--on:#251901;--control:#453211}
+.beads{display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem 0}
+.beads button{width:2.65rem;height:2.65rem;padding:.1rem;border-radius:100%;font-weight:760}
+.beads button.hit{border-style:solid;box-shadow:0 0 0 2px #fbc765 inset}
+.beads button.idle{border-style:dashed}
+.width{--bg:#f8ead5;--ink:#342720;--line:#8d705b;--accent:#9a321f;--on:#fff6eb;--control:#fff7eb;color-scheme:light}
+.rules{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;padding:9px 0;border-bottom:1px solid var(--line);margin-bottom:.55rem}
+.rules i{background:#e2caac;height:1rem;border-bottom:3px solid #927056}
+.rules i:nth-child(3){border-color:#b82c0c}
+.rules i.filled{background:#aa402c;border-color:#6f2016}
+.width .verdict{font:700 clamp(1.4rem,5vw,2.2rem)/1.16 Georgia,serif;margin:.5rem 0}
+.extender{--bg:#321a2b;--ink:#fff0f5;--line:#a76283;--accent:#ffb3cc;--on:#381127;--control:#55253b}
+.dial{margin:24px auto;width:min(190px,75vw);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--remaining) * 25%),#67364e 0);padding:10px}
+.dial div{background:var(--bg);border-radius:50%;width:100%;height:100%;display:grid;place-content:center;text-align:center}
+.dial strong{font:400 3.2rem/1 Georgia,serif}
+.extender .line{justify-content:center}
+.burst{--bg:#192e36;--ink:#effbfd;--line:#6793a2;--accent:#f9d582;--on:#282116;--control:#2b4850}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.3rem,1fr));gap:6px;margin:.65rem 0}
+.story button{display:grid;gap:.2rem;align-content:start;text-align:left;min-height:6rem}
+.story small{opacity:.9}
+.sticky{--bg:#2b2431;--ink:#fff2ff;--line:#a187a9;--accent:#f5c5ff;--on:#32223d;--control:#46334d}
+.lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:5px}
+.lamps div{border:1px solid var(--line);padding:.5rem .15rem}
+.lamps b{display:block;background:#514359;width:min(2.4rem,100%);aspect-ratio:1;border-radius:50%;margin:.1rem auto .5rem}
+.lamps b.lit{background:#ffc8ff;box-shadow:0 0 18px #ee87ef8f}
+.lamps small{display:block;font-size:.69rem}
+.onehot{--bg:#e4f0fa;--ink:#172a43;--line:#5f7894;--accent:#234787;--on:#f9fcff;--control:#f5faff;color-scheme:light}
+.dip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:12px 0}
+.dip button,.dip span{min-width:0;padding:.22rem .06rem;text-align:center}
+.dip span{border:1px solid var(--line);border-radius:6px}
+.dip span.on{background:var(--accent);color:var(--on)}
+.gate{--bg:#101d17;--ink:#e7ffe9;--line:#587663;--accent:#9cf699;--on:#142318;--control:#293e2e}
+.scope{margin:.5rem 0;display:grid;grid-template-columns:minmax(3.6rem,1fr) repeat(var(--cols),minmax(0,2fr));font: .8rem/1.35 ui-monospace,monospace}
+.scope b{padding:.35rem .15rem;white-space:nowrap}
+.scope button{padding:.1rem .02rem;min-width:0;font-size:.72rem}
+.scope i{height:1.75rem;border-right:1px dashed #4d6853;background:linear-gradient(transparent 48%,#314435 50%,transparent 54%);position:relative}
+.scope i::before{content:'';position:absolute;left:0;right:0;border-bottom:2px solid #a7e79c;bottom:20%}
+.scope i.high::before{bottom:78%}
+.scope i.edge::after{content:'';position:absolute;left:0;top:18%;bottom:18%;border-left:2px solid #a7e79c}
+.scope i.cursor{background:#385e3d}
+.caption{font-size:.85rem;margin-top:14px}
+@media(max-width:530px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog button{min-width:0}.bench{gap:.6rem}.scope{font-size:.72rem}}
+</style>
+</head>
+<body>
+<header><div><h1>Control RTL · Ngày 04</h1><p>07/12/2026</p></div></header>
+<main>
+<nav class="catalog" aria-label="Mười dự án"></nav>
+<section id="lab" class="lab" aria-labelledby="lab-title"></section>
+<p class="caption">Các kịch bản phát lại đầu ra thực từ mô phỏng Icarus Verilog. RTL, testbench và bộ vector nằm trong liên kết Source.</p>
+<p class="caption"><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/programmable-burst-sequencer">Source ↗</a> · <a href="../../experiments/day-04/">Control RTL gallery</a></p></main>
+<script type="application/json" id="data">[{"slug":"programmable-burst-sequencer","title":"Programmable Burst Sequencer","description":"Load a pulse count, pause output, or cancel a burst. Busy requests do not overwrite it.","inputs":["reset","start","count","enable","cancel"],"outputs":["left","pulse","done"],"cases":[{"title":"Pause and resume","count":7,"rows":[{"reset":1,"start":0,"count":0,"enable":0,"cancel":0,"left":0,"pulse":0,"done":0},{"reset":0,"start":1,"count":3,"enable":0,"cancel":0,"left":3,"pulse":0,"done":0},{"reset":0,"start":0,"count":0,"enable":1,"cancel":0,"left":2,"pulse":1,"done":0},{"reset":0,"start":0,"count":0,"enable":0,"cancel":0,"left":2,"pulse":0,"done":0},{"reset":0,"start":0,"count":0,"enable":0,"cancel":0,"left":2,"pulse":0,"done":0},{"reset":0,"start":0,"count":0,"enable":1,"cancel":0,"left":1,"pulse":1,"done":0},{"reset":0,"start":0,"count":0,"enable":1,"cancel":0,"left":0,"pulse":1,"done":1}]},{"title":"Busy start ignored","count":4,"rows":[{"reset":1,"start":0,"count":0,"enable":0,"cancel":0,"left":0,"pulse":0,"done":0},{"reset":0,"start":1,"count":2,"enable":0,"cancel":0,"left":2,"pulse":0,"done":0},{"reset":0,"start":1,"count":7,"enable":1,"cancel":0,"left":1,"pulse":1,"done":0},{"reset":0,"start":0,"count":0,"enable":1,"cancel":0,"left":0,"pulse":1,"done":1}]},{"title":"Cancel and restart","count":5,"rows":[{"reset":1,"start":0,"count":0,"enable":0,"cancel":0,"left":0,"pulse":0,"done":0},{"reset":0,"start":1,"count":3,"enable":0,"cancel":0,"left":3,"pulse":0,"done":0},{"reset":0,"start":0,"count":0,"enable":1,"cancel":1,"left":0,"pulse":0,"done":0},{"reset":0,"start":1,"count":1,"enable":0,"cancel":0,"left":1,"pulse":0,"done":0},{"reset":0,"start":0,"count":0,"enable":1,"cancel":0,"left":0,"pulse":1,"done":1}]}],"total":16,"designIndex":6}]</script>
+<script>
+'use strict';
+const labs=JSON.parse(document.querySelector('#data').textContent);
+const nav=document.querySelector('.catalog');
+const section=document.querySelector('#lab');
+const className=['fsm','debounce','pwm','counter','width','extender','burst','sticky','onehot','gate'];
+let which=0,scenario=0,cycle=0;
+const bit=(value,n)=> (value>>n)&1;
+const idx=(item,index,label,cls='')=>`<button type="button" class="${cls}" data-cycle="${index}" aria-pressed="${index===cycle}" title="${label||'Chu kỳ '+index}">${item}</button>`;
+const binary=(n,width)=>n.toString(2).padStart(width,'0');
+const seek=(last,name='Chu kỳ')=>`<label class="line under">${name} <input type="range" data-seek min="0" max="${last}" value="${cycle}"> <output>${cycle} / ${last}</output></label>`;
+const step=(label,direction,disabled)=>`<button type="button" data-step="${direction}" ${disabled?'disabled':''}>${label}</button>`;
+const views=[
+ (r,rows)=>`
+ <div class="route" aria-label="Trạng thái tiền tố 1011">${['∅','1','10','101'].map((x,i)=>`<div class="${i===r.state?'active':''}"><strong>${x}</strong>S${i}</div>`).join('')}</div>
+ <p><mark>${r.match_pulse?'Đã nhận 1011':r.aborted?'Đã hủy tiền tố':r.reset?'Reset':'Đang dò'}</mark> · Chọn bit để tới chu kỳ tương ứng</p>
+ <div class="tape">${rows.map((x,i)=>idx(x.reset?'RST':x.abort?'HỦY':x.bit_in,i)).join('')}</div>`,
+ (r,rows)=>{
+  const limit=Math.min(8,Math.max(2,r.threshold));
+  return `<div class="bench"><div><p>Đếm mẫu trái mức</p><div class="ladder">${Array.from({length:limit},(_,i)=>`<b class="${i<(r.transition?r.latency:r.pending)?'on':''}" style="--i:${i}">${i+1}${i===limit-1?' · ngưỡng':''}</b>`).join('')}</div></div><div><p>Độ trễ lần đổi gần nhất</p><div class="meter">${r.latency} <small>clk</small></div><p>Raw ${r.raw_sample} → Lọc ${r.filtered}</p>${r.transition?'<mark>Vừa chốt mức mới</mark>':''}</div></div>${seek(rows.length-1,'Kéo qua chuỗi dội')}`;
+ },
+ (r,rows)=>{
+  const frame=Math.floor(cycle/256),start=frame*256,selection=rows.slice(start,start+256);
+  return `<div class="line" aria-label="Khung PWM">${[0,1,2].map(i=>`<button type="button" data-frame="${i}" aria-pressed="${frame===i}">Khung ${i+1}</button>`).join('')}</div>
+  <div class="raster" role="img" aria-label="Bản đồ 256 xung">${selection.map((x,i)=>`<i class="${x.pulse?'high':''} ${i===r.phase?'cursor':''}"></i>`).join('')}</div>
+  <p><mark>${selection.reduce((a,x)=>a+x.pulse,0)} / 256 mức cao</mark> · Duty yêu cầu ${r.duty_next} → đang dùng ${r.duty_active}</p>
+  ${seek(rows.length-1,'Con trỏ pha')}<p>Chọn khung hoặc kéo qua chu kỳ 64 để thấy cập nhật duty giữa khung.</p>`;
+ },
+ (r,rows)=>`<p>Nhấn hạt để xem bộ đếm giữ số dư ở các chu kỳ rỗng.</p>
+ <div class="beads">${rows.map((x,i)=>idx(x.reset?'R':x.tick?'✓':x.qualify?'●':'·',i,`Chu kỳ ${i}`,x.qualify?'hit':'idle')).join('')}</div>
+ <p>Số dư <mark>${r.count_mod4} / 4</mark> · Tick ${r.tick}</p>`,
+ (r,rows)=>{
+  const width=r.reported_width||r.running_width;
+  return `<p>Vạch thứ ba là độ rộng tối thiểu.</p><div class="rules" role="img" aria-label="Bề rộng ${width} mẫu trên thước 15 mẫu">${Array.from({length:15},(_,i)=>`<i class="${i<width?'filled':''}"></i>`).join('')}</div>
+  <div class="verdict">${r.valid?'Đạt ngưỡng':r.too_short?'Dưới ngưỡng':r.sample?'Đang đếm':'Chờ xung'}</div><p>Độ rộng báo cáo ${r.reported_width} · Đang đếm ${r.running_width}</p>
+  <div class="line under">${step('Lùi 1 mẫu',-1,!cycle)}${step('Tiến 1 mẫu',1,cycle===rows.length-1)}${rows.map((x,i)=>x.reported_width?idx('Cạnh xuống '+i,i):'').join('')}</div>`;
+ },
+ (r,rows)=>`<div class="dial" style="--remaining:${r.remaining}" aria-label="Còn ${r.remaining} chu kỳ"><div><strong>${r.remaining}</strong><small>${r.active?'Đang giữ':'Đã nhả'}</small></div></div>
+ <div class="line">${step('Về đầu',-rows.length,!cycle)}${step('Tick tiếp',1,cycle===rows.length-1)}<button type="button" data-next="trigger" ${rows.findIndex((x,i)=>i>cycle&&x.trigger)<0?'disabled':''}>Tới trigger tiếp</button></div>`,
+ (r,rows)=>`<p>Chọn ô trên luồng để kiểm tra bộ phát sau từng lệnh.</p><div class="story">${rows.map((x,i)=>idx(`<strong>${x.reset?'Reset':x.cancel?'Hủy':x.start?'Nạp '+x.count:x.enable?'Cho chạy':'Tạm dừng'}</strong><small>${x.done?'Kết thúc':x.pulse?'Phát xung':x.left+' xung còn'}</small>`,i)).join('')}</div><p><mark>${r.left} xung còn</mark> · Phát ${r.pulse} · Kết thúc ${r.done}</p>`,
+ (r,rows)=>`<div class="lamps">${Array.from({length:4},(_,i)=>`<div><b class="${bit(r.flags,i)?'lit':''}"></b>Bit ${i}<small>set ${bit(r.event_in,i)} · clr ${bit(r.clear,i)}</small></div>`).join('')}</div>
+ <p class="under">Cờ <mark>${binary(r.flags,4)}</mark> · So sánh set và clear cùng bit ở kịch bản Set wins.</p><div class="line under">${rows.map((x,i)=>idx(x.reset?'Reset':`+${binary(x.event_in,4)} / −${binary(x.clear,4)}`,i)).join('')}</div>`,
+ (r,rows)=>`<div class="dip">${Array.from({length:8},(_,i)=>7-i).map(i=>scenario===2?`<button type="button" data-bit="${i}" aria-pressed="${!!bit(r.state,i)}" aria-label="Đảo bit ${i}">${i}<br>${bit(r.state,i)}</button>`:`<span class="${bit(r.state,i)?'on':''}">${i}<br>${bit(r.state,i)}</span>`).join('')}</div>
+ <p>Word <mark>${binary(r.state,8)}</mark> · ${r.valid?'One-hot · index '+r.index:r.multi?'Multi-hot':'Empty'}</p>
+ <p class="under">${scenario===2?'Đảo mỗi bit để chọn một trong 256 đầu vào đã kiểm thử.':'Chọn Exhaustive để bật bảng bit.'}</p>${scenario===2?'':seek(rows.length-1,'Chọn mẫu')}`,
+ (r,rows)=>{
+  const signals=[['Clock','clk_in'],['Enable','enable'],['Test en','test_enable'],['Latched','latched'],['Gate out','gated']];
+  return `<div class="scope" style="--cols:${rows.length}"><b>Mẫu</b>${rows.map((_,i)=>idx(i,i)).join('')}${signals.map(([label,key])=>`<b>${label}</b>${rows.map((x,i)=>`<i class="${x[key]?'high':''} ${i===cycle?'cursor':''} ${i&&rows[i-1][key]!==x[key]?'edge':''}"></i>`).join('')}`).join('')}</div><p>Latched ${r.latched} · Gate out <mark>${r.gated}</mark> · ${r.clk_in?'Pha cao, giữ enable':'Pha thấp, chốt enable'}</p>`;
+ }
+];
+function update(resetScroll=false){
+ const lab=labs[which], chosen=lab.cases[scenario], rows=chosen.rows, r=rows[cycle];
+ const focused=document.activeElement;
+ const attr=['data-scenario','data-cycle','data-seek','data-step','data-frame','data-next','data-bit'].find(x=>focused?.hasAttribute(x));
+ const original=attr?focused.getAttribute(attr):null;
+ section.className='lab '+className[6];
+ section.innerHTML=`<h2 id="lab-title">${lab.title}</h2><p class="desc">${lab.description}</p>
+ <label class="case">Kịch bản <select data-scenario>${lab.cases.map((x,i)=>`<option value="${i}" ${scenario===i?'selected':''}>${x.title}</option>`).join('')}</select></label>
+ <div class="viz">${views[6](r,rows)}</div>
+ <p id="step-status" aria-live="polite">Mẫu ${cycle} · ${chosen.count} mẫu trong kịch bản · ${lab.total} vector đã qua</p>
+ <details><summary>Tín hiệu I/O tại mẫu này</summary><dl>${Object.entries(r).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>`;
+ if(attr&&!resetScroll) section.querySelector(`[${attr}="${original}"],[${attr}=""]`)?.focus({preventScroll:true});
+ for(const button of nav.querySelectorAll('button')) button.setAttribute('aria-current',String(Number(button.dataset.lab)===which));
+}
+nav.innerHTML=labs.map((lab,i)=>`<button type="button" data-lab="${i}">${lab.title}</button>`).join('');
+if(labs.length===1)nav.hidden=true;
+nav.addEventListener('click',e=>{
+ const target=e.target.closest('[data-lab]');
+ if(!target)return;
+ which=Number(target.dataset.lab);
+ scenario=0;cycle=0;update(true);
+});
+section.addEventListener('change',e=>{
+ if(e.target.matches('[data-scenario]')){scenario=Number(e.target.value);cycle=0;update();}
+ if(e.target.matches('[data-seek]')){cycle=Number(e.target.value);update();}
+});
+section.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b||b.disabled)return;
+ const rows=labs[which].cases[scenario].rows;
+ if('cycle' in b.dataset)cycle=Number(b.dataset.cycle);
+ if('step' in b.dataset)cycle=Math.max(0,Math.min(rows.length-1,cycle+Number(b.dataset.step)));
+ if('frame' in b.dataset)cycle=Number(b.dataset.frame)*256;
+ if('next' in b.dataset)cycle=rows.findIndex((r,i)=>i>cycle&&r[b.dataset.next]);
+ if('bit' in b.dataset)cycle=rows[cycle].state^(1<<Number(b.dataset.bit));
+ update();
+});
+update();
+</script>
+</body>
+</html>
