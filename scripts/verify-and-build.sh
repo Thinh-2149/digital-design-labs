@@ -37,6 +37,15 @@ for lab in labs/*/; do
         cp trace.vcd "$out/"
         cp site/index.html dist/index.html
         ;;
+      4-bit-up-down-counter|8-bit-pwm-generator|1011-sequence-detector)
+        iverilog -g2012 -s test -o simulation rtl.sv test.sv
+        vvp simulation
+        yosys -p 'read_verilog -sv rtl.sv; synth -top circuit; check -assert; stat' | tee "$out/synthesis.log"
+        node -e "JSON.parse(require('fs').readFileSync('vectors.json', 'utf8'))"
+        mkdir -p dist
+        cp index.html vectors.json dist/
+        cp trace.vcd vectors.json "$out/"
+        ;;
       *)
         iverilog -g2012 -s test -o simulation rtl.sv test.sv
         vvp simulation

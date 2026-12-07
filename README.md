@@ -33,3 +33,15 @@ GitHub Actions builds the demos from simulation data. Each lab's SOURCE.md recor
 | Reset Release Synchronizer | [Source](labs/reset-release-synchronizer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/reset-release-synchronizer/) |
 
 Each lab runs separately under Icarus Verilog and Yosys. The demos are interactive reference models. GitHub Actions archives simulation logs, synthesis reports and VCD traces.
+
+## Timing and control labs
+
+| Lab | Source and testbench | Demo |
+| --- | --- | --- |
+| 4-Bit Up/Down Counter | [Source](labs/4-bit-up-down-counter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-up-down-counter/) |
+| 8-Bit PWM Generator | [Source](labs/8-bit-pwm-generator) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/8-bit-pwm-generator/) |
+| 1011 Sequence Detector | [Source](labs/1011-sequence-detector) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/1011-sequence-detector/) |
+| Switch Debouncer | [Source](labs/switch-debouncer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/switch-debouncer/) |
+| 4-Bit LFSR | [Source](labs/4-bit-lfsr) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-lfsr/) |
+| Traffic Light Controller | [Source](labs/traffic-light-controller) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/traffic-light-controller/) |
+| Capture/Compare Timer | [Source](labs/capture-compare-timer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/capture-compare-timer/) |
