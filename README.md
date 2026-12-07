@@ -33,3 +33,32 @@ GitHub Actions builds the demos from simulation data. Each lab's SOURCE.md recor
 | Reset Release Synchronizer | [Source](labs/reset-release-synchronizer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/reset-release-synchronizer/) |
 
 Each lab runs separately under Icarus Verilog and Yosys. The demos are interactive reference models. GitHub Actions archives simulation logs, synthesis reports and VCD traces.
+
+## Timing and control labs
+
+| Lab | Source and testbench | Demo |
+| --- | --- | --- |
+| 4-Bit Up/Down Counter | [Source](labs/4-bit-up-down-counter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-up-down-counter/) |
+| 8-Bit PWM Generator | [Source](labs/8-bit-pwm-generator) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/8-bit-pwm-generator/) |
+| 1011 Sequence Detector | [Source](labs/1011-sequence-detector) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/1011-sequence-detector/) |
+| Switch Debouncer | [Source](labs/switch-debouncer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/switch-debouncer/) |
+| 4-Bit LFSR | [Source](labs/4-bit-lfsr) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-lfsr/) |
+| Traffic Light Controller | [Source](labs/traffic-light-controller) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/traffic-light-controller/) |
+| Capture/Compare Timer | [Source](labs/capture-compare-timer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/capture-compare-timer/) |
+
+## Day 4 · Control RTL
+
+[Open all ten verified demos](https://thinh-2149.github.io/digital-design-labs/experiments/day-04/)
+
+| Lab | Type | Source | Demo |
+| --- | --- | --- | --- |
+| Sequence FSM Abort | Upgrade | [Source](labs/sequence-fsm-abort) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sequence-fsm-abort/) |
+| Debounce Latency Meter | Upgrade | [Source](labs/debounce-latency-meter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/debounce-latency-meter/) |
+| Frame-Buffered PWM | Upgrade | [Source](labs/pwm-frame-buffer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/pwm-frame-buffer/) |
+| Prescaled Event Counter | New lab | [Source](labs/prescaled-event-counter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/prescaled-event-counter/) |
+| Minimum Pulse Width Checker | New lab | [Source](labs/minimum-pulse-width-checker) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/minimum-pulse-width-checker/) |
+| Retriggerable Pulse Extender | New lab | [Source](labs/retriggerable-pulse-extender) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/retriggerable-pulse-extender/) |
+| Programmable Burst Sequencer | New lab | [Source](labs/programmable-burst-sequencer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/programmable-burst-sequencer/) |
+| Sticky Event Latch Bank | New lab | [Source](labs/sticky-event-latch-bank) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sticky-event-latch-bank/) |
+| One-Hot State Monitor | New lab | [Source](labs/onehot-state-monitor) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/onehot-state-monitor/) |
+| Clock Gate Enable Latch | New lab | [Source](labs/clock-gate-enable-latch) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/clock-gate-enable-latch/) |
