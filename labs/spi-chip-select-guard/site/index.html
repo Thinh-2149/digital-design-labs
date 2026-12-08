@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giao tiếp số · Ngày 05</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101622;color:#e9f2ff;font:16px/1.5 system-ui,sans-serif}body{margin:0}header{background:#172032;border-bottom:1px solid #40526e}header>div,main{max-width:1060px;margin:auto;padding:20px clamp(12px,3.7vw,36px)}
+h1,h2,p{margin:0}h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.1}h2{font-size:clamp(1.45rem,4vw,2.25rem);line-height:1.12}.sub{margin-top:7px;color:#b9cae2}.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:5px;margin-bottom:18px}[hidden]{display:none!important}
+button,select,input{font:inherit}button,select{border:1px solid var(--line,#677a96);border-radius:6px;min-height:43px;background:var(--button,#222e43);color:inherit;cursor:pointer;padding:.38rem .6rem}button:hover,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent,#a8dbff);outline-offset:2px}button:disabled{opacity:.53;cursor:default}.nav button{text-align:left;font-size:.84rem;line-height:1.23}.nav button[aria-current=true],.lab button[aria-pressed=true]{color:var(--on,#101929);background:var(--accent,#a8dbff);border-color:var(--accent,#a8dbff);font-weight:750}
+.lab{border:1px solid var(--line);border-radius:12px;padding:clamp(11px,3vw,29px);background:var(--back);color:var(--text);accent-color:var(--accent);min-width:0}
+.desc{max-width:72ch;margin:.7rem 0 .85rem}.case{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}.case select{max-width:100%}.viz{margin-bottom:16px}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:.5rem 0}.mark{display:inline-block;padding:.05rem .35rem;background:var(--accent);color:var(--on);border-radius:.2rem;font-weight:750}.small{font-size:.84rem}.meta{margin-top:.7rem;border-top:1px solid var(--line);padding-top:.6rem}.signals{display:flex;gap:.2rem .9rem;flex-wrap:wrap;font: .82rem/1.5 ui-monospace,monospace;margin:.5rem 0}.signals span{display:inline-flex;gap:.2rem}summary{cursor:pointer}input[type=range]{width:min(330px,100%);margin:0}.mono{font-family:ui-monospace,monospace}.caption{color:#b3c2d6;margin-top:12px;font-size:.84rem}
+.timing{--back:#10273a;--text:#e6f7ff;--line:#527996;--accent:#73e6ff;--on:#092435;--button:#17354b}.edges{display:grid;grid-template-columns:minmax(4rem,.95fr) repeat(var(--columns),minmax(0,1fr));gap:1px;margin:10px 0;align-items:end}.edges strong{font: .76rem/1.2 ui-monospace,monospace;padding:6px 1px}.edges i{height:1.3rem;border-right:1px dashed #45788b;background:#14334a;position:relative}.edges i::before{content:'';position:absolute;left:0;right:0;bottom:19%;border-top:2px solid #82d9ef}.edges i.high::before{bottom:77%}.edges i.edge::after{content:'';position:absolute;left:0;top:20%;bottom:20%;border-left:1px solid #82d9ef}.edges i.at{background:#31658a}
+.uart{--back:#f6ead7;--text:#3b2825;--line:#8c6e57;--accent:#8e362b;--on:#fff4e3;--button:#fffaee;color-scheme:light}.film{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:12px 0}.film div{text-align:center;border:1px solid var(--line);background:#fff8ec;padding:.65rem 0;font:750 1rem/1.35 ui-monospace,monospace}.film div:last-child{border-width:2px}.film small{display:block;font-size:.62rem;font-weight:450}.film .bad{background:#852f27;color:#fff}.uart .note{font:700 1.25rem/1.25 Georgia,serif}
+.stall{--back:#162d2a;--text:#e9fff5;--line:#5b927c;--accent:#adffc9;--on:#173524;--button:#23483d}.pipeline{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:5px;text-align:center;margin:.9rem 0}.pipe{display:grid;place-content:center;min-height:5.2rem;border:1px dashed var(--line);padding:.3rem}.pipe.middle{border-style:solid;background:#23483d}.pipe strong{font-size:clamp(1.2rem,4vw,2.35rem);line-height:1.13}.pipe small{display:block}.pipe .moves{color:var(--accent)}
+.break{--back:#2a1a2f;--text:#fff0ff;--line:#946692;--accent:#ffb0da;--on:#331c32;--button:#46294c}.break-view{display:grid;grid-template-columns:minmax(100px,1fr) minmax(95px,1fr);align-items:center;gap:10px}.dial{width:min(170px,100%);margin:auto;aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(var(--accent) calc(100% * var(--run)/12),#54385a 0)}.dial div{display:grid;place-content:center;text-align:center;border-radius:50%;background:var(--back);height:100%;font-size:1.5rem}
+.gate{--back:#382613;--text:#fff3d4;--line:#ad8449;--accent:#ffd77c;--on:#392009;--button:#4b3519}.tickets{display:flex;gap:4px;flex-wrap:wrap;margin:.8rem 0}.tickets button{border-radius:0;border-style:dashed;min-width:3.15rem;font: .8rem/1.2 ui-monospace,monospace}.tickets button strong{display:block}
+.credit{--back:#202243;--text:#f4efff;--line:#9690c8;--accent:#ded0ff;--on:#28203d;--button:#39315d}.wallet{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:460px;margin:15px 0}.wallet i{display:grid;place-items:center;min-height:3.2rem;border:1px dashed var(--line);border-radius:.7rem;font:700 .9rem ui-monospace,monospace}.wallet .paid{background:#dbccff;color:#25203a}.credit output{font-weight:750}
+.clear{--back:#142c3b;--text:#e5f6ff;--line:#668b9d;--accent:#8be9e5;--on:#16343a;--button:#234654}.clear .ladder{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:.6rem 0}.ladder i{height:1.6rem;display:grid;place-items:center;background:#284b55;font: .75rem ui-monospace,monospace}.ladder .up{background:var(--accent);color:var(--on)}.bus-state{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bus-state b{display:block;border:1px solid var(--line);padding:.5rem}
+.apb{--back:#111b2c;--text:#f3f6ff;--line:#686d9e;--accent:#f5cc8d;--on:#351e1c;--button:#282d4a}.stages{display:flex;gap:4px;flex-wrap:wrap;margin:.8rem 0}.stages button{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,6% 50%);border-radius:0;padding:.5rem .67rem;text-align:left;font-size:.82rem}
+.bytes{--back:#e0eef9;--text:#172b45;--line:#6a829c;--accent:#264a87;--on:#fff;--button:#f1f7fc;color-scheme:light}.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:.8rem 0}.lane{text-align:center;border:1px solid var(--line);padding:.45rem .15rem;font: .85rem ui-monospace,monospace}.lane strong{display:block;font-size:1.3rem;padding:.35rem 0}
+.gear{--back:#342124;--text:#fff0e8;--line:#a66f67;--accent:#ffc1a1;--on:#331c17;--button:#58373b}.packer{display:grid;grid-template-columns:1fr minmax(120px,2fr);gap:.6rem;align-items:center;margin:.9rem 0}.packer strong{display:block;font-size:1.3rem}.word{display:grid;grid-template-columns:1fr 1fr;text-align:center;border:1px solid var(--line);font: .83rem/1.4 ui-monospace,monospace}.word div{padding:.65rem .2rem}.word div+div{border-left:1px solid var(--line)}.gear .ticks{display:flex;gap:3px;flex-wrap:wrap}.ticks button{min-width:2.2rem;font-size:.78rem}
+@media(max-width:510px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.film{gap:1px}.film small{font-size:.54rem}.edges{grid-template-columns:minmax(3.4rem,1fr) repeat(var(--columns),minmax(0,1fr))}.edges strong{font-size:.67rem}}
+</style>
+</head>
+<body>
+<header><div><h1>Giao tiếp số · Ngày 05</h1><p class="sub">08/12/2026 SPI Chip Select Guard</p></div></header>
+<main>
+<nav class="nav" aria-label="Danh mục demo"></nav>
+<section id="lab" class="lab" aria-labelledby="lab-title"></section>
+<p class="caption">Các mẫu hiển thị lấy từ mô phỏng Icarus Verilog. Liên kết Source có RTL, testbench và dữ liệu trace.</p>
+<p class="caption"><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/spi-chip-select-guard">Source ↗</a> · <a href="../../experiments/day-05/">Serial and Bus RTL gallery</a></p></main>
+<script type="application/json" id="data">[{"slug":"spi-chip-select-guard","title":"SPI Chip Select Guard","description":"Require three idle clock samples after a selected interval before the arbiter can begin another transaction.","cases":[{"name":"Guard expires","count":8,"rows":[{"reset":1,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":0,"guard_left":3,"allow_start":0},{"reset":0,"cs_n":0,"guard_left":3,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":2,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":1,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":1,"guard_left":0,"allow_start":1}]},{"name":"Reassert chip select","count":9,"rows":[{"reset":1,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":0,"guard_left":3,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":2,"allow_start":0},{"reset":0,"cs_n":0,"guard_left":3,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":2,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":1,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":0,"guard_left":3,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":2,"allow_start":0}]},{"name":"Reset releases guard","count":5,"rows":[{"reset":1,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":0,"guard_left":3,"allow_start":0},{"reset":0,"cs_n":1,"guard_left":2,"allow_start":0},{"reset":1,"cs_n":1,"guard_left":0,"allow_start":1},{"reset":0,"cs_n":1,"guard_left":0,"allow_start":1}]}],"total":22,"baseline":"","view":4}]</script>
+<script>
+'use strict';
+const all=JSON.parse(document.querySelector('#data').textContent);
+const section=document.querySelector('#lab'), nav=document.querySelector('.nav');
+let which=0,chosen=0,cursor=0;
+const classes=['timing','uart','stall','break','gate','credit','clear','apb','bytes','gear'];
+const controls=['data-seek','data-step','data-jump','data-event','data-bit','data-case'];
+const hx=(n,size=2)=>n.toString(16).toUpperCase().padStart(size,'0');
+const mark=x=>`<span class="mark">${x}</span>`;
+const human=(k,v)=> ['merged','old','new_data'].includes(k)?'0x'+hx(v,8):v;
+const jump=(i,label,cls='')=>`<button type="button" data-jump="${i}" class="${cls}" aria-pressed="${i===cursor}">${label}</button>`;
+const move=(last,label,d)=>`<button type="button" data-step="${d}" ${(d<0&&cursor===0)||(d>0&&cursor===last)?'disabled':''}>${label}</button>`;
+const seeking=(rows,label='Chu kỳ')=>`<label class="row">${label} <input type="range" data-seek min="0" max="${rows.length-1}" value="${cursor}"></label>`;
+const event=(rows,key,label)=>`<button type="button" data-event="${key}" ${!rows.some((x,i)=>i>cursor&&x[key])?'disabled':''}>${label}</button>`;
+const views=[
+ (r,rows)=>{
+  const offset=cursor<16?0:cursor<27?12:Math.min(24,rows.length-16);
+  const part=rows.slice(offset,offset+17);
+  const signals=[['CS mới','cs_n'],['SCLK mới','sclk'],['SCLK gốc','base_sclk'],['MOSI','mosi'],['MISO','miso']];
+  return `<p>So hai nhịp SCLK trên cùng thang mẫu.</p><div class="edges" style="--columns:${part.length}">${signals.map(([name,key])=>`<strong>${name}</strong>${part.map((s,i)=>`<i class="${s[key]?'high':''} ${i+offset===cursor?'at':''} ${i>0&&part[i-1][key]!==s[key]?'edge':''}"></i>`).join('')}`).join('')}</div><div class="row">${event(rows,'base_done','Tới hoàn tất gốc')}${event(rows,'done','Tới hoàn tất mới')}</div>${seeking(rows,'Kéo con trỏ timing')}<p>Nhận ${mark('0x'+hx(r.rx_data))} · MOSI ${r.mosi}</p>`;
+ },
+ (r,rows)=>{
+  const frames=rows.map((x,i)=>x.rx_valid||x.framing_error?i:-1).filter(i=>i>=0);
+  const result=frames.filter(i=>i<=cursor).at(-1)??frames[0];
+  const stop=rows[result];
+  const strip=Array.from({length:10},(_,i)=>rows[result-72+8*i]?.rx??0);
+  return `<div class="row">${frames.map((i,j)=>jump(i,'Kiểm tra stop bit '+(j+1))).join('')}</div><div class="film">${strip.map((x,i)=>`<div class="${i===9&&stop.framing_error?'bad':''}">${x}<small>${i===0?'START':i===9?'STOP':'D'+(i-1)}</small></div>`).join('')}</div><p class="note">${r.framing_error?'Lỗi framing':r.rx_valid?'Đã nhận 0x'+hx(r.data_out):'Chọn stop bit để xem phán quyết'}</p><div class="row">${move(rows.length-1,'Lùi 1 mẫu',-1)}${move(rows.length-1,'Tiến 1 mẫu',1)}</div><p>Đếm sau cạnh kế tiếp · hợp lệ ${r.good_total} · lỗi ${r.bad_total}</p>`;
+ },
+ (r,rows)=>`<div class="pipeline"><div class="pipe"><small>Input</small><strong>${hx(r.in_data)}</strong><small class="moves">${r.accepted?'Đã nạp':'Chờ nạp'}</small></div><div class="pipe middle"><small>Đệm 1 byte</small><strong>${r.out_valid?hx(r.out_data):'∅'}</strong><small>stall ${r.stall_run} clk</small></div><div class="pipe"><small>Output</small><strong>${r.out_ready?'Ready':'Hold'}</strong><small class="moves">${r.emitted?'Đã ra':'Chưa ra'}</small></div></div><div class="row">${move(rows.length-1,'Lùi',-1)}${move(rows.length-1,'Đẩy 1 nhịp',1)}${event(rows,'emitted','Tới lần xuất byte')}</div>`,
+ (r,rows)=>`<div class="break-view"><div class="dial" style="--run:${r.low_run}"><div><strong>${r.low_run}/12</strong><small>mẫu thấp</small></div></div><div><p>RX ${mark(r.rx?'HIGH':'LOW')}</p><p>${r.break_active?'BREAK đang giữ':'Đang nghe đường truyền'}</p><p>${r.break_entry?'Vừa vào BREAK':''}</p></div></div>${seeking(rows,'Tua độ dài mức thấp')}<div class="row">${event(rows,'break_entry','Tới cạnh báo BREAK')}</div>`,
+ (r,rows)=>`<p>Chọn vé thời gian để thấy lúc khe truyền được mở lại.</p><div class="tickets">${rows.map((x,i)=>jump(i,`<strong>${x.reset?'RST':x.cs_n?'IDLE':'SEL'}</strong>${x.allow_start?'OPEN':'LOCK'}`)).join('')}</div><p>Còn ${mark(r.guard_left)} nhịp chờ · ${r.allow_start?'Cho mở giao dịch':'Giữ giao dịch'}</p>`,
+ (r,rows)=>`<div class="wallet">${Array.from({length:4},(_,i)=>`<i class="${i<r.credits?'paid':''}">${i+1}</i>`).join('')}</div><p><output>${r.credits}/4 credit</output> · ${r.issue?r.sent?'Đã gửi':'Bị chặn':'Không yêu cầu'} · Trả credit ${r.returned?'có':'không'}</p>${seeking(rows,'Tua sổ giao dịch')}<div class="row">${event(rows,'empty','Tới lúc hết credit')}</div>`,
+ (r,rows)=>`<div class="bus-state"><b>SCL · ${r.scl_low?'kéo xuống':'nhả'}</b><b>SDA · ${r.sda_low?'kéo xuống':'nhả'}</b></div><div class="ladder">${Array.from({length:9},(_,i)=>`<i class="${i<r.pulses?'up':''}">${i+1}</i>`).join('')}</div><p>${mark(r.recovered?'STOP đã phát':r.failed?'SDA vẫn thấp':r.busy?'Đang phục hồi':'Bus đang rỗi')} · SCL lấy mẫu ${r.scl_high}</p><div class="row">${move(rows.length-1,'Lùi',-1)}${move(rows.length-1,'Nhấn một nhịp bus',1)}${event(rows,'recovered','Tới STOP')}${event(rows,'failed','Tới báo lỗi')}</div>`,
+ (r,rows)=>`<div class="stages">${rows.map((x,i)=>jump(i,x.reset?'RESET':!x.psel?'IDLE':!x.penable?'SETUP':x.complete?'COMPLETE':(x.remaining||!rows.slice(0,i).some(z=>z.complete))?'WAIT':'HOLD')).join('')}</div><p>Các pha APB theo thứ tự. Chọn mũi tên để xem số nhịp còn lại.</p><p>Còn ${mark(r.remaining)} nhịp · xung hoàn tất ${r.complete}</p>`,
+ (r,rows)=>{
+  const lanes=Array.from({length:4},(_,i)=>3-i);
+  return `<div class="lanes">${lanes.map(i=>{
+   const byte=n=>hx((n>>>(8*i))&255);
+   return `<div class="lane"><span>Byte ${i}</span><strong>${byte(r.merged)}</strong><span>${byte(r.old)}→${byte(r.new_data)}</span></div>`;
+  }).join('')}</div><p>Mask ${mark(r.mask.toString(2).padStart(4,'0'))} · Kết quả ${hx(r.merged,8)}</p><div class="row">${chosen===0?lanes.map(i=>`<button type="button" data-bit="${i}" aria-pressed="${!!(r.mask&(1<<i))}">Gạt bit ${i}</button>`).join(''):''}</div>${chosen===0?'':seeking(rows,'Cuộn mẫu đã kiểm thử')}`;
+ },
+ (r,rows)=>`<div class="packer"><div>Byte vào<strong>${r.in_valid?'0x'+hx(r.byte_in):'∅'}</strong></div><div class="word"><div>HIGH<strong>${r.out_valid?hx(r.word_out>>>8):'··'}</strong></div><div>LOW<strong>${r.out_valid?hx(r.word_out&255):'··'}</strong></div></div></div><p>Đã gom ${mark(r.count+'/2')} · out_valid ${r.out_valid} · in_ready ${r.in_ready}</p><div class="row">${event(rows,'out_valid','Tới word đủ 16 bit')}${move(rows.length-1,'Đưa byte tiếp',1)}</div><div class="ticks">${rows.slice(Math.max(0,cursor-5),cursor+6).map((x,i)=>jump(i+Math.max(0,cursor-5),x.in_valid?hx(x.byte_in):'—')).join('')}</div>`
+];
+function render(){
+ const lab=all[which], current=lab.cases[chosen], row=current.rows[cursor];
+ const focus=document.activeElement, attr=controls.find(x=>focus?.hasAttribute(x));
+ const value=attr?focus.getAttribute(attr):null, detailsOpen=section.querySelector('details')?.open;
+ section.className='lab '+classes[lab.view];
+ section.innerHTML=`<h2 id="lab-title">${lab.title}</h2><p class="desc">${lab.description}</p>
+ <label class="case">Kịch bản <select data-case>${lab.cases.map((x,i)=>`<option value="${i}" ${i===chosen?'selected':''}>${x.name}</option>`).join('')}</select></label>
+ <div class="viz">${views[lab.view](row,current.rows)}</div>
+ <p id="status" class="small" aria-live="polite">Mẫu ${cursor} / ${current.count-1} · ${lab.total} vector đã kiểm thử</p>
+ <details class="meta" ${detailsOpen?'open':''}><summary>Tín hiệu I/O tại mẫu</summary><div class="signals">${Object.entries(row).map(([k,v])=>`<span>${k} <b>${human(k,v)}</b></span>`).join('')}</div></details>`;
+ if(attr)section.querySelector(`[${attr}="${value}"]`)?.focus({preventScroll:true});
+ nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===which)));
+}
+nav.innerHTML=all.map((x,i)=>`<button type="button" data-lab="${i}">${x.title}</button>`).join('');
+nav.hidden=all.length===1;
+nav.addEventListener('click',e=>{
+ const target=e.target.closest('button[data-lab]');
+ if(!target)return;
+ which=Number(target.dataset.lab); chosen=0; cursor=0; render();
+});
+section.addEventListener('change',e=>{
+ if(e.target.matches('[data-case]')){chosen=Number(e.target.value);cursor=0;render();}
+ else if(e.target.matches('[data-seek]')){cursor=Number(e.target.value);render();}
+});
+section.addEventListener('click',e=>{
+ const target=e.target.closest('button');if(!target||target.disabled)return;
+ const rows=all[which].cases[chosen].rows;
+ const d=target.dataset;
+ if('jump' in d)cursor=Number(d.jump);
+ if('step' in d)cursor=Math.max(0,Math.min(rows.length-1,cursor+Number(d.step)));
+ if('event' in d)cursor=rows.findIndex((x,i)=>i>cursor&&x[d.event]);
+ if('bit' in d)cursor=1+(rows[cursor].mask^(1<<Number(d.bit)));
+ render();
+});
+render();
+</script>
+</body>
+</html>

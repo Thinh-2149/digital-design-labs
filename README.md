@@ -62,3 +62,32 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | Sticky Event Latch Bank | New lab | [Source](labs/sticky-event-latch-bank) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sticky-event-latch-bank/) |
 | One-Hot State Monitor | New lab | [Source](labs/onehot-state-monitor) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/onehot-state-monitor/) |
 | Clock Gate Enable Latch | New lab | [Source](labs/clock-gate-enable-latch) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/clock-gate-enable-latch/) |
+
+## Serial interfaces and bus control
+
+| Lab | RTL source and testbench | Interactive demo |
+| --- | --- | --- |
+| UART 8N1 Transceiver | [Source](labs/uart-8n1-transceiver) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/uart-8n1-transceiver/) |
+| SPI Mode 0 Master | [Source](labs/spi-mode-0-master) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/spi-mode-0-master/) |
+| Round-Robin Arbiter | [Source](labs/round-robin-arbiter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/round-robin-arbiter/) |
+| CRC-8/SMBus | [Source](labs/crc8-smbus) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/crc8-smbus/) |
+| Ready/Valid Buffer | [Source](labs/ready-valid-buffer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ready-valid-buffer/) |
+| APB Peripheral Registers | [Source](labs/apb-peripheral-registers) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/apb-peripheral-registers/) |
+| I²C Register Controller | [Source](labs/i2c-register-controller) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/i2c-register-controller/) |
+
+## Day 5 · Serial and Bus RTL
+
+[Open all ten trace demos](https://thinh-2149.github.io/digital-design-labs/experiments/day-05/)
+
+| Lab | Type | Source | Demo |
+| --- | --- | --- | --- |
+| SPI Mode 0 Timing Divider | Upgrade | [Source](labs/spi-mode0-timing-divider/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/spi-mode0-timing-divider/) |
+| UART Framing Inspector | Upgrade | [Source](labs/uart-framing-inspector/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/uart-framing-inspector/) |
+| Ready/Valid Stall Observer | Upgrade | [Source](labs/ready-valid-stall-observer/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ready-valid-stall-observer/) |
+| UART Break Detector | New lab | [Source](labs/uart-break-detector/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/uart-break-detector/) |
+| SPI Chip Select Guard | New lab | [Source](labs/spi-chip-select-guard/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/spi-chip-select-guard/) |
+| Stream Credit Ledger | New lab | [Source](labs/stream-credit-ledger/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/stream-credit-ledger/) |
+| I²C Bus Clear Sequencer | New lab | [Source](labs/i2c-bus-clear-sequencer/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/i2c-bus-clear-sequencer/) |
+| APB Wait-State Responder | New lab | [Source](labs/apb-waitstate-responder/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/apb-waitstate-responder/) |
+| Byte Strobe Merge | New lab | [Source](labs/byte-strobe-merge/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/byte-strobe-merge/) |
+| Stream Byte Gearbox | New lab | [Source](labs/stream-byte-gearbox/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/stream-byte-gearbox/) |

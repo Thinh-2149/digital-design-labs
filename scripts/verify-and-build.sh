@@ -13,7 +13,9 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
-    if [[ -f day04-vectors.csv ]]; then
+    if [[ -f day04-vectors.csv || -f day05-vectors.csv ]]; then
+      expected=day04-vectors.csv
+      if [[ -f day05-vectors.csv ]]; then expected=day05-vectors.csv; fi
       mkdir -p dist
       sources=(rtl.sv)
       if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
@@ -21,10 +23,10 @@ for lab in labs/*/; do
       vvp simulation > "$out/simulation.log"
       grep -E "^PASS ${slug}: [0-9]+ vectors$" "$out/simulation.log"
       {
-        head -n 1 day04-vectors.csv
+        head -n 1 "$expected"
         sed -n 's/^ROW //p' "$out/simulation.log"
       } > "$out/vectors.csv"
-      diff -u day04-vectors.csv "$out/vectors.csv"
+      diff -u "$expected" "$out/vectors.csv"
       yosys -p "read_verilog -sv ${sources[*]}; synth -top lab; check -assert; stat" | tee "$out/synthesis.log"
       test -s trace.vcd
       cp trace.vcd "$out/"
@@ -85,3 +87,5 @@ mkdir -p _site/experiments/rtl-mini-labs
 cp site/experiments/rtl-mini-labs/index.html _site/experiments/rtl-mini-labs/index.html
 mkdir -p _site/experiments/day-04
 cp site/experiments/day-04/index.html _site/experiments/day-04/index.html
+mkdir -p _site/experiments/day-05
+cp site/experiments/day-05/index.html _site/experiments/day-05/index.html
