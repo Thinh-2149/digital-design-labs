@@ -62,3 +62,15 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | Sticky Event Latch Bank | New lab | [Source](labs/sticky-event-latch-bank) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sticky-event-latch-bank/) |
 | One-Hot State Monitor | New lab | [Source](labs/onehot-state-monitor) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/onehot-state-monitor/) |
 | Clock Gate Enable Latch | New lab | [Source](labs/clock-gate-enable-latch) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/clock-gate-enable-latch/) |
+
+## Serial interfaces and bus control
+
+| Lab | RTL source and testbench | Interactive demo |
+| --- | --- | --- |
+| UART 8N1 Transceiver | [Source](labs/uart-8n1-transceiver) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/uart-8n1-transceiver/) |
+| SPI Mode 0 Master | [Source](labs/spi-mode-0-master) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/spi-mode-0-master/) |
+| Round-Robin Arbiter | [Source](labs/round-robin-arbiter) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/round-robin-arbiter/) |
+| CRC-8/SMBus | [Source](labs/crc8-smbus) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/crc8-smbus/) |
+| Ready/Valid Buffer | [Source](labs/ready-valid-buffer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ready-valid-buffer/) |
+| APB Peripheral Registers | [Source](labs/apb-peripheral-registers) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/apb-peripheral-registers/) |
+| I²C Register Controller | [Source](labs/i2c-register-controller) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/i2c-register-controller/) |
