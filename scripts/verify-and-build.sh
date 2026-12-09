@@ -13,9 +13,10 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
-    if [[ -f day04-vectors.csv || -f day05-vectors.csv ]]; then
+    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv ]]; then
       expected=day04-vectors.csv
       if [[ -f day05-vectors.csv ]]; then expected=day05-vectors.csv; fi
+      if [[ -f day06-vectors.csv ]]; then expected=day06-vectors.csv; fi
       mkdir -p dist
       sources=(rtl.sv)
       if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
@@ -65,6 +66,14 @@ for lab in labs/*/; do
         cp index.html vectors.json dist/
         cp trace.vcd vectors.json "$out/"
         ;;
+      clock-domain-mailbox)
+        mkdir -p dist
+        iverilog -g2012 -s experiment -o simulation reference.sv
+        vvp simulation | tee "$out/simulation.log"
+        grep -Fx CHECK_OK "$out/simulation.log"
+        cp reference.vcd rtl-samples.csv "$out/"
+        cp index.html rtl-samples.csv dist/
+        ;;
       *)
         iverilog -g2012 -s test -o simulation rtl.sv test.sv
         vvp simulation
@@ -89,3 +98,5 @@ mkdir -p _site/experiments/day-04
 cp site/experiments/day-04/index.html _site/experiments/day-04/index.html
 mkdir -p _site/experiments/day-05
 cp site/experiments/day-05/index.html _site/experiments/day-05/index.html
+mkdir -p _site/experiments/day-06
+cp site/experiments/day-06/index.html _site/experiments/day-06/index.html

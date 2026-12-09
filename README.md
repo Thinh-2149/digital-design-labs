@@ -91,3 +91,32 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | APB Wait-State Responder | New lab | [Source](labs/apb-waitstate-responder/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/apb-waitstate-responder/) |
 | Byte Strobe Merge | New lab | [Source](labs/byte-strobe-merge/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/byte-strobe-merge/) |
 | Stream Byte Gearbox | New lab | [Source](labs/stream-byte-gearbox/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/stream-byte-gearbox/) |
+
+## Memory and clock-domain crossing
+
+| Lab | Source | Demo |
+| --- | --- | --- |
+| Single-Port RAM | [Source](labs/single-port-ram-16x8) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/single-port-ram-16x8/) |
+| Eight-Entry Synchronous FIFO | [Source](labs/8-entry-sync-fifo) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/8-entry-sync-fifo/) |
+| Gray Code Codec | [Source](labs/gray-code-codec) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/gray-code-codec/) |
+| Hamming (7,4) Codec | [Source](labs/hamming-7-4-codec) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/hamming-7-4-codec/) |
+| SECDED Memory | [Source](labs/secded-memory) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/secded-memory/) |
+| Dual-Clock FIFO | [Source](labs/dual-clock-fifo) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/dual-clock-fifo/) |
+| Clock-Domain Mailbox Reference | [Source](labs/clock-domain-mailbox) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/clock-domain-mailbox/) |
+
+## Day 6 · Memory and CDC
+
+[Open all ten trace demos](https://thinh-2149.github.io/digital-design-labs/experiments/day-06/)
+
+| Lab | Type | Source | Demo |
+| --- | --- | --- | --- |
+| Dual-Clock FIFO Ratio Lab | Upgrade | [Source](labs/dual-clock-fifo-ratio-lab/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/dual-clock-fifo-ratio-lab/) |
+| SECDED Fault Matrix | Upgrade | [Source](labs/secded-fault-matrix/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/secded-fault-matrix/) |
+| CDC Mailbox Backpressure | Upgrade | [Source](labs/cdc-mailbox-backpressure/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/cdc-mailbox-backpressure/) |
+| FIFO Watermark Monitor | New lab | [Source](labs/sync-fifo-watermark/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sync-fifo-watermark/) |
+| Write-First Dual-Port RAM | New lab | [Source](labs/dual-port-write-first-ram/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/dual-port-write-first-ram/) |
+| CDC Pulse Toggle Bridge | New lab | [Source](labs/cdc-pulse-toggle-bridge/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/cdc-pulse-toggle-bridge/) |
+| Staged Word Commit Buffer | New lab | [Source](labs/staged-word-commit-buffer/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/staged-word-commit-buffer/) |
+| Memory Byte-Lane Parity | New lab | [Source](labs/memory-byte-lane-parity/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/memory-byte-lane-parity/) |
+| RAM Read Latency Adapter | New lab | [Source](labs/ram-read-latency-adapter/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ram-read-latency-adapter/) |
+| Ping-Pong Bank Controller | New lab | [Source](labs/ping-pong-bank-controller/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ping-pong-bank-controller/) |
