@@ -65,6 +65,14 @@ for lab in labs/*/; do
         cp index.html vectors.json dist/
         cp trace.vcd vectors.json "$out/"
         ;;
+      clock-domain-mailbox)
+        mkdir -p dist
+        iverilog -g2012 -s experiment -o simulation reference.sv
+        vvp simulation | tee "$out/simulation.log"
+        grep -Fx CHECK_OK "$out/simulation.log"
+        cp reference.vcd rtl-samples.csv "$out/"
+        cp index.html rtl-samples.csv dist/
+        ;;
       *)
         iverilog -g2012 -s test -o simulation rtl.sv test.sv
         vvp simulation

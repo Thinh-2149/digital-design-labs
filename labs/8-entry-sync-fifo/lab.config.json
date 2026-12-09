@@ -1,0 +1,10 @@
+{
+  "kind": "fifo",
+  "title": "8-Entry Synchronous FIFO",
+  "intro": "Push and pop bytes on a shared rising clock edge. Watch the oldest entry leave first.",
+  "scenarios": [
+    "FIFO order",
+    "Full queue and wraparound",
+    "Simultaneous push and pop"
+  ]
+}
