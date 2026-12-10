@@ -1,0 +1,11 @@
+{
+  "slug": "bresenham-line-engine",
+  "title": "Bresenham Line Engine",
+  "columns": [
+    "Pixel",
+    "X",
+    "Y",
+    "Error"
+  ],
+  "sampleCount": 5
+}

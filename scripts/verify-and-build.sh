@@ -74,6 +74,17 @@ for lab in labs/*/; do
         cp reference.vcd rtl-samples.csv "$out/"
         cp index.html rtl-samples.csv dist/
         ;;
+      4-bit-cpu)
+        iverilog -g2012 -s test -o simulation alu4.sv rtl.sv test.sv
+        vvp simulation | tee "$out/simulation.log"
+        yosys -p 'read_verilog -sv alu4.sv rtl.sv; synth -top circuit; check -assert; stat' | tee "$out/synthesis.log"
+        node build.cjs
+        cp trace.vcd "$out/"
+        ;;
+      bresenham-line-engine|two-bit-branch-predictor|triggered-logic-analyzer)
+        bash verify.sh
+        cp build/simulation.log build/synthesis.log build/trace.vcd build/samples.csv "$out/"
+        ;;
       *)
         iverilog -g2012 -s test -o simulation rtl.sv test.sv
         vvp simulation

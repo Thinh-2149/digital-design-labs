@@ -120,3 +120,15 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | Memory Byte-Lane Parity | New lab | [Source](labs/memory-byte-lane-parity/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/memory-byte-lane-parity/) |
 | RAM Read Latency Adapter | New lab | [Source](labs/ram-read-latency-adapter/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ram-read-latency-adapter/) |
 | Ping-Pong Bank Controller | New lab | [Source](labs/ping-pong-bank-controller/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ping-pong-bank-controller/) |
+
+## Processor, cache and video foundations
+
+| Lab | Source | Demo |
+| --- | --- | --- |
+| 4-bit CPU | [Source](labs/4-bit-cpu) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-cpu/) |
+| Three-Stage 4-bit CPU | [Source](labs/three-stage-4-bit-cpu) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/three-stage-4-bit-cpu/) |
+| Direct-Mapped Read Cache | [Source](labs/direct-mapped-read-cache) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/direct-mapped-read-cache/) |
+| Tile Video Controller | [Source](labs/tile-video-controller) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/tile-video-controller/) |
+| Bresenham Line Engine | [Source](labs/bresenham-line-engine) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/bresenham-line-engine/) |
+| Two-Bit Branch Predictor | [Source](labs/two-bit-branch-predictor) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/two-bit-branch-predictor/) |
+| Triggered Logic Analyzer | [Source](labs/triggered-logic-analyzer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/triggered-logic-analyzer/) |
