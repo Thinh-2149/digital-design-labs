@@ -13,10 +13,11 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
-    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv ]]; then
+    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv ]]; then
       expected=day04-vectors.csv
       if [[ -f day05-vectors.csv ]]; then expected=day05-vectors.csv; fi
       if [[ -f day06-vectors.csv ]]; then expected=day06-vectors.csv; fi
+      if [[ -f day07-vectors.csv ]]; then expected=day07-vectors.csv; fi
       mkdir -p dist
       sources=(rtl.sv)
       if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
@@ -74,6 +75,17 @@ for lab in labs/*/; do
         cp reference.vcd rtl-samples.csv "$out/"
         cp index.html rtl-samples.csv dist/
         ;;
+      4-bit-cpu)
+        iverilog -g2012 -s test -o simulation alu4.sv rtl.sv test.sv
+        vvp simulation | tee "$out/simulation.log"
+        yosys -p 'read_verilog -sv alu4.sv rtl.sv; synth -top circuit; check -assert; stat' | tee "$out/synthesis.log"
+        node build.cjs
+        cp trace.vcd "$out/"
+        ;;
+      bresenham-line-engine|two-bit-branch-predictor|triggered-logic-analyzer)
+        bash verify.sh
+        cp build/simulation.log build/synthesis.log build/trace.vcd build/samples.csv "$out/"
+        ;;
       *)
         iverilog -g2012 -s test -o simulation rtl.sv test.sv
         vvp simulation
@@ -100,3 +112,5 @@ mkdir -p _site/experiments/day-05
 cp site/experiments/day-05/index.html _site/experiments/day-05/index.html
 mkdir -p _site/experiments/day-06
 cp site/experiments/day-06/index.html _site/experiments/day-06/index.html
+mkdir -p _site/experiments/day-07
+cp site/experiments/day-07/index.html _site/experiments/day-07/index.html

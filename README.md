@@ -120,3 +120,32 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | Memory Byte-Lane Parity | New lab | [Source](labs/memory-byte-lane-parity/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/memory-byte-lane-parity/) |
 | RAM Read Latency Adapter | New lab | [Source](labs/ram-read-latency-adapter/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ram-read-latency-adapter/) |
 | Ping-Pong Bank Controller | New lab | [Source](labs/ping-pong-bank-controller/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ping-pong-bank-controller/) |
+
+## Processor, cache and video foundations
+
+| Lab | Source | Demo |
+| --- | --- | --- |
+| 4-bit CPU | [Source](labs/4-bit-cpu) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/4-bit-cpu/) |
+| Three-Stage 4-bit CPU | [Source](labs/three-stage-4-bit-cpu) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/three-stage-4-bit-cpu/) |
+| Direct-Mapped Read Cache | [Source](labs/direct-mapped-read-cache) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/direct-mapped-read-cache/) |
+| Tile Video Controller | [Source](labs/tile-video-controller) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/tile-video-controller/) |
+| Bresenham Line Engine | [Source](labs/bresenham-line-engine) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/bresenham-line-engine/) |
+| Two-Bit Branch Predictor | [Source](labs/two-bit-branch-predictor) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/two-bit-branch-predictor/) |
+| Triggered Logic Analyzer | [Source](labs/triggered-logic-analyzer) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/triggered-logic-analyzer/) |
+
+## Day 7 · CPU, Cache and Video
+
+[Open all ten trace demos](https://thinh-2149.github.io/digital-design-labs/experiments/day-07/)
+
+| Lab | Type | Source | Demo |
+| --- | --- | --- | --- |
+| CPU Retirement Trace | Upgrade | [Source](labs/cpu-retirement-trace/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/cpu-retirement-trace/) |
+| Branch Flush Trace | Upgrade | [Source](labs/branch-flush-trace/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/branch-flush-trace/) |
+| Cache Line Replacement Trace | Upgrade | [Source](labs/cache-replacement-trace/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/cache-replacement-trace/) |
+| Register Forwarding Selector | New lab | [Source](labs/register-forwarding-selector/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/register-forwarding-selector/) |
+| Load-Use Interlock | New lab | [Source](labs/load-use-interlock/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/load-use-interlock/) |
+| Return Address Stack | New lab | [Source](labs/return-address-stack/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/return-address-stack/) |
+| Instruction Immediate Decoder | New lab | [Source](labs/instruction-immediate-decoder/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/instruction-immediate-decoder/) |
+| Raster Blanking Timing | New lab | [Source](labs/raster-blanking-timing/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/raster-blanking-timing/) |
+| Sprite Box Overlap | New lab | [Source](labs/sprite-box-overlap/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sprite-box-overlap/) |
+| Scanline Span Clipper | New lab | [Source](labs/scanline-span-clipper/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/scanline-span-clipper/) |
