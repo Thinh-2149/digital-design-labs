@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFT · 11/12/2026</title><style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+body{--bg:#0b161e;--panel:#152633;--accent:#8cf4cf;--text:#f4f8f6;--muted:#aec1c4;--ink:#102822;margin:0;color:var(--text);background:radial-gradient(ellipse 80% 60% at 92% 4%,var(--panel),transparent),var(--bg);min-height:100vh}
+main{width:min(100% - 36px,1100px);margin:auto;padding:30px 0 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:28px}
+header p,small{color:var(--muted);font-size:.82rem}
+header p{margin:0 0 10px;font-weight:600}
+h1{font-size:clamp(2.15rem,6vw,4.9rem);letter-spacing:-.055em;line-height:.99;margin:0}
+h3,p{margin:0 0 10px}
+#description{font-size:1.08rem;line-height:1.55;max-width:70ch}
+#context{color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+a{color:var(--accent)}
+select,button,input{font:inherit}
+button,select{background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--muted) 50%,transparent);border-radius:.4rem;padding:.5rem .7rem;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.picked,button:hover{border-color:var(--accent)}
+.controls,.machine,.footer,.switchboard,.shutters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{margin:23px 0 12px}
+#scenario,#menu{max-width:100%}
+.footer{margin:18px 0 0}
+.footer label{flex:1;min-width:185px}
+input[type=range]{accent-color:var(--accent);width:100%}
+#instrument{min-height:230px;background:var(--panel);padding:clamp(.85rem,3vw,2rem);border-radius:.8rem}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;font:600 clamp(.9rem,3vw,1.4rem) monospace}
+.bits span{display:grid;min-height:36px;place-items:center;border:1px solid var(--muted);border-radius:.25rem}
+.bits .on,.gauge .on{color:var(--ink);background:var(--accent);border-color:var(--accent);animation:glow .25s ease-out}
+@keyframes glow{from{filter:brightness(1.45)}}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+#details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;padding:10px 0 0}
+#details div{padding:8px;border-top:1px solid color-mix(in srgb,var(--muted) 35%,transparent)}
+#details strong,#details small{display:block}
+body[data-theme="0"] .machine{margin-top:15px}
+body[data-theme="0"] .tape{border-inline:6px solid var(--accent);padding:16px}
+.fault{outline:2px solid #ff8b84;outline-offset:-2px}
+body[data-theme="1"]{--bg:#201121;--panel:#38203c;--accent:#ffb66d;--muted:#d0b8d5;--ink:#3a2105}
+body[data-theme="1"] #instrument{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:12px}
+.wafer{background:repeating-linear-gradient(35deg,#362643 0 9px,#46334e 9px 13px);padding:12px;border-radius:32%;border:2px solid #906b9c}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wafer button{padding:7px 0}
+.wafer button b,.wafer button small{display:block}
+body[data-theme="2"]{--bg:#111330;--panel:#202657;--accent:#75e4ff;--muted:#bdc6ff;--ink:#0e203e}
+.scope{background:linear-gradient(#303976 1px,transparent 1px) 0 0/100% 26px #14183f;padding:15px}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:5px}
+.scope button{padding:5px}
+.scope b,.scope i,.scope small{display:block;text-align:center}
+.scope b{color:var(--accent)}
+.scope i{color:#ffb7df}
+.scope .legend{display:flex;gap:14px;margin-bottom:12px}
+.verdict{margin:12px 0 0;font-weight:700}
+body[data-theme="3"]{--bg:#132016;--panel:#26412e;--accent:#d1f38d;--muted:#c3d9be;--ink:#152709}
+.repair{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}
+.repair button{padding:12px 4px}
+.decoder{border-left:4px double var(--accent);padding:16px;background:#17251b}
+body[data-theme="4"]{--bg:#2b180d;--panel:#50321e;--accent:#ffcf87;--muted:#e3c6b0;--ink:#422000}
+.voter{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:center}
+.ballot>div{display:grid;grid-template-columns:18px 1fr;gap:4px;margin:4px 0;align-items:center}
+.majority{border-radius:50%;aspect-ratio:1;max-width:145px;display:grid;align-content:center;text-align:center;border:2px dashed var(--accent);padding:6px}
+.majority strong{font-size:clamp(1.25rem,5vw,3rem)}
+.voter .ribbon{grid-column:1/-1}
+body[data-theme="5"]{--bg:#1e1528;--panel:#352442;--accent:#f8a7dd;--muted:#dec1e6;--ink:#341629}
+.rails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.rails div{background:var(--bg);padding:10px;display:grid;gap:3px;border-radius:8px}
+.rails b{font-size:1.5rem;letter-spacing:.1em}
+.rails strong{font-size:.78rem}
+body[data-theme="6"]{--bg:#102524;--panel:#24403e;--accent:#bef2ce;--muted:#abcfc8;--ink:#12372d}
+.mask{display:grid;grid-template-columns:3fr 1fr;gap:14px}
+.mask-track{display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:4px}
+.shutters{align-content:start}
+.shutters button{width:100%}
+body[data-theme="7"]{--bg:#241e11;--panel:#413822;--accent:#ffe898;--muted:#e9d8ad;--ink:#30220a}
+.segments{max-width:740px;margin:auto}
+.segments-route{display:flex;justify-content:space-between;gap:20px;background:linear-gradient(transparent 48%,var(--accent) 48% 53%,transparent 53%);margin:25px 0}
+.segments-route strong{display:grid;place-items:center;border:2px dashed var(--accent);width:80px;aspect-ratio:1;border-radius:50%;background:var(--bg)}
+.segments-route strong:first-child,.segments-route .live{color:var(--ink);background:var(--accent)}
+body[data-theme="8"]{--bg:#141632;--panel:#25274c;--accent:#d4baff;--muted:#c6c6e9;--ink:#241642}
+.tap{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.tap aside{border-left:3px solid var(--accent);padding:15px}
+.station{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.station span,.station button{font-size:.78rem;padding:.45rem .22rem;text-align:center}
+.station span{color:var(--muted);opacity:.68}
+body[data-theme="9"]{--bg:#26151a;--panel:#44262d;--accent:#ffc0a5;--muted:#e8c1cb;--ink:#4e2929}
+.budget{text-align:center}
+.budget .bits{max-width:370px;margin:auto}
+.budget .ribbon{justify-content:center}
+.budget>strong{font-size:2rem}
+.gauge{display:flex;justify-content:center;align-items:end;gap:5px;margin-bottom:12px}
+.gauge span{width:min(40px,9vw);background:#78505b;padding:12px 0 3px}
+.gauge span:nth-child(even){padding-top:20px}
+@media(max-width:540px){
+  header{align-items:start;flex-direction:column}
+  .repair,.tap,.mask,body[data-theme="1"] #instrument{grid-template-columns:1fr}
+  .details{font-size:.8rem}
+  .tap aside{padding:5px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main><header><div><p>11/12/2026 · Design for Test</p><h1 id="title"></h1></div>
+<label id="lab-picker">Project <select id="menu"></select></label></header>
+<p id="context"></p><p id="description"></p>
+<div class="controls"><label>Ca kiểm thử <select id="scenario"></select></label></div>
+<div id="instrument"></div>
+<div class="footer"><button type="button" id="prev" aria-label="Mẫu trước">←</button><button type="button" id="next" aria-label="Mẫu sau">→</button>
+<label>Vị trí mẫu <input id="row-index" type="range" min="0" value="0"></label><span id="counter" aria-live="polite"></span></div>
+<div id="details"></div>
+<p>Demo phát lại dữ liệu Icarus Verilog. Testbench, CSV và VCD có trong gói minh chứng. <a id="source" download="rtl.sv">Source ↗</a> · <a id="repository" href="https://github.com/Thinh-2149/digital-design-labs">Repo đích ↗</a></p>
+</main><script id="lab-data" type="application/json">[{"slug":"scan-toggle-budget-meter","title":"Scan toggle budget meter","group":"Scan power proxy","desc":"Đếm các bit đổi giữa hai mẫu và báo vượt ngân sách chuyển mạch. Số toggle là chỉ số proxy, chưa phải công suất đo.","labels":["Mẫu trước","Mẫu sau","Ngân sách","Số bit đổi","Vượt ngưỡng","Mặt nạ chuyển"],"cases":[{"name":"Bằng ngưỡng","rows":[[0,0,0,0,0,0],[0,1,1,1,0,1],[0,3,2,2,0,3],[0,7,3,3,0,7],[0,15,4,4,0,15],[0,31,5,5,0,31],[0,63,6,6,0,63],[0,127,7,7,0,127],[0,255,8,8,0,255]]},{"name":"Quét mẫu FF → 00","rows":[[255,0,0,8,1,255],[255,0,1,8,1,255],[255,0,2,8,1,255],[255,0,3,8,1,255],[255,0,4,8,1,255],[255,0,5,8,1,255],[255,0,6,8,1,255],[255,0,7,8,1,255],[255,0,8,8,0,255]]},{"name":"Không chuyển mạch","rows":[[0,0,0,0,0,0],[85,85,0,0,0,0],[170,170,0,0,0,0],[255,255,0,0,0,0]]},{"name":"Quét ngưỡng 0–8","rows":[[149,249,5,4,0,108],[131,166,3,3,0,37],[62,173,6,4,0,147],[11,182,5,6,1,189],[195,80,6,4,0,147],[183,132,0,4,1,51],[237,74,8,5,0,167],[88,61,2,4,1,101],[69,149,3,3,0,208],[69,29,3,3,0,88],[16,64,7,2,0,80],[39,124,8,5,0,91],[10,148,4,5,1,158],[82,248,3,4,1,170],[82,93,5,4,0,15],[229,33,2,3,1,196],[93,66,4,5,1,31],[10,158,6,3,0,148],[34,214,1,5,1,244],[211,57,8,5,0,234],[103,27,7,5,0,124],[185,12,4,5,1,181],[170,119,2,6,1,221],[241,196,0,4,1,53],[117,51,7,3,0,70],[134,78,0,3,1,200],[64,142,3,5,1,206],[86,169,5,8,1,255],[0,43,5,4,0,43],[174,67,5,6,1,237],[179,125,7,5,0,206],[78,197,1,4,1,139],[60,65,5,6,1,125],[83,231,0,4,1,180],[90,205,4,5,1,151],[1,10,4,3,0,11],[31,4,3,4,1,27],[210,232,4,4,0,58],[10,140,4,3,0,134],[73,173,2,4,1,228],[53,157,7,3,0,168],[160,76,4,5,1,236],[171,9,4,3,0,162],[127,79,2,2,0,48],[214,168,5,6,1,126],[99,222,2,6,1,189],[103,176,4,6,1,215],[216,112,3,3,0,168],[68,219,2,6,1,159],[205,107,6,4,0,166],[29,132,6,4,0,153],[45,227,5,5,0,206],[249,31,7,5,0,230],[229,90,8,7,0,191],[120,20,5,4,0,108],[224,169,8,3,0,73],[183,37,0,3,1,146],[89,218,6,3,0,131],[111,44,3,3,0,67],[23,146,5,3,0,133],[122,165,1,7,1,223],[23,218,6,5,0,205],[113,138,3,7,1,251],[245,173,5,3,0,88],[57,150,1,6,1,175],[65,11,5,3,0,74],[82,140,7,6,0,222],[2,42,0,2,1,40],[94,151,0,4,1,201],[231,105,0,4,1,142],[49,118,6,4,0,71],[91,207,6,3,0,148],[127,220,5,4,0,163],[107,41,8,2,0,66],[240,11,7,7,0,251],[138,34,7,3,0,168],[210,107,3,5,1,185],[237,103,0,3,1,138],[142,172,7,2,0,34],[223,196,4,4,0,27],[192,161,0,3,1,97],[94,46,8,3,0,112],[103,168,4,6,1,207],[1,119,2,5,1,118],[66,44,3,5,1,110],[166,55,6,3,0,145],[9,224,7,5,0,233],[64,86,8,3,0,22],[202,132,3,4,1,78],[44,255,8,5,0,211],[120,62,2,3,1,70],[50,99,0,3,1,81],[216,220,6,1,0,4],[237,173,4,1,0,64],[205,170,8,5,0,103],[220,46,3,5,1,242],[220,164,8,4,0,120],[209,12,2,6,1,221],[50,56,1,2,1,10],[159,127,2,3,1,224],[67,193,4,2,0,130],[56,96,2,3,1,88],[251,32,7,6,0,219],[155,246,6,5,0,109],[159,253,2,3,1,98],[136,14,5,3,0,134],[80,24,4,2,0,72],[163,72,8,6,0,235],[63,168,3,5,1,151],[164,178,7,3,0,22],[15,75,4,2,0,68],[192,62,4,7,1,254],[106,181,5,7,1,223],[192,206,8,3,0,14],[116,108,2,2,0,24],[253,148,8,4,0,105],[208,173,3,6,1,125],[66,186,0,5,1,248],[44,133,3,4,1,169],[226,85,4,6,1,183],[164,8,3,4,1,172],[99,108,6,4,0,15],[191,162,2,4,1,29],[22,192,0,5,1,214],[192,34,3,4,1,226],[225,69,2,3,1,164],[145,244,4,4,0,101],[171,122,0,4,1,209],[198,87,5,3,0,145],[138,24,2,3,1,146],[51,175,5,4,0,156],[119,40,8,6,0,95],[199,153,6,5,0,94],[15,2,1,3,1,13],[63,107,0,3,1,84],[53,162,1,5,1,151],[22,122,6,4,0,108],[75,45,2,4,1,102],[143,237,3,3,0,98],[77,21,1,3,1,88],[215,150,3,2,0,65],[61,185,7,2,0,132],[149,12,4,4,0,153],[208,153,1,3,1,73],[247,73,7,6,0,190],[90,196,0,5,1,158],[104,196,5,4,0,172],[3,3,4,0,0,0],[140,233,3,4,1,101],[87,133,6,4,0,210],[216,151,4,5,1,79],[235,150,4,6,1,125],[221,254,5,3,0,35],[172,89,3,6,1,245],[99,233,7,3,0,138],[67,137,4,4,0,202],[91,71,1,3,1,28],[134,160,0,3,1,38],[163,209,6,4,0,114],[97,117,8,2,0,20],[64,16,2,2,0,80],[204,57,5,6,1,245],[46,47,7,1,0,1],[138,74,0,2,1,192],[143,220,3,4,1,83],[44,217,4,6,1,245],[233,229,1,2,1,12],[82,120,3,3,0,42],[217,36,5,7,1,253],[112,5,5,5,0,117],[90,110,8,3,0,52],[89,139,5,4,0,210],[69,213,6,2,0,144],[8,202,8,3,0,194],[235,254,7,3,0,21],[123,234,3,3,0,145],[140,147,4,5,1,31],[93,164,6,6,0,249],[174,128,4,4,0,46],[137,33,7,3,0,168],[207,146,8,5,0,93],[41,89,6,3,0,112],[29,192,7,6,0,221],[238,193,5,5,0,47],[11,115,2,4,1,120],[32,145,7,4,0,177],[11,142,1,3,1,133],[51,215,0,4,1,228],[41,126,5,5,0,87],[138,64,7,4,0,202],[136,172,2,2,0,36],[53,97,4,3,0,84],[184,139,0,4,1,51],[79,20,1,5,1,91],[244,4,7,4,0,240],[201,162,7,5,0,107],[128,119,6,7,1,247],[143,210,1,5,1,93],[208,231,8,5,0,55],[45,34,2,4,1,15],[214,27,1,5,1,205],[187,109,4,5,1,214],[17,205,3,5,1,220],[109,201,8,3,0,164],[76,18,3,5,1,94],[162,141,0,5,1,47],[209,16,6,3,0,193],[153,125,5,4,0,228],[200,16,6,4,0,216],[11,202,1,3,1,193],[137,6,4,5,1,143],[36,39,4,2,0,3],[142,121,5,7,1,247],[31,197,4,5,1,218],[3,122,3,5,1,121],[125,98,8,5,0,31],[86,60,0,4,1,106],[41,163,6,3,0,138],[91,215,6,3,0,140],[207,0,2,6,1,207],[173,84,0,6,1,249],[176,16,0,2,1,160],[222,88,6,3,0,134],[129,241,4,3,0,112],[197,9,8,4,0,204],[148,99,3,7,1,247],[39,66,2,4,1,101],[8,2,8,2,0,10],[72,80,6,2,0,24],[137,174,0,4,1,39],[48,160,6,2,0,144],[10,61,2,5,1,55],[80,136,5,4,0,216],[173,121,0,4,1,212],[174,181,3,4,1,27],[47,239,2,2,0,192],[177,218,4,5,1,107],[69,123,5,5,0,62],[117,219,2,5,1,174],[124,204,7,3,0,176],[212,251,1,5,1,47],[235,70,1,5,1,173],[121,43,3,3,0,82],[199,66,1,3,1,133],[160,30,1,6,1,190],[171,186,1,2,1,17],[196,252,6,3,0,56],[161,196,8,4,0,101],[254,78,4,3,0,176],[9,153,4,2,0,144],[6,167,4,3,0,161],[180,64,7,5,0,244],[73,203,8,2,0,130],[223,74,1,4,1,149],[13,157,4,2,0,144],[172,220,1,3,1,112]]}],"total":278,"design":9,"rtl":"module lab(input wire clk, reset, input wire [7:0] x,y,z, output wire [7:0] a,b,c);\nwire [7:0] delta=x^y;\nwire [3:0] total={3'b0,delta[0]}+{3'b0,delta[1]}+{3'b0,delta[2]}+{3'b0,delta[3]}\n                +{3'b0,delta[4]}+{3'b0,delta[5]}+{3'b0,delta[6]}+{3'b0,delta[7]};\nassign a={4'b0,total}; assign b={7'b0,total>z}; assign c=delta;\nendmodule\n"}]</script><script>const $ = (selector) => document.querySelector(selector);
+const data = JSON.parse($('#lab-data').textContent);
+const state = {lab: 0, scenario: 0, sample: 0};
+let sourceUrl;
+const hex = (n) => '0x'+n.toString(16).toUpperCase().padStart(2,'0');
+const bit = (n,i) => n>>i&1;
+const span = (label, on) => '<span class="'+(on?'on':'')+'">'+label+'</span>';
+const button = (i,label,clazz='') => '<button type="button" data-row="'+i+'" class="'+clazz+'">'+label+'</button>';
+const bytes = (n) => Array.from({length:8},(_,i)=>span(bit(n,7-i),bit(n,7-i))).join('');
+const outputs = (d, r) => r.map((n,i)=>'<div><small>'+d.labels[i]+'</small><strong>'+hex(n)+'</strong></div>').join('');
+const current = () => data[state.lab].cases[state.scenario].rows;
+const stateNames = ['Test reset','Idle','Select DR','Capture DR','Shift DR','Exit1 DR','Pause DR','Exit2 DR','Update DR','Select IR','Capture IR','Shift IR','Exit1 IR','Pause IR','Exit2 IR','Update IR'];
+
+const demo = [
+  (d,[x,y,z,q,out,q0],rows) =>
+    '<section class="tape"><p>SERIAL IN '+(y&1)+' → Q7 … Q0 → SERIAL OUT '+out+'</p><div class="bits">'+bytes(q)+'</div><div class="machine">'+button(state.sample+1,'Cạnh clock kế')+'<small>'+(['Hold','Capture','Shift','Capture thắng'][x&3])+' · Q0 hiện tại '+q0+'</small></div><div class="ribbon">'+rows.map((r,i)=>button(i,i,state.sample===i?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,address,op,errors],rows) => {
+    const cells=Array.from({length:8},(_,a)=>{
+      const records=rows.slice(0,state.sample+1).filter(r=>r[3]===a);
+      const fail=records.some(r=>r[4]&1);
+      const indices=rows.flatMap((r,i)=>r[3]===a?[i]:[]);
+      const seek=indices.find(i=>i>state.sample)??indices[0];
+      return button(seek,'<small>Ô '+a+'</small><b>'+records.length+'</b>',(fail?'fault ':'')+(a===address?'picked':''));
+    }).join('');
+    return '<div class="wafer"><div class="blocks">'+cells+'</div></div><div class="hist"><h3>'+errors+' lần đọc sai</h3><p>Ô '+address+' · '+(op&8?'Đọc':'Ghi')+' · Kỳ vọng '+bit(op,2)+' · Quan sát '+bit(op,1)+'</p><label>Tiến độ March<input aria-label="Tiến độ March" type="range" min="0" max="'+(rows.length-1)+'" value="'+state.sample+'"></label><div class="ribbon">'+[0,8,24,40,56,72,79].map((i)=>button(i,'Pha '+(i===79?'cuối':i))).join('')+'</div></div>';
+  },
+  (d,[x,y,z,g,m,delta],rows) =>
+    '<div class="scope"><div class="legend"><b>MISR chuẩn</b><i>MISR đo</i></div><div class="scope-grid">'+rows.map((r,i)=>button(i,'<b>'+r[3].toString(16).toUpperCase()+'</b><i>'+r[4].toString(16).toUpperCase()+'</i><small>'+i+'</small>',(r[5]?'fault ':'')+(i===state.sample?'picked':''))).join('')+'</div><div class="verdict">'+(delta?'Hai chữ ký đang khác':'Hai chữ ký đang trùng')+' · '+hex(g)+' / '+hex(m)+'</div></div>',
+  (d,[x,y,z,physical,hit,conflict],rows) =>
+    '<section class="repair"><div class="blocks">'+Array.from({length:16},(_,i)=>{const pos=rows.findIndex(r=>(r[0]&15)===i);return button(pos<0?state.sample:pos,'WL '+i,(x&15)===i?'picked':'')}).join('')+'</div><div class="decoder"><h3>WORDLINE → '+physical+'</h3><p>Spare 0 · '+(y&128?'hàng '+(y&15):'tắt')+'<br>Spare 1 · '+(z&128?'hàng '+(z&15):'tắt')+'</p><strong>'+(!hit?'Đi thẳng':conflict?'Trùng mục · Spare 0 thắng':'Đổi sang hàng dự phòng')+'</strong></div></section>',
+  (d,[x,y,z,vote,delta],rows) =>
+    '<section class="voter"><div class="ballot">'+[x,y,z].map((r,i)=>'<div><b>'+String.fromCharCode(65+i)+'</b><div class="bits">'+bytes(r)+'</div></div>').join('')+'</div><div class="majority"><strong>'+hex(vote)+'</strong><small>MẶT NẠ BẤT ĐỒNG '+hex(delta)+'</small></div><div class="ribbon">'+rows.slice(0,8).map((r,i)=>button(i,'Mẫu '+(i+1),i===state.sample?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,value,inactive,both],rows) =>
+    '<div class="railcase"><div class="ribbon">'+rows.slice(0,8).map((r,i)=>button(i,hex(r[0])+' / '+hex(r[1]),i===state.sample?'picked':'')).join('')+'</div><div class="rails">'+Array.from({length:8},(_,j)=>{const i=7-j;const status=!bit(z,i)?'Tắt':bit(both,i)?'Lỗi 11':bit(inactive,i)?'Spacer 00':'Hợp lệ';return '<div class="'+(status==='Lỗi 11'?'fault':'')+'"><small>BIT '+i+'</small><b>'+bit(x,i)+' : '+bit(y,i)+'</b><strong>'+status+'</strong></div>'}).join('')+'</div></div>',
+  (d,[x,y,z,a,b,delta],rows) =>
+    '<section class="mask"><div class="mask-track"><small>CHUẨN</small><div class="bits">'+bytes(x)+'</div><small>ĐO</small><div class="bits">'+bytes(z)+'</div><small>CHE X</small><div class="bits">'+bytes(y)+'</div><small>LỆCH</small><div class="bits">'+bytes(delta)+'</div></div><div class="shutters">'+rows.slice(0,6).map((r,i)=>button(i,'Mặt nạ '+hex(r[1]),i===state.sample?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,payload,len,path],rows) =>
+    '<section class="segments"><div class="switchboard">'+[0,2,1,3].map((mask)=>{const flat=data[state.lab].cases.map(c=>c.rows);const destination=flat.findIndex(c=>c.some(r=>r[0]===mask));const row=flat[destination].findIndex(r=>r[0]===mask);return '<button type="button" data-case="'+destination+'" data-start="'+row+'" class="'+(x===mask?'picked':'')+'">'+['Gốc','Mở A','Chỉ yêu cầu B','Mở A + B'][mask]+'</button>'}).join('')+'</div><div class="segments-route"><strong>ROOT</strong><strong class="'+(path&2?'live':'')+'">A</strong><strong class="'+(path&4?'live':'')+'">B</strong></div><p>Payload '+hex(payload)+' · '+len+' bit</p></section>',
+  (d,[x,y,z,a,b,c],rows) =>
+    '<section class="tap"><div class="station">'+stateNames.map((name,i)=>{const index=rows.findIndex((r,k)=>r[3]===i&&k>state.sample);const first=rows.findIndex(r=>r[3]===i);return index<0&&first<0?'<span>'+name+'</span>':button(index<0?first:index,name,a===i?'picked':'');}).join('')+'</div><aside><h3>'+stateNames[a]+'</h3><div>TMS '+x+' · TDI '+y+'</div><p>IR '+hex(b)+' · DR '+hex(c)+'</p>'+button(state.sample+1,'TCK →')+'</aside></section>',
+  (d,[x,y,z,count,over,delta],rows) =>
+    '<section class="budget"><div class="gauge">'+Array.from({length:8},(_,i)=>span(i+1,count>i)).join('')+'</div><strong>'+count+' / '+z+' bit</strong><p>'+(over?'VƯỢT NGÂN SÁCH':'TRONG NGÂN SÁCH')+'</p><div class="bits">'+bytes(delta)+'</div><div class="ribbon">'+rows.slice(0,9).map((r,i)=>button(i,'Ngưỡng '+r[2],i===state.sample?'picked':'')).join('')+'</div></section>'
+];
+function render() {
+  const d=data[state.lab];
+  const rows=current();
+  const r=rows[state.sample];
+  document.body.dataset.theme=d.design;
+  $('#title').textContent=d.title;
+  $('#context').textContent=d.group;
+  $('#description').textContent=d.desc;
+  if(sourceUrl) URL.revokeObjectURL(sourceUrl);
+  sourceUrl=URL.createObjectURL(new Blob([d.rtl],{type:'text/plain'}));
+  $('#source').href=sourceUrl;
+  $('#source').download=d.slug+'.sv';
+  $('#repository').href='https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/scan-toggle-budget-meter';
+  $('#repository').textContent='Source, testbench và kết quả ↗';
+  $('#scenario').innerHTML=d.cases.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
+  $('#scenario').value=state.scenario;
+  $('#instrument').innerHTML=demo[d.design](d,r,rows);
+  $('#details').innerHTML=outputs(d,r);
+  $('#counter').textContent='Mẫu '+(state.sample+1)+' / '+rows.length+' · '+d.total+' vector đã kiểm thử';
+  $('#row-index').value=state.sample;
+  $('#row-index').max=rows.length-1;
+  document.title=d.title+' · DFT';
+}
+$('#menu').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+(d.design<3?'Nâng cấp · ':'Lab mới · ')+d.title+'</option>').join('');
+if(data.length===1) $('#lab-picker').hidden=true;
+$('#menu').addEventListener('change',e=>{state.lab=Number(e.target.value);state.scenario=0;state.sample=0;render();});
+$('#scenario').addEventListener('change',e=>{state.scenario=Number(e.target.value);state.sample=0;render();});
+function seek(n) {
+  state.sample=(n+current().length)%current().length;
+  render();
+}
+$('#instrument').addEventListener('click',e=>{
+  const control=e.target.closest('button');
+  if(!control) return;
+  const {row,case:scenario,start}=control.dataset;
+  if(scenario!==undefined) {state.scenario=Number(scenario);seek(Number(start));}
+  else if(row!==undefined) seek(Number(row));
+});
+$('#instrument').addEventListener('change',e=>{if(e.target.matches('input'))seek(Number(e.target.value));});
+$('#row-index').addEventListener('change',e=>seek(Number(e.target.value)));
+$('#prev').addEventListener('click',()=>seek(state.sample-1));
+$('#next').addEventListener('click',()=>seek(state.sample+1));
+render();
+</script></body></html>

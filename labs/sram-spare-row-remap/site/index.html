@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFT · 11/12/2026</title><style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+body{--bg:#0b161e;--panel:#152633;--accent:#8cf4cf;--text:#f4f8f6;--muted:#aec1c4;--ink:#102822;margin:0;color:var(--text);background:radial-gradient(ellipse 80% 60% at 92% 4%,var(--panel),transparent),var(--bg);min-height:100vh}
+main{width:min(100% - 36px,1100px);margin:auto;padding:30px 0 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:28px}
+header p,small{color:var(--muted);font-size:.82rem}
+header p{margin:0 0 10px;font-weight:600}
+h1{font-size:clamp(2.15rem,6vw,4.9rem);letter-spacing:-.055em;line-height:.99;margin:0}
+h3,p{margin:0 0 10px}
+#description{font-size:1.08rem;line-height:1.55;max-width:70ch}
+#context{color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+a{color:var(--accent)}
+select,button,input{font:inherit}
+button,select{background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--muted) 50%,transparent);border-radius:.4rem;padding:.5rem .7rem;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.picked,button:hover{border-color:var(--accent)}
+.controls,.machine,.footer,.switchboard,.shutters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{margin:23px 0 12px}
+#scenario,#menu{max-width:100%}
+.footer{margin:18px 0 0}
+.footer label{flex:1;min-width:185px}
+input[type=range]{accent-color:var(--accent);width:100%}
+#instrument{min-height:230px;background:var(--panel);padding:clamp(.85rem,3vw,2rem);border-radius:.8rem}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;font:600 clamp(.9rem,3vw,1.4rem) monospace}
+.bits span{display:grid;min-height:36px;place-items:center;border:1px solid var(--muted);border-radius:.25rem}
+.bits .on,.gauge .on{color:var(--ink);background:var(--accent);border-color:var(--accent);animation:glow .25s ease-out}
+@keyframes glow{from{filter:brightness(1.45)}}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+#details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;padding:10px 0 0}
+#details div{padding:8px;border-top:1px solid color-mix(in srgb,var(--muted) 35%,transparent)}
+#details strong,#details small{display:block}
+body[data-theme="0"] .machine{margin-top:15px}
+body[data-theme="0"] .tape{border-inline:6px solid var(--accent);padding:16px}
+.fault{outline:2px solid #ff8b84;outline-offset:-2px}
+body[data-theme="1"]{--bg:#201121;--panel:#38203c;--accent:#ffb66d;--muted:#d0b8d5;--ink:#3a2105}
+body[data-theme="1"] #instrument{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:12px}
+.wafer{background:repeating-linear-gradient(35deg,#362643 0 9px,#46334e 9px 13px);padding:12px;border-radius:32%;border:2px solid #906b9c}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wafer button{padding:7px 0}
+.wafer button b,.wafer button small{display:block}
+body[data-theme="2"]{--bg:#111330;--panel:#202657;--accent:#75e4ff;--muted:#bdc6ff;--ink:#0e203e}
+.scope{background:linear-gradient(#303976 1px,transparent 1px) 0 0/100% 26px #14183f;padding:15px}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:5px}
+.scope button{padding:5px}
+.scope b,.scope i,.scope small{display:block;text-align:center}
+.scope b{color:var(--accent)}
+.scope i{color:#ffb7df}
+.scope .legend{display:flex;gap:14px;margin-bottom:12px}
+.verdict{margin:12px 0 0;font-weight:700}
+body[data-theme="3"]{--bg:#132016;--panel:#26412e;--accent:#d1f38d;--muted:#c3d9be;--ink:#152709}
+.repair{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}
+.repair button{padding:12px 4px}
+.decoder{border-left:4px double var(--accent);padding:16px;background:#17251b}
+body[data-theme="4"]{--bg:#2b180d;--panel:#50321e;--accent:#ffcf87;--muted:#e3c6b0;--ink:#422000}
+.voter{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:center}
+.ballot>div{display:grid;grid-template-columns:18px 1fr;gap:4px;margin:4px 0;align-items:center}
+.majority{border-radius:50%;aspect-ratio:1;max-width:145px;display:grid;align-content:center;text-align:center;border:2px dashed var(--accent);padding:6px}
+.majority strong{font-size:clamp(1.25rem,5vw,3rem)}
+.voter .ribbon{grid-column:1/-1}
+body[data-theme="5"]{--bg:#1e1528;--panel:#352442;--accent:#f8a7dd;--muted:#dec1e6;--ink:#341629}
+.rails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.rails div{background:var(--bg);padding:10px;display:grid;gap:3px;border-radius:8px}
+.rails b{font-size:1.5rem;letter-spacing:.1em}
+.rails strong{font-size:.78rem}
+body[data-theme="6"]{--bg:#102524;--panel:#24403e;--accent:#bef2ce;--muted:#abcfc8;--ink:#12372d}
+.mask{display:grid;grid-template-columns:3fr 1fr;gap:14px}
+.mask-track{display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:4px}
+.shutters{align-content:start}
+.shutters button{width:100%}
+body[data-theme="7"]{--bg:#241e11;--panel:#413822;--accent:#ffe898;--muted:#e9d8ad;--ink:#30220a}
+.segments{max-width:740px;margin:auto}
+.segments-route{display:flex;justify-content:space-between;gap:20px;background:linear-gradient(transparent 48%,var(--accent) 48% 53%,transparent 53%);margin:25px 0}
+.segments-route strong{display:grid;place-items:center;border:2px dashed var(--accent);width:80px;aspect-ratio:1;border-radius:50%;background:var(--bg)}
+.segments-route strong:first-child,.segments-route .live{color:var(--ink);background:var(--accent)}
+body[data-theme="8"]{--bg:#141632;--panel:#25274c;--accent:#d4baff;--muted:#c6c6e9;--ink:#241642}
+.tap{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.tap aside{border-left:3px solid var(--accent);padding:15px}
+.station{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.station span,.station button{font-size:.78rem;padding:.45rem .22rem;text-align:center}
+.station span{color:var(--muted);opacity:.68}
+body[data-theme="9"]{--bg:#26151a;--panel:#44262d;--accent:#ffc0a5;--muted:#e8c1cb;--ink:#4e2929}
+.budget{text-align:center}
+.budget .bits{max-width:370px;margin:auto}
+.budget .ribbon{justify-content:center}
+.budget>strong{font-size:2rem}
+.gauge{display:flex;justify-content:center;align-items:end;gap:5px;margin-bottom:12px}
+.gauge span{width:min(40px,9vw);background:#78505b;padding:12px 0 3px}
+.gauge span:nth-child(even){padding-top:20px}
+@media(max-width:540px){
+  header{align-items:start;flex-direction:column}
+  .repair,.tap,.mask,body[data-theme="1"] #instrument{grid-template-columns:1fr}
+  .details{font-size:.8rem}
+  .tap aside{padding:5px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main><header><div><p>11/12/2026 · Design for Test</p><h1 id="title"></h1></div>
+<label id="lab-picker">Project <select id="menu"></select></label></header>
+<p id="context"></p><p id="description"></p>
+<div class="controls"><label>Ca kiểm thử <select id="scenario"></select></label></div>
+<div id="instrument"></div>
+<div class="footer"><button type="button" id="prev" aria-label="Mẫu trước">←</button><button type="button" id="next" aria-label="Mẫu sau">→</button>
+<label>Vị trí mẫu <input id="row-index" type="range" min="0" value="0"></label><span id="counter" aria-live="polite"></span></div>
+<div id="details"></div>
+<p>Demo phát lại dữ liệu Icarus Verilog. Testbench, CSV và VCD có trong gói minh chứng. <a id="source" download="rtl.sv">Source ↗</a> · <a id="repository" href="https://github.com/Thinh-2149/digital-design-labs">Repo đích ↗</a></p>
+</main><script id="lab-data" type="application/json">[{"slug":"sram-spare-row-remap","title":"SRAM spare-row remap","group":"Bộ giải mã SRAM","desc":"Hai thanh ghi sửa lỗi ánh xạ hàng bị lỗi sang hàng dự phòng. Nếu cả hai cùng khớp, hàng dự phòng 0 thắng.","labels":["Hàng yêu cầu","Mục sửa 0","Mục sửa 1","Hàng vật lý","Có thay thế","Trùng mục"],"cases":[{"name":"Hai hàng lỗi khác nhau","rows":[[0,130,137,0,0,0],[1,130,137,1,0,0],[2,130,137,16,1,0],[3,130,137,3,0,0],[4,130,137,4,0,0],[5,130,137,5,0,0],[6,130,137,6,0,0],[7,130,137,7,0,0],[8,130,137,8,0,0],[9,130,137,17,1,0],[10,130,137,10,0,0],[11,130,137,11,0,0],[12,130,137,12,0,0],[13,130,137,13,0,0],[14,130,137,14,0,0],[15,130,137,15,0,0]]},{"name":"Đụng mục ở hàng 6","rows":[[0,134,134,0,0,0],[1,134,134,1,0,0],[2,134,134,2,0,0],[3,134,134,3,0,0],[4,134,134,4,0,0],[5,134,134,5,0,0],[6,134,134,16,1,1],[7,134,134,7,0,0],[8,134,134,8,0,0],[9,134,134,9,0,0],[10,134,134,10,0,0],[11,134,134,11,0,0],[12,134,134,12,0,0],[13,134,134,13,0,0],[14,134,134,14,0,0],[15,134,134,15,0,0]]},{"name":"Mục tắt không được khớp","rows":[[0,6,134,0,0,0],[1,6,134,1,0,0],[2,6,134,2,0,0],[3,6,134,3,0,0],[4,6,134,4,0,0],[5,6,134,5,0,0],[6,6,134,17,1,0],[7,6,134,7,0,0],[8,6,134,8,0,0],[9,6,134,9,0,0],[10,6,134,10,0,0],[11,6,134,11,0,0],[12,6,134,12,0,0],[13,6,134,13,0,0],[14,6,134,14,0,0],[15,6,134,15,0,0]]},{"name":"Nhiều cấu hình","rows":[[149,249,239,5,0,0],[131,166,48,3,0,0],[62,173,60,14,0,0],[11,182,131,11,0,0],[195,80,150,3,0,0],[183,132,99,7,0,0],[237,74,224,13,0,0],[88,61,65,8,0,0],[69,149,93,16,1,0],[69,29,174,5,0,0],[16,64,241,0,0,0],[39,124,242,7,0,0],[10,148,67,10,0,0],[82,248,138,2,0,0],[82,93,68,2,0,0],[229,33,146,5,0,0],[93,66,4,13,0,0],[10,158,69,10,0,0],[34,214,109,2,0,0],[211,57,143,3,0,0],[103,27,232,7,0,0],[185,12,229,9,0,0],[170,119,101,10,0,0],[241,196,207,1,0,0],[117,51,232,5,0,0],[134,78,81,6,0,0],[64,142,111,0,0,0],[86,169,23,6,0,0],[0,43,86,0,0,0],[174,67,149,14,0,0],[179,125,115,3,0,0],[78,197,127,14,0,0],[60,65,131,12,0,0],[83,231,99,3,0,0],[90,205,220,10,0,0],[1,10,247,1,0,0],[31,4,219,15,0,0],[210,232,184,2,0,0],[10,140,94,10,0,0],[73,173,245,9,0,0],[53,157,241,5,0,0],[160,76,103,0,0,0],[171,9,121,11,0,0],[127,79,146,15,0,0],[214,168,86,6,0,0],[99,222,245,3,0,0],[103,176,85,7,0,0],[216,112,210,8,0,0],[68,219,29,4,0,0],[205,107,249,13,0,0],[29,132,123,13,0,0],[45,227,14,13,0,0],[249,31,169,17,1,0],[229,90,251,5,0,0],[120,20,203,8,0,0],[224,169,107,0,0,0],[183,37,36,7,0,0],[89,218,141,9,0,0],[111,44,93,15,0,0],[23,146,14,7,0,0],[122,165,136,10,0,0],[23,218,222,7,0,0],[113,138,39,1,0,0],[245,173,59,5,0,0],[57,150,253,9,0,0],[65,11,140,1,0,0],[82,140,187,2,0,0],[2,42,99,2,0,0],[94,151,171,14,0,0],[231,105,63,7,0,0],[49,118,114,1,0,0],[91,207,213,11,0,0],[127,220,77,15,0,0],[107,41,53,11,0,0],[240,11,97,0,0,0],[138,34,16,10,0,0],[210,107,39,2,0,0],[237,103,72,13,0,0],[142,172,79,14,0,0],[223,196,247,15,0,0],[192,161,18,0,0,0],[94,46,251,14,0,0],[103,168,85,7,0,0],[1,119,191,1,0,0],[66,44,57,2,0,0],[166,55,33,6,0,0],[9,224,97,9,0,0],[64,86,80,0,0,0],[202,132,120,10,0,0],[44,255,161,12,0,0],[120,62,2,8,0,0],[50,99,216,2,0,0],[216,220,159,8,0,0],[237,173,121,16,1,0],[205,170,179,13,0,0],[220,46,39,12,0,0],[220,164,17,12,0,0],[209,12,65,1,0,0],[50,56,127,2,0,0],[159,127,101,15,0,0],[67,193,184,3,0,0],[56,96,254,8,0,0],[251,32,133,11,0,0],[155,246,177,11,0,0],[159,253,101,15,0,0],[136,14,221,8,0,0],[80,24,139,0,0,0],[163,72,206,3,0,0],[63,168,174,15,0,0],[164,178,43,4,0,0],[15,75,76,15,0,0],[192,62,94,0,0,0],[106,181,59,10,0,0],[192,206,152,0,0,0],[116,108,29,4,0,0],[253,148,197,13,0,0],[208,173,84,0,0,0],[66,186,180,2,0,0],[44,133,12,12,0,0],[226,85,247,2,0,0],[164,8,147,4,0,0],[99,108,222,3,0,0],[191,162,65,15,0,0],[22,192,72,6,0,0],[192,34,30,0,0,0],[225,69,29,1,0,0],[145,244,139,1,0,0],[171,122,171,17,1,0],[198,87,194,6,0,0],[138,24,227,10,0,0],[51,175,59,3,0,0],[119,40,62,7,0,0],[199,153,105,7,0,0],[15,2,55,15,0,0],[63,107,171,15,0,0],[53,162,55,5,0,0],[22,122,240,6,0,0],[75,45,227,11,0,0],[143,237,21,15,0,0],[77,21,64,13,0,0],[215,150,183,17,1,0],[61,185,169,13,0,0],[149,12,31,5,0,0],[208,153,100,0,0,0],[247,73,43,7,0,0],[90,196,45,10,0,0],[104,196,77,8,0,0],[3,3,220,3,0,0],[140,233,192,12,0,0],[87,133,168,7,0,0],[216,151,4,8,0,0],[235,150,103,11,0,0],[221,254,248,13,0,0],[172,89,156,17,1,0],[99,233,25,3,0,0],[67,137,40,3,0,0],[91,71,163,11,0,0],[134,160,99,6,0,0],[163,209,78,3,0,0],[97,117,206,1,0,0],[64,16,155,0,0,0],[204,57,5,12,0,0],[46,47,88,14,0,0],[138,74,90,10,0,0],[143,220,156,15,0,0],[44,217,238,12,0,0],[233,229,46,9,0,0],[82,120,201,2,0,0],[217,36,203,9,0,0],[112,5,140,0,0,0],[90,110,179,10,0,0],[89,139,203,9,0,0],[69,213,141,16,1,0],[8,202,116,8,0,0],[235,254,142,11,0,0],[123,234,21,11,0,0],[140,147,148,12,0,0],[93,164,186,13,0,0],[174,128,238,17,1,0],[137,33,133,9,0,0],[207,146,161,15,0,0],[41,89,195,9,0,0],[29,192,106,13,0,0],[238,193,77,14,0,0],[11,115,65,11,0,0],[32,145,16,0,0,0],[11,142,226,11,0,0],[51,215,99,3,0,0],[41,126,212,9,0,0],[138,64,124,10,0,0],[136,172,254,8,0,0],[53,97,4,5,0,0],[184,139,243,8,0,0],[79,20,109,15,0,0],[244,4,250,4,0,0],[201,162,196,9,0,0],[128,119,204,0,0,0],[143,210,163,15,0,0],[208,231,89,0,0,0],[45,34,20,13,0,0],[214,27,244,6,0,0],[187,109,238,11,0,0],[17,205,93,1,0,0],[109,201,35,13,0,0],[76,18,102,12,0,0],[162,141,216,2,0,0],[209,16,123,1,0,0],[153,125,167,9,0,0],[200,16,177,8,0,0],[11,202,181,11,0,0],[137,6,238,9,0,0],[36,39,22,4,0,0],[142,121,149,14,0,0],[31,197,130,15,0,0],[3,122,192,3,0,0],[125,98,179,13,0,0],[86,60,153,6,0,0],[41,163,177,9,0,0],[91,215,150,11,0,0],[207,0,110,15,0,0],[173,84,153,13,0,0],[176,16,153,0,0,0],[222,88,33,14,0,0],[129,241,31,16,1,0],[197,9,71,5,0,0],[148,99,174,4,0,0],[39,66,83,7,0,0],[8,2,233,8,0,0],[72,80,33,8,0,0],[137,174,162,9,0,0],[48,160,114,16,1,0],[10,61,218,17,1,0],[80,136,5,0,0,0],[173,121,144,13,0,0],[174,181,12,14,0,0],[47,239,146,16,1,0],[177,218,220,1,0,0],[69,123,185,5,0,0],[117,219,245,17,1,0],[124,204,25,16,1,0],[212,251,244,17,1,0],[235,70,181,11,0,0],[121,43,255,9,0,0],[199,66,100,7,0,0],[160,30,253,0,0,0],[171,186,73,11,0,0],[196,252,168,4,0,0],[161,196,242,1,0,0],[254,78,112,14,0,0],[9,153,13,16,1,0],[6,167,238,6,0,0],[180,64,25,4,0,0],[73,203,152,9,0,0],[223,74,46,15,0,0],[13,157,130,16,1,0],[172,220,217,16,1,0]]}],"total":304,"design":3,"rtl":"module lab(input wire clk, reset, input wire [7:0] x,y,z, output wire [7:0] a,b,c);\nwire hit0=y[7] && x[3:0]==y[3:0];\nwire hit1=z[7] && x[3:0]==z[3:0];\nassign a=hit0 ? 8'd16 : hit1 ? 8'd17 : {4'b0,x[3:0]};\nassign b={7'b0,hit0||hit1};\nassign c={7'b0,hit0&&hit1};\nendmodule\n"}]</script><script>const $ = (selector) => document.querySelector(selector);
+const data = JSON.parse($('#lab-data').textContent);
+const state = {lab: 0, scenario: 0, sample: 0};
+let sourceUrl;
+const hex = (n) => '0x'+n.toString(16).toUpperCase().padStart(2,'0');
+const bit = (n,i) => n>>i&1;
+const span = (label, on) => '<span class="'+(on?'on':'')+'">'+label+'</span>';
+const button = (i,label,clazz='') => '<button type="button" data-row="'+i+'" class="'+clazz+'">'+label+'</button>';
+const bytes = (n) => Array.from({length:8},(_,i)=>span(bit(n,7-i),bit(n,7-i))).join('');
+const outputs = (d, r) => r.map((n,i)=>'<div><small>'+d.labels[i]+'</small><strong>'+hex(n)+'</strong></div>').join('');
+const current = () => data[state.lab].cases[state.scenario].rows;
+const stateNames = ['Test reset','Idle','Select DR','Capture DR','Shift DR','Exit1 DR','Pause DR','Exit2 DR','Update DR','Select IR','Capture IR','Shift IR','Exit1 IR','Pause IR','Exit2 IR','Update IR'];
+
+const demo = [
+  (d,[x,y,z,q,out,q0],rows) =>
+    '<section class="tape"><p>SERIAL IN '+(y&1)+' → Q7 … Q0 → SERIAL OUT '+out+'</p><div class="bits">'+bytes(q)+'</div><div class="machine">'+button(state.sample+1,'Cạnh clock kế')+'<small>'+(['Hold','Capture','Shift','Capture thắng'][x&3])+' · Q0 hiện tại '+q0+'</small></div><div class="ribbon">'+rows.map((r,i)=>button(i,i,state.sample===i?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,address,op,errors],rows) => {
+    const cells=Array.from({length:8},(_,a)=>{
+      const records=rows.slice(0,state.sample+1).filter(r=>r[3]===a);
+      const fail=records.some(r=>r[4]&1);
+      const indices=rows.flatMap((r,i)=>r[3]===a?[i]:[]);
+      const seek=indices.find(i=>i>state.sample)??indices[0];
+      return button(seek,'<small>Ô '+a+'</small><b>'+records.length+'</b>',(fail?'fault ':'')+(a===address?'picked':''));
+    }).join('');
+    return '<div class="wafer"><div class="blocks">'+cells+'</div></div><div class="hist"><h3>'+errors+' lần đọc sai</h3><p>Ô '+address+' · '+(op&8?'Đọc':'Ghi')+' · Kỳ vọng '+bit(op,2)+' · Quan sát '+bit(op,1)+'</p><label>Tiến độ March<input aria-label="Tiến độ March" type="range" min="0" max="'+(rows.length-1)+'" value="'+state.sample+'"></label><div class="ribbon">'+[0,8,24,40,56,72,79].map((i)=>button(i,'Pha '+(i===79?'cuối':i))).join('')+'</div></div>';
+  },
+  (d,[x,y,z,g,m,delta],rows) =>
+    '<div class="scope"><div class="legend"><b>MISR chuẩn</b><i>MISR đo</i></div><div class="scope-grid">'+rows.map((r,i)=>button(i,'<b>'+r[3].toString(16).toUpperCase()+'</b><i>'+r[4].toString(16).toUpperCase()+'</i><small>'+i+'</small>',(r[5]?'fault ':'')+(i===state.sample?'picked':''))).join('')+'</div><div class="verdict">'+(delta?'Hai chữ ký đang khác':'Hai chữ ký đang trùng')+' · '+hex(g)+' / '+hex(m)+'</div></div>',
+  (d,[x,y,z,physical,hit,conflict],rows) =>
+    '<section class="repair"><div class="blocks">'+Array.from({length:16},(_,i)=>{const pos=rows.findIndex(r=>(r[0]&15)===i);return button(pos<0?state.sample:pos,'WL '+i,(x&15)===i?'picked':'')}).join('')+'</div><div class="decoder"><h3>WORDLINE → '+physical+'</h3><p>Spare 0 · '+(y&128?'hàng '+(y&15):'tắt')+'<br>Spare 1 · '+(z&128?'hàng '+(z&15):'tắt')+'</p><strong>'+(!hit?'Đi thẳng':conflict?'Trùng mục · Spare 0 thắng':'Đổi sang hàng dự phòng')+'</strong></div></section>',
+  (d,[x,y,z,vote,delta],rows) =>
+    '<section class="voter"><div class="ballot">'+[x,y,z].map((r,i)=>'<div><b>'+String.fromCharCode(65+i)+'</b><div class="bits">'+bytes(r)+'</div></div>').join('')+'</div><div class="majority"><strong>'+hex(vote)+'</strong><small>MẶT NẠ BẤT ĐỒNG '+hex(delta)+'</small></div><div class="ribbon">'+rows.slice(0,8).map((r,i)=>button(i,'Mẫu '+(i+1),i===state.sample?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,value,inactive,both],rows) =>
+    '<div class="railcase"><div class="ribbon">'+rows.slice(0,8).map((r,i)=>button(i,hex(r[0])+' / '+hex(r[1]),i===state.sample?'picked':'')).join('')+'</div><div class="rails">'+Array.from({length:8},(_,j)=>{const i=7-j;const status=!bit(z,i)?'Tắt':bit(both,i)?'Lỗi 11':bit(inactive,i)?'Spacer 00':'Hợp lệ';return '<div class="'+(status==='Lỗi 11'?'fault':'')+'"><small>BIT '+i+'</small><b>'+bit(x,i)+' : '+bit(y,i)+'</b><strong>'+status+'</strong></div>'}).join('')+'</div></div>',
+  (d,[x,y,z,a,b,delta],rows) =>
+    '<section class="mask"><div class="mask-track"><small>CHUẨN</small><div class="bits">'+bytes(x)+'</div><small>ĐO</small><div class="bits">'+bytes(z)+'</div><small>CHE X</small><div class="bits">'+bytes(y)+'</div><small>LỆCH</small><div class="bits">'+bytes(delta)+'</div></div><div class="shutters">'+rows.slice(0,6).map((r,i)=>button(i,'Mặt nạ '+hex(r[1]),i===state.sample?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,payload,len,path],rows) =>
+    '<section class="segments"><div class="switchboard">'+[0,2,1,3].map((mask)=>{const flat=data[state.lab].cases.map(c=>c.rows);const destination=flat.findIndex(c=>c.some(r=>r[0]===mask));const row=flat[destination].findIndex(r=>r[0]===mask);return '<button type="button" data-case="'+destination+'" data-start="'+row+'" class="'+(x===mask?'picked':'')+'">'+['Gốc','Mở A','Chỉ yêu cầu B','Mở A + B'][mask]+'</button>'}).join('')+'</div><div class="segments-route"><strong>ROOT</strong><strong class="'+(path&2?'live':'')+'">A</strong><strong class="'+(path&4?'live':'')+'">B</strong></div><p>Payload '+hex(payload)+' · '+len+' bit</p></section>',
+  (d,[x,y,z,a,b,c],rows) =>
+    '<section class="tap"><div class="station">'+stateNames.map((name,i)=>{const index=rows.findIndex((r,k)=>r[3]===i&&k>state.sample);const first=rows.findIndex(r=>r[3]===i);return index<0&&first<0?'<span>'+name+'</span>':button(index<0?first:index,name,a===i?'picked':'');}).join('')+'</div><aside><h3>'+stateNames[a]+'</h3><div>TMS '+x+' · TDI '+y+'</div><p>IR '+hex(b)+' · DR '+hex(c)+'</p>'+button(state.sample+1,'TCK →')+'</aside></section>',
+  (d,[x,y,z,count,over,delta],rows) =>
+    '<section class="budget"><div class="gauge">'+Array.from({length:8},(_,i)=>span(i+1,count>i)).join('')+'</div><strong>'+count+' / '+z+' bit</strong><p>'+(over?'VƯỢT NGÂN SÁCH':'TRONG NGÂN SÁCH')+'</p><div class="bits">'+bytes(delta)+'</div><div class="ribbon">'+rows.slice(0,9).map((r,i)=>button(i,'Ngưỡng '+r[2],i===state.sample?'picked':'')).join('')+'</div></section>'
+];
+function render() {
+  const d=data[state.lab];
+  const rows=current();
+  const r=rows[state.sample];
+  document.body.dataset.theme=d.design;
+  $('#title').textContent=d.title;
+  $('#context').textContent=d.group;
+  $('#description').textContent=d.desc;
+  if(sourceUrl) URL.revokeObjectURL(sourceUrl);
+  sourceUrl=URL.createObjectURL(new Blob([d.rtl],{type:'text/plain'}));
+  $('#source').href=sourceUrl;
+  $('#source').download=d.slug+'.sv';
+  $('#repository').href='https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/sram-spare-row-remap';
+  $('#repository').textContent='Source, testbench và kết quả ↗';
+  $('#scenario').innerHTML=d.cases.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
+  $('#scenario').value=state.scenario;
+  $('#instrument').innerHTML=demo[d.design](d,r,rows);
+  $('#details').innerHTML=outputs(d,r);
+  $('#counter').textContent='Mẫu '+(state.sample+1)+' / '+rows.length+' · '+d.total+' vector đã kiểm thử';
+  $('#row-index').value=state.sample;
+  $('#row-index').max=rows.length-1;
+  document.title=d.title+' · DFT';
+}
+$('#menu').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+(d.design<3?'Nâng cấp · ':'Lab mới · ')+d.title+'</option>').join('');
+if(data.length===1) $('#lab-picker').hidden=true;
+$('#menu').addEventListener('change',e=>{state.lab=Number(e.target.value);state.scenario=0;state.sample=0;render();});
+$('#scenario').addEventListener('change',e=>{state.scenario=Number(e.target.value);state.sample=0;render();});
+function seek(n) {
+  state.sample=(n+current().length)%current().length;
+  render();
+}
+$('#instrument').addEventListener('click',e=>{
+  const control=e.target.closest('button');
+  if(!control) return;
+  const {row,case:scenario,start}=control.dataset;
+  if(scenario!==undefined) {state.scenario=Number(scenario);seek(Number(start));}
+  else if(row!==undefined) seek(Number(row));
+});
+$('#instrument').addEventListener('change',e=>{if(e.target.matches('input'))seek(Number(e.target.value));});
+$('#row-index').addEventListener('change',e=>seek(Number(e.target.value)));
+$('#prev').addEventListener('click',()=>seek(state.sample-1));
+$('#next').addEventListener('click',()=>seek(state.sample+1));
+render();
+</script></body></html>

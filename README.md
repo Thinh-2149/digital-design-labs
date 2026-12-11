@@ -159,3 +159,20 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 - [scan-fault-coverage](labs/scan-fault-coverage/) · [upstream snapshot](https://github.com/Thinh-2149/scan-fault-coverage/tree/d6ddf2562c94911cc0e6277e793508572b7f97d5)
 - [sram-self-test](labs/sram-self-test/) · [upstream snapshot](https://github.com/Thinh-2149/sram-self-test/tree/61475b60012adc900d6763308b80425a4ec52729)
 - [windowed-watchdog](labs/windowed-watchdog/) · [upstream snapshot](https://github.com/Thinh-2149/windowed-watchdog/tree/d4ac20ff89b836568ae7dd16351874972efad548)
+
+## Day 8 · Design for Test
+
+[Interactive DFT gallery](https://thinh-2149.github.io/digital-design-labs/experiments/day-08/)
+
+| Lab | Type | Source | Demo |
+|---|---|---|---|
+| Scan capture / shift | Upgrade | [Source](labs/scan-capture-shift-trace/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/scan-capture-shift-trace/) |
+| March C− fault localizer | Upgrade | [Source](labs/march-fault-localizer/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/march-fault-localizer/) |
+| BIST signature comparator | Upgrade | [Source](labs/bist-signature-comparator/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/bist-signature-comparator/) |
+| SRAM spare-row remap | New lab | [Source](labs/sram-spare-row-remap/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sram-spare-row-remap/) |
+| TMR disagreement voter | New lab | [Source](labs/tmr-disagreement-voter/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/tmr-disagreement-voter/) |
+| Dual-rail code checker | New lab | [Source](labs/dual-rail-code-checker/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/dual-rail-code-checker/) |
+| Scan unknown-response mask | New lab | [Source](labs/scan-unknown-response-mask/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/scan-unknown-response-mask/) |
+| IJTAG segment path model | New lab | [Source](labs/ijtag-segment-path-model/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ijtag-segment-path-model/) |
+| JTAG TAP state walk | New lab | [Source](labs/jtag-tap-state-walk/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/jtag-tap-state-walk/) |
+| Scan toggle budget meter | New lab | [Source](labs/scan-toggle-budget-meter/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/scan-toggle-budget-meter/) |

@@ -13,11 +13,12 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
-    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv ]]; then
+    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv || -f day08-vectors.csv ]]; then
       expected=day04-vectors.csv
       if [[ -f day05-vectors.csv ]]; then expected=day05-vectors.csv; fi
       if [[ -f day06-vectors.csv ]]; then expected=day06-vectors.csv; fi
       if [[ -f day07-vectors.csv ]]; then expected=day07-vectors.csv; fi
+      if [[ -f day08-vectors.csv ]]; then expected=day08-vectors.csv; fi
       mkdir -p dist
       sources=(rtl.sv)
       if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
@@ -118,3 +119,5 @@ mkdir -p _site/experiments/day-06
 cp site/experiments/day-06/index.html _site/experiments/day-06/index.html
 mkdir -p _site/experiments/day-07
 cp site/experiments/day-07/index.html _site/experiments/day-07/index.html
+mkdir -p _site/experiments/day-08
+cp site/experiments/day-08/index.html _site/experiments/day-08/index.html
