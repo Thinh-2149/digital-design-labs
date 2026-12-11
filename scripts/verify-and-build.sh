@@ -13,11 +13,12 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
-    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv ]]; then
+    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv || -f day08-vectors.csv ]]; then
       expected=day04-vectors.csv
       if [[ -f day05-vectors.csv ]]; then expected=day05-vectors.csv; fi
       if [[ -f day06-vectors.csv ]]; then expected=day06-vectors.csv; fi
       if [[ -f day07-vectors.csv ]]; then expected=day07-vectors.csv; fi
+      if [[ -f day08-vectors.csv ]]; then expected=day08-vectors.csv; fi
       mkdir -p dist
       sources=(rtl.sv)
       if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
@@ -67,7 +68,11 @@ for lab in labs/*/; do
         cp index.html vectors.json dist/
         cp trace.vcd vectors.json "$out/"
         ;;
-      clock-domain-mailbox)
+      sram-self-test|scan-chain-registers|windowed-watchdog)
+        bash verify.sh
+        cp build/*.log build/*.vcd build/samples.csv "$out/"
+        ;;
+      clock-domain-mailbox|march-memory-test|scan-fault-coverage|logic-bist-signature|ecc-memory-scrubber)
         mkdir -p dist
         iverilog -g2012 -s experiment -o simulation reference.sv
         vvp simulation | tee "$out/simulation.log"
@@ -114,3 +119,5 @@ mkdir -p _site/experiments/day-06
 cp site/experiments/day-06/index.html _site/experiments/day-06/index.html
 mkdir -p _site/experiments/day-07
 cp site/experiments/day-07/index.html _site/experiments/day-07/index.html
+mkdir -p _site/experiments/day-08
+cp site/experiments/day-08/index.html _site/experiments/day-08/index.html

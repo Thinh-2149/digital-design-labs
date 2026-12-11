@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFT · 11/12/2026</title><style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+body{--bg:#0b161e;--panel:#152633;--accent:#8cf4cf;--text:#f4f8f6;--muted:#aec1c4;--ink:#102822;margin:0;color:var(--text);background:radial-gradient(ellipse 80% 60% at 92% 4%,var(--panel),transparent),var(--bg);min-height:100vh}
+main{width:min(100% - 36px,1100px);margin:auto;padding:30px 0 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:28px}
+header p,small{color:var(--muted);font-size:.82rem}
+header p{margin:0 0 10px;font-weight:600}
+h1{font-size:clamp(2.15rem,6vw,4.9rem);letter-spacing:-.055em;line-height:.99;margin:0}
+h3,p{margin:0 0 10px}
+#description{font-size:1.08rem;line-height:1.55;max-width:70ch}
+#context{color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+a{color:var(--accent)}
+select,button,input{font:inherit}
+button,select{background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--muted) 50%,transparent);border-radius:.4rem;padding:.5rem .7rem;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.picked,button:hover{border-color:var(--accent)}
+.controls,.machine,.footer,.switchboard,.shutters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{margin:23px 0 12px}
+#scenario,#menu{max-width:100%}
+.footer{margin:18px 0 0}
+.footer label{flex:1;min-width:185px}
+input[type=range]{accent-color:var(--accent);width:100%}
+#instrument{min-height:230px;background:var(--panel);padding:clamp(.85rem,3vw,2rem);border-radius:.8rem}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;font:600 clamp(.9rem,3vw,1.4rem) monospace}
+.bits span{display:grid;min-height:36px;place-items:center;border:1px solid var(--muted);border-radius:.25rem}
+.bits .on,.gauge .on{color:var(--ink);background:var(--accent);border-color:var(--accent);animation:glow .25s ease-out}
+@keyframes glow{from{filter:brightness(1.45)}}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+#details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;padding:10px 0 0}
+#details div{padding:8px;border-top:1px solid color-mix(in srgb,var(--muted) 35%,transparent)}
+#details strong,#details small{display:block}
+body[data-theme="0"] .machine{margin-top:15px}
+body[data-theme="0"] .tape{border-inline:6px solid var(--accent);padding:16px}
+.fault{outline:2px solid #ff8b84;outline-offset:-2px}
+body[data-theme="1"]{--bg:#201121;--panel:#38203c;--accent:#ffb66d;--muted:#d0b8d5;--ink:#3a2105}
+body[data-theme="1"] #instrument{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:12px}
+.wafer{background:repeating-linear-gradient(35deg,#362643 0 9px,#46334e 9px 13px);padding:12px;border-radius:32%;border:2px solid #906b9c}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wafer button{padding:7px 0}
+.wafer button b,.wafer button small{display:block}
+body[data-theme="2"]{--bg:#111330;--panel:#202657;--accent:#75e4ff;--muted:#bdc6ff;--ink:#0e203e}
+.scope{background:linear-gradient(#303976 1px,transparent 1px) 0 0/100% 26px #14183f;padding:15px}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:5px}
+.scope button{padding:5px}
+.scope b,.scope i,.scope small{display:block;text-align:center}
+.scope b{color:var(--accent)}
+.scope i{color:#ffb7df}
+.scope .legend{display:flex;gap:14px;margin-bottom:12px}
+.verdict{margin:12px 0 0;font-weight:700}
+body[data-theme="3"]{--bg:#132016;--panel:#26412e;--accent:#d1f38d;--muted:#c3d9be;--ink:#152709}
+.repair{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}
+.repair button{padding:12px 4px}
+.decoder{border-left:4px double var(--accent);padding:16px;background:#17251b}
+body[data-theme="4"]{--bg:#2b180d;--panel:#50321e;--accent:#ffcf87;--muted:#e3c6b0;--ink:#422000}
+.voter{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:center}
+.ballot>div{display:grid;grid-template-columns:18px 1fr;gap:4px;margin:4px 0;align-items:center}
+.majority{border-radius:50%;aspect-ratio:1;max-width:145px;display:grid;align-content:center;text-align:center;border:2px dashed var(--accent);padding:6px}
+.majority strong{font-size:clamp(1.25rem,5vw,3rem)}
+.voter .ribbon{grid-column:1/-1}
+body[data-theme="5"]{--bg:#1e1528;--panel:#352442;--accent:#f8a7dd;--muted:#dec1e6;--ink:#341629}
+.rails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.rails div{background:var(--bg);padding:10px;display:grid;gap:3px;border-radius:8px}
+.rails b{font-size:1.5rem;letter-spacing:.1em}
+.rails strong{font-size:.78rem}
+body[data-theme="6"]{--bg:#102524;--panel:#24403e;--accent:#bef2ce;--muted:#abcfc8;--ink:#12372d}
+.mask{display:grid;grid-template-columns:3fr 1fr;gap:14px}
+.mask-track{display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:4px}
+.shutters{align-content:start}
+.shutters button{width:100%}
+body[data-theme="7"]{--bg:#241e11;--panel:#413822;--accent:#ffe898;--muted:#e9d8ad;--ink:#30220a}
+.segments{max-width:740px;margin:auto}
+.segments-route{display:flex;justify-content:space-between;gap:20px;background:linear-gradient(transparent 48%,var(--accent) 48% 53%,transparent 53%);margin:25px 0}
+.segments-route strong{display:grid;place-items:center;border:2px dashed var(--accent);width:80px;aspect-ratio:1;border-radius:50%;background:var(--bg)}
+.segments-route strong:first-child,.segments-route .live{color:var(--ink);background:var(--accent)}
+body[data-theme="8"]{--bg:#141632;--panel:#25274c;--accent:#d4baff;--muted:#c6c6e9;--ink:#241642}
+.tap{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.tap aside{border-left:3px solid var(--accent);padding:15px}
+.station{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.station span,.station button{font-size:.78rem;padding:.45rem .22rem;text-align:center}
+.station span{color:var(--muted);opacity:.68}
+body[data-theme="9"]{--bg:#26151a;--panel:#44262d;--accent:#ffc0a5;--muted:#e8c1cb;--ink:#4e2929}
+.budget{text-align:center}
+.budget .bits{max-width:370px;margin:auto}
+.budget .ribbon{justify-content:center}
+.budget>strong{font-size:2rem}
+.gauge{display:flex;justify-content:center;align-items:end;gap:5px;margin-bottom:12px}
+.gauge span{width:min(40px,9vw);background:#78505b;padding:12px 0 3px}
+.gauge span:nth-child(even){padding-top:20px}
+@media(max-width:540px){
+  header{align-items:start;flex-direction:column}
+  .repair,.tap,.mask,body[data-theme="1"] #instrument{grid-template-columns:1fr}
+  .details{font-size:.8rem}
+  .tap aside{padding:5px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main><header><div><p>11/12/2026 · Design for Test</p><h1 id="title"></h1></div>
+<label id="lab-picker">Project <select id="menu"></select></label></header>
+<p id="context"></p><p id="description"></p>
+<div class="controls"><label>Ca kiểm thử <select id="scenario"></select></label></div>
+<div id="instrument"></div>
+<div class="footer"><button type="button" id="prev" aria-label="Mẫu trước">←</button><button type="button" id="next" aria-label="Mẫu sau">→</button>
+<label>Vị trí mẫu <input id="row-index" type="range" min="0" value="0"></label><span id="counter" aria-live="polite"></span></div>
+<div id="details"></div>
+<p>Demo phát lại dữ liệu Icarus Verilog. Testbench, CSV và VCD có trong gói minh chứng. <a id="source" download="rtl.sv">Source ↗</a> · <a id="repository" href="https://github.com/Thinh-2149/digital-design-labs">Repo đích ↗</a></p>
+</main><script id="lab-data" type="application/json">[{"slug":"tmr-disagreement-voter","title":"TMR disagreement voter","group":"Redundancy","desc":"Ba bản sao được bỏ phiếu theo từng bit. Mặt nạ bất đồng giữ lại bằng chứng dù đầu ra đã được sửa.","labels":["Bản sao A","Bản sao B","Bản sao C","Đa số","Bất đồng","Lệch đa số"],"cases":[{"name":"Ba bản sao đồng thuận","rows":[[0,0,0,0,0,0],[85,85,85,85,0,0],[170,170,170,170,0,0],[255,255,255,255,0,0]]},{"name":"Một bản sao bị lật bit","rows":[[85,85,84,85,1,1],[85,85,87,85,2,2],[85,85,81,85,4,4],[85,85,93,85,8,8],[85,85,69,85,16,16],[85,85,117,85,32,32],[85,85,21,85,64,64],[85,85,213,85,128,128]]},{"name":"Hai bản sao cùng lệch","rows":[[85,84,84,84,1,1],[85,87,87,87,2,2],[85,81,81,81,4,4],[85,93,93,93,8,8],[85,69,69,69,16,16],[85,117,117,117,32,32],[85,21,21,21,64,64],[85,213,213,213,128,128]]},{"name":"Ma trận đa số","rows":[[149,249,239,253,126,126],[131,166,48,162,183,183],[62,173,60,60,147,147],[11,182,131,131,189,189],[195,80,150,210,215,215],[183,132,99,167,247,247],[237,74,224,232,175,175],[88,61,65,89,125,125],[69,149,93,85,216,216],[69,29,174,13,251,251],[16,64,241,80,241,241],[39,124,242,118,223,223],[10,148,67,2,223,223],[82,248,138,218,250,250],[82,93,68,84,31,31],[229,33,146,161,247,247],[93,66,4,68,95,95],[10,158,69,14,223,223],[34,214,109,102,255,255],[211,57,143,155,254,254],[103,27,232,107,255,255],[185,12,229,173,253,253],[170,119,101,103,223,223],[241,196,207,197,63,63],[117,51,232,113,223,223],[134,78,81,70,223,223],[64,142,111,78,239,239],[86,169,23,23,255,255],[0,43,86,2,127,127],[174,67,149,135,255,255],[179,125,115,115,206,206],[78,197,127,79,187,187],[60,65,131,1,255,255],[83,231,99,99,180,180],[90,205,220,220,151,151],[1,10,247,3,255,255],[31,4,219,31,223,223],[210,232,184,248,122,122],[10,140,94,14,214,214],[73,173,245,237,252,252],[53,157,241,181,236,236],[160,76,103,100,239,239],[171,9,121,41,242,242],[127,79,146,95,253,253],[214,168,86,214,254,254],[99,222,245,247,191,191],[103,176,85,117,247,247],[216,112,210,208,170,170],[68,219,29,93,223,223],[205,107,249,233,182,182],[29,132,123,29,255,255],[45,227,14,47,239,239],[249,31,169,185,246,246],[229,90,251,251,191,191],[120,20,203,88,255,255],[224,169,107,233,203,203],[183,37,36,37,147,147],[89,218,141,217,215,215],[111,44,93,109,115,115],[23,146,14,22,157,157],[122,165,136,168,255,255],[23,218,222,222,205,205],[113,138,39,35,255,255],[245,173,59,189,222,222],[57,150,253,189,239,239],[65,11,140,9,207,207],[82,140,187,154,255,255],[2,42,99,34,105,105],[94,151,171,159,253,253],[231,105,63,111,222,222],[49,118,114,114,71,71],[91,207,213,223,158,158],[127,220,77,93,179,179],[107,41,53,41,94,94],[240,11,97,97,251,251],[138,34,16,2,186,186],[210,107,39,99,253,253],[237,103,72,109,175,175],[142,172,79,142,227,227],[223,196,247,215,59,59],[192,161,18,128,243,243],[94,46,251,126,245,245],[103,168,85,101,255,255],[1,119,191,55,254,254],[66,44,57,40,127,127],[166,55,33,39,151,151],[9,224,97,97,233,233],[64,86,80,80,22,22],[202,132,120,200,254,254],[44,255,161,173,223,223],[120,62,2,58,126,126],[50,99,216,114,251,251],[216,220,159,220,71,71],[237,173,121,237,212,212],[205,170,179,171,127,127],[220,46,39,46,251,251],[220,164,17,148,253,253],[209,12,65,65,221,221],[50,56,127,58,79,79],[159,127,101,127,250,250],[67,193,184,193,251,251],[56,96,254,120,222,222],[251,32,133,161,255,255],[155,246,177,179,111,111],[159,253,101,253,250,250],[136,14,221,140,215,215],[80,24,139,24,219,219],[163,72,206,202,239,239],[63,168,174,174,151,151],[164,178,43,162,159,159],[15,75,76,79,71,71],[192,62,94,94,254,254],[106,181,59,59,223,223],[192,206,152,200,94,94],[116,108,29,124,121,121],[253,148,197,213,121,121],[208,173,84,212,253,253],[66,186,180,178,254,254],[44,133,12,12,169,169],[226,85,247,247,183,183],[164,8,147,128,191,191],[99,108,222,110,191,191],[191,162,65,163,255,255],[22,192,72,64,222,222],[192,34,30,2,254,254],[225,69,29,69,252,252],[145,244,139,145,127,127],[171,122,171,171,209,209],[198,87,194,198,149,149],[138,24,227,138,251,251],[51,175,59,59,156,156],[119,40,62,62,95,95],[199,153,105,201,254,254],[15,2,55,7,61,61],[63,107,171,43,212,212],[53,162,55,55,151,151],[22,122,240,114,238,238],[75,45,227,107,238,238],[143,237,21,141,250,250],[77,21,64,69,93,93],[215,150,183,151,97,97],[61,185,169,185,148,148],[149,12,31,29,155,155],[208,153,100,208,253,253],[247,73,43,107,254,254],[90,196,45,76,255,255],[104,196,77,76,173,173],[3,3,220,3,223,223],[140,233,192,200,109,109],[87,133,168,133,255,255],[216,151,4,148,223,223],[235,150,103,231,253,253],[221,254,248,252,39,39],[172,89,156,156,245,245],[99,233,25,105,250,250],[67,137,40,9,235,235],[91,71,163,67,252,252],[134,160,99,162,231,231],[163,209,78,195,255,255],[97,117,206,101,191,191],[64,16,155,16,219,219],[204,57,5,13,253,253],[46,47,88,46,119,119],[138,74,90,74,208,208],[143,220,156,156,83,83],[44,217,238,236,247,247],[233,229,46,237,207,207],[82,120,201,88,187,187],[217,36,203,201,255,255],[112,5,140,4,253,253],[90,110,179,122,253,253],[89,139,203,203,210,210],[69,213,141,197,216,216],[8,202,116,72,254,254],[235,254,142,238,117,117],[123,234,21,123,255,255],[140,147,148,148,31,31],[93,164,186,188,255,255],[174,128,238,174,110,110],[137,33,133,129,172,172],[207,146,161,131,127,127],[41,89,195,73,250,250],[29,192,106,72,255,255],[238,193,77,205,175,175],[11,115,65,67,122,122],[32,145,16,16,177,177],[11,142,226,138,237,237],[51,215,99,115,244,244],[41,126,212,124,255,255],[138,64,124,72,254,254],[136,172,254,172,118,118],[53,97,4,37,117,117],[184,139,243,187,123,123],[79,20,109,77,123,123],[244,4,250,244,254,254],[201,162,196,192,111,111],[128,119,204,196,255,255],[143,210,163,131,125,125],[208,231,89,209,191,191],[45,34,20,36,63,63],[214,27,244,214,239,239],[187,109,238,239,215,215],[17,205,93,93,220,220],[109,201,35,105,238,238],[76,18,102,70,126,126],[162,141,216,136,127,127],[209,16,123,81,235,235],[153,125,167,189,254,254],[200,16,177,144,249,249],[11,202,181,139,255,255],[137,6,238,142,239,239],[36,39,22,38,51,51],[142,121,149,157,255,255],[31,197,130,135,223,223],[3,122,192,66,251,251],[125,98,179,115,223,223],[86,60,153,28,239,239],[41,163,177,161,154,154],[91,215,150,215,205,205],[207,0,110,78,239,239],[173,84,153,157,253,253],[176,16,153,144,169,169],[222,88,33,88,255,255],[129,241,31,145,254,254],[197,9,71,69,206,206],[148,99,174,166,255,255],[39,66,83,67,117,117],[8,2,233,8,235,235],[72,80,33,64,121,121],[137,174,162,170,47,47],[48,160,114,48,210,210],[10,61,218,26,247,247],[80,136,5,0,221,221],[173,121,144,185,253,253],[174,181,12,172,187,187],[47,239,146,175,253,253],[177,218,220,216,111,111],[69,123,185,121,254,254],[117,219,245,245,174,174],[124,204,25,92,245,245],[212,251,244,244,47,47],[235,70,181,231,255,255],[121,43,255,123,214,214],[199,66,100,70,167,167],[160,30,253,188,255,255],[171,186,73,171,243,243],[196,252,168,236,124,124],[161,196,242,224,119,119],[254,78,112,126,190,190],[9,153,13,9,148,148],[6,167,238,166,233,233],[180,64,25,16,253,253],[73,203,152,201,211,211],[223,74,46,78,245,245],[13,157,130,141,159,159],[172,220,217,220,117,117]]}],"total":276,"design":4,"rtl":"module lab(input wire clk, reset, input wire [7:0] x,y,z, output wire [7:0] a,b,c);\nassign a=(x&y)|(x&z)|(y&z);\nassign b=(x^y)|(y^z);\nassign c=(x^a)|(y^a)|(z^a);\nendmodule\n"}]</script><script>const $ = (selector) => document.querySelector(selector);
+const data = JSON.parse($('#lab-data').textContent);
+const state = {lab: 0, scenario: 0, sample: 0};
+let sourceUrl;
+const hex = (n) => '0x'+n.toString(16).toUpperCase().padStart(2,'0');
+const bit = (n,i) => n>>i&1;
+const span = (label, on) => '<span class="'+(on?'on':'')+'">'+label+'</span>';
+const button = (i,label,clazz='') => '<button type="button" data-row="'+i+'" class="'+clazz+'">'+label+'</button>';
+const bytes = (n) => Array.from({length:8},(_,i)=>span(bit(n,7-i),bit(n,7-i))).join('');
+const outputs = (d, r) => r.map((n,i)=>'<div><small>'+d.labels[i]+'</small><strong>'+hex(n)+'</strong></div>').join('');
+const current = () => data[state.lab].cases[state.scenario].rows;
+const stateNames = ['Test reset','Idle','Select DR','Capture DR','Shift DR','Exit1 DR','Pause DR','Exit2 DR','Update DR','Select IR','Capture IR','Shift IR','Exit1 IR','Pause IR','Exit2 IR','Update IR'];
+
+const demo = [
+  (d,[x,y,z,q,out,q0],rows) =>
+    '<section class="tape"><p>SERIAL IN '+(y&1)+' → Q7 … Q0 → SERIAL OUT '+out+'</p><div class="bits">'+bytes(q)+'</div><div class="machine">'+button(state.sample+1,'Cạnh clock kế')+'<small>'+(['Hold','Capture','Shift','Capture thắng'][x&3])+' · Q0 hiện tại '+q0+'</small></div><div class="ribbon">'+rows.map((r,i)=>button(i,i,state.sample===i?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,address,op,errors],rows) => {
+    const cells=Array.from({length:8},(_,a)=>{
+      const records=rows.slice(0,state.sample+1).filter(r=>r[3]===a);
+      const fail=records.some(r=>r[4]&1);
+      const indices=rows.flatMap((r,i)=>r[3]===a?[i]:[]);
+      const seek=indices.find(i=>i>state.sample)??indices[0];
+      return button(seek,'<small>Ô '+a+'</small><b>'+records.length+'</b>',(fail?'fault ':'')+(a===address?'picked':''));
+    }).join('');
+    return '<div class="wafer"><div class="blocks">'+cells+'</div></div><div class="hist"><h3>'+errors+' lần đọc sai</h3><p>Ô '+address+' · '+(op&8?'Đọc':'Ghi')+' · Kỳ vọng '+bit(op,2)+' · Quan sát '+bit(op,1)+'</p><label>Tiến độ March<input aria-label="Tiến độ March" type="range" min="0" max="'+(rows.length-1)+'" value="'+state.sample+'"></label><div class="ribbon">'+[0,8,24,40,56,72,79].map((i)=>button(i,'Pha '+(i===79?'cuối':i))).join('')+'</div></div>';
+  },
+  (d,[x,y,z,g,m,delta],rows) =>
+    '<div class="scope"><div class="legend"><b>MISR chuẩn</b><i>MISR đo</i></div><div class="scope-grid">'+rows.map((r,i)=>button(i,'<b>'+r[3].toString(16).toUpperCase()+'</b><i>'+r[4].toString(16).toUpperCase()+'</i><small>'+i+'</small>',(r[5]?'fault ':'')+(i===state.sample?'picked':''))).join('')+'</div><div class="verdict">'+(delta?'Hai chữ ký đang khác':'Hai chữ ký đang trùng')+' · '+hex(g)+' / '+hex(m)+'</div></div>',
+  (d,[x,y,z,physical,hit,conflict],rows) =>
+    '<section class="repair"><div class="blocks">'+Array.from({length:16},(_,i)=>{const pos=rows.findIndex(r=>(r[0]&15)===i);return button(pos<0?state.sample:pos,'WL '+i,(x&15)===i?'picked':'')}).join('')+'</div><div class="decoder"><h3>WORDLINE → '+physical+'</h3><p>Spare 0 · '+(y&128?'hàng '+(y&15):'tắt')+'<br>Spare 1 · '+(z&128?'hàng '+(z&15):'tắt')+'</p><strong>'+(!hit?'Đi thẳng':conflict?'Trùng mục · Spare 0 thắng':'Đổi sang hàng dự phòng')+'</strong></div></section>',
+  (d,[x,y,z,vote,delta],rows) =>
+    '<section class="voter"><div class="ballot">'+[x,y,z].map((r,i)=>'<div><b>'+String.fromCharCode(65+i)+'</b><div class="bits">'+bytes(r)+'</div></div>').join('')+'</div><div class="majority"><strong>'+hex(vote)+'</strong><small>MẶT NẠ BẤT ĐỒNG '+hex(delta)+'</small></div><div class="ribbon">'+rows.slice(0,8).map((r,i)=>button(i,'Mẫu '+(i+1),i===state.sample?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,value,inactive,both],rows) =>
+    '<div class="railcase"><div class="ribbon">'+rows.slice(0,8).map((r,i)=>button(i,hex(r[0])+' / '+hex(r[1]),i===state.sample?'picked':'')).join('')+'</div><div class="rails">'+Array.from({length:8},(_,j)=>{const i=7-j;const status=!bit(z,i)?'Tắt':bit(both,i)?'Lỗi 11':bit(inactive,i)?'Spacer 00':'Hợp lệ';return '<div class="'+(status==='Lỗi 11'?'fault':'')+'"><small>BIT '+i+'</small><b>'+bit(x,i)+' : '+bit(y,i)+'</b><strong>'+status+'</strong></div>'}).join('')+'</div></div>',
+  (d,[x,y,z,a,b,delta],rows) =>
+    '<section class="mask"><div class="mask-track"><small>CHUẨN</small><div class="bits">'+bytes(x)+'</div><small>ĐO</small><div class="bits">'+bytes(z)+'</div><small>CHE X</small><div class="bits">'+bytes(y)+'</div><small>LỆCH</small><div class="bits">'+bytes(delta)+'</div></div><div class="shutters">'+rows.slice(0,6).map((r,i)=>button(i,'Mặt nạ '+hex(r[1]),i===state.sample?'picked':'')).join('')+'</div></section>',
+  (d,[x,y,z,payload,len,path],rows) =>
+    '<section class="segments"><div class="switchboard">'+[0,2,1,3].map((mask)=>{const flat=data[state.lab].cases.map(c=>c.rows);const destination=flat.findIndex(c=>c.some(r=>r[0]===mask));const row=flat[destination].findIndex(r=>r[0]===mask);return '<button type="button" data-case="'+destination+'" data-start="'+row+'" class="'+(x===mask?'picked':'')+'">'+['Gốc','Mở A','Chỉ yêu cầu B','Mở A + B'][mask]+'</button>'}).join('')+'</div><div class="segments-route"><strong>ROOT</strong><strong class="'+(path&2?'live':'')+'">A</strong><strong class="'+(path&4?'live':'')+'">B</strong></div><p>Payload '+hex(payload)+' · '+len+' bit</p></section>',
+  (d,[x,y,z,a,b,c],rows) =>
+    '<section class="tap"><div class="station">'+stateNames.map((name,i)=>{const index=rows.findIndex((r,k)=>r[3]===i&&k>state.sample);const first=rows.findIndex(r=>r[3]===i);return index<0&&first<0?'<span>'+name+'</span>':button(index<0?first:index,name,a===i?'picked':'');}).join('')+'</div><aside><h3>'+stateNames[a]+'</h3><div>TMS '+x+' · TDI '+y+'</div><p>IR '+hex(b)+' · DR '+hex(c)+'</p>'+button(state.sample+1,'TCK →')+'</aside></section>',
+  (d,[x,y,z,count,over,delta],rows) =>
+    '<section class="budget"><div class="gauge">'+Array.from({length:8},(_,i)=>span(i+1,count>i)).join('')+'</div><strong>'+count+' / '+z+' bit</strong><p>'+(over?'VƯỢT NGÂN SÁCH':'TRONG NGÂN SÁCH')+'</p><div class="bits">'+bytes(delta)+'</div><div class="ribbon">'+rows.slice(0,9).map((r,i)=>button(i,'Ngưỡng '+r[2],i===state.sample?'picked':'')).join('')+'</div></section>'
+];
+function render() {
+  const d=data[state.lab];
+  const rows=current();
+  const r=rows[state.sample];
+  document.body.dataset.theme=d.design;
+  $('#title').textContent=d.title;
+  $('#context').textContent=d.group;
+  $('#description').textContent=d.desc;
+  if(sourceUrl) URL.revokeObjectURL(sourceUrl);
+  sourceUrl=URL.createObjectURL(new Blob([d.rtl],{type:'text/plain'}));
+  $('#source').href=sourceUrl;
+  $('#source').download=d.slug+'.sv';
+  $('#repository').href='https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/tmr-disagreement-voter';
+  $('#repository').textContent='Source, testbench và kết quả ↗';
+  $('#scenario').innerHTML=d.cases.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
+  $('#scenario').value=state.scenario;
+  $('#instrument').innerHTML=demo[d.design](d,r,rows);
+  $('#details').innerHTML=outputs(d,r);
+  $('#counter').textContent='Mẫu '+(state.sample+1)+' / '+rows.length+' · '+d.total+' vector đã kiểm thử';
+  $('#row-index').value=state.sample;
+  $('#row-index').max=rows.length-1;
+  document.title=d.title+' · DFT';
+}
+$('#menu').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+(d.design<3?'Nâng cấp · ':'Lab mới · ')+d.title+'</option>').join('');
+if(data.length===1) $('#lab-picker').hidden=true;
+$('#menu').addEventListener('change',e=>{state.lab=Number(e.target.value);state.scenario=0;state.sample=0;render();});
+$('#scenario').addEventListener('change',e=>{state.scenario=Number(e.target.value);state.sample=0;render();});
+function seek(n) {
+  state.sample=(n+current().length)%current().length;
+  render();
+}
+$('#instrument').addEventListener('click',e=>{
+  const control=e.target.closest('button');
+  if(!control) return;
+  const {row,case:scenario,start}=control.dataset;
+  if(scenario!==undefined) {state.scenario=Number(scenario);seek(Number(start));}
+  else if(row!==undefined) seek(Number(row));
+});
+$('#instrument').addEventListener('change',e=>{if(e.target.matches('input'))seek(Number(e.target.value));});
+$('#row-index').addEventListener('change',e=>seek(Number(e.target.value)));
+$('#prev').addEventListener('click',()=>seek(state.sample-1));
+$('#next').addEventListener('click',()=>seek(state.sample+1));
+render();
+</script></body></html>
