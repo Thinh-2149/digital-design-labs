@@ -67,7 +67,11 @@ for lab in labs/*/; do
         cp index.html vectors.json dist/
         cp trace.vcd vectors.json "$out/"
         ;;
-      clock-domain-mailbox)
+      sram-self-test|scan-chain-registers|windowed-watchdog)
+        bash verify.sh
+        cp build/*.log build/*.vcd build/samples.csv "$out/"
+        ;;
+      clock-domain-mailbox|march-memory-test|scan-fault-coverage|logic-bist-signature|ecc-memory-scrubber)
         mkdir -p dist
         iverilog -g2012 -s experiment -o simulation reference.sv
         vvp simulation | tee "$out/simulation.log"

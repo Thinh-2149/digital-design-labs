@@ -149,3 +149,13 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | Raster Blanking Timing | New lab | [Source](labs/raster-blanking-timing/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/raster-blanking-timing/) |
 | Sprite Box Overlap | New lab | [Source](labs/sprite-box-overlap/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/sprite-box-overlap/) |
 | Scanline Span Clipper | New lab | [Source](labs/scanline-span-clipper/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/scanline-span-clipper/) |
+
+## Day 8 · Legacy DFT and reliability migration
+
+- [ecc-memory-scrubber](labs/ecc-memory-scrubber/) · [upstream snapshot](https://github.com/Thinh-2149/ecc-memory-scrubber/tree/c4e567c493c51833e266eabbd648ce533a56a4f1)
+- [logic-bist-signature](labs/logic-bist-signature/) · [upstream snapshot](https://github.com/Thinh-2149/logic-bist-signature/tree/5b40e5199386b5f363c0b85ddc5c3d70717a5c3d)
+- [march-memory-test](labs/march-memory-test/) · [upstream snapshot](https://github.com/Thinh-2149/march-memory-test/tree/300dd0dc165a6fe6ac0b3a070a7af6bce27dadd5)
+- [scan-chain-registers](labs/scan-chain-registers/) · [upstream snapshot](https://github.com/Thinh-2149/scan-chain-registers/tree/a28166993edceb1716eb1d7558f8c791d0dfc89b)
+- [scan-fault-coverage](labs/scan-fault-coverage/) · [upstream snapshot](https://github.com/Thinh-2149/scan-fault-coverage/tree/d6ddf2562c94911cc0e6277e793508572b7f97d5)
+- [sram-self-test](labs/sram-self-test/) · [upstream snapshot](https://github.com/Thinh-2149/sram-self-test/tree/61475b60012adc900d6763308b80425a4ec52729)
+- [windowed-watchdog](labs/windowed-watchdog/) · [upstream snapshot](https://github.com/Thinh-2149/windowed-watchdog/tree/d4ac20ff89b836568ae7dd16351874972efad548)
