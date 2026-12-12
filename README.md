@@ -176,3 +176,17 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 | IJTAG segment path model | New lab | [Source](labs/ijtag-segment-path-model/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/ijtag-segment-path-model/) |
 | JTAG TAP state walk | New lab | [Source](labs/jtag-tap-state-walk/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/jtag-tap-state-walk/) |
 | Scan toggle budget meter | New lab | [Source](labs/scan-toggle-budget-meter/) | [Demo](https://thinh-2149.github.io/digital-design-labs/labs/scan-toggle-budget-meter/) |
+
+## Day 9 · Legacy RTL
+
+- Upstream [matrix-keypad-scanner](https://github.com/Thinh-2149/matrix-keypad-scanner) at [`61ae67f80efae6f37e36fdb04fcbe1b089cbd8e4`](https://github.com/Thinh-2149/matrix-keypad-scanner/tree/61ae67f80efae6f37e36fdb04fcbe1b089cbd8e4).
+- Upstream [quadrature-decoder](https://github.com/Thinh-2149/quadrature-decoder) at [`a1db9fd093effe40e7d700dd710bdfff268be43a`](https://github.com/Thinh-2149/quadrature-decoder/tree/a1db9fd093effe40e7d700dd710bdfff268be43a).
+- Upstream [integer-square-root](https://github.com/Thinh-2149/integer-square-root) at [`292fb7c7b474d9c8b6800daf474fa982e66e26b0`](https://github.com/Thinh-2149/integer-square-root/tree/292fb7c7b474d9c8b6800daf474fa982e66e26b0).
+- Upstream [run-length-encoder](https://github.com/Thinh-2149/run-length-encoder) at [`d5a423913f5aa58cc1cc1651a25d73d96a346624`](https://github.com/Thinh-2149/run-length-encoder/tree/d5a423913f5aa58cc1cc1651a25d73d96a346624).
+- Upstream [dds-wave-generator](https://github.com/Thinh-2149/dds-wave-generator) at [`53c4888a6c2b7bb30a1f7699416c1e8761c15045`](https://github.com/Thinh-2149/dds-wave-generator/tree/53c4888a6c2b7bb30a1f7699416c1e8761c15045).
+- Upstream [interrupt-controller](https://github.com/Thinh-2149/interrupt-controller) at [`ad79cc99e6e12f1bd21b0d1d8ed8eceaea588b0f`](https://github.com/Thinh-2149/interrupt-controller/tree/ad79cc99e6e12f1bd21b0d1d8ed8eceaea588b0f).
+- Upstream [byte-copy-dma](https://github.com/Thinh-2149/byte-copy-dma) at [`bf2b9c01bbacea7f5efb87e96f2df9f7fe0d871e`](https://github.com/Thinh-2149/byte-copy-dma/tree/bf2b9c01bbacea7f5efb87e96f2df9f7fe0d871e).
+
+## Day 9 · ALU and RTL
+
+[Explore all ten labs](https://thinh-2149.github.io/digital-design-labs/experiments/day-09/)
