@@ -186,3 +186,7 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 - Upstream [dds-wave-generator](https://github.com/Thinh-2149/dds-wave-generator) at [`53c4888a6c2b7bb30a1f7699416c1e8761c15045`](https://github.com/Thinh-2149/dds-wave-generator/tree/53c4888a6c2b7bb30a1f7699416c1e8761c15045).
 - Upstream [interrupt-controller](https://github.com/Thinh-2149/interrupt-controller) at [`ad79cc99e6e12f1bd21b0d1d8ed8eceaea588b0f`](https://github.com/Thinh-2149/interrupt-controller/tree/ad79cc99e6e12f1bd21b0d1d8ed8eceaea588b0f).
 - Upstream [byte-copy-dma](https://github.com/Thinh-2149/byte-copy-dma) at [`bf2b9c01bbacea7f5efb87e96f2df9f7fe0d871e`](https://github.com/Thinh-2149/byte-copy-dma/tree/bf2b9c01bbacea7f5efb87e96f2df9f7fe0d871e).
+
+## Day 9 · ALU and RTL
+
+[Explore all ten labs](https://thinh-2149.github.io/digital-design-labs/experiments/day-09/)
