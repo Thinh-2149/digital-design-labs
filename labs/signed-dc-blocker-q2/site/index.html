@@ -1,0 +1,265 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>UART, SPI &amp; RTL · Đợt 10</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:"Segoe UI",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg,#e9eee7);color:var(--fg,#1c3230);--line:#5d746d;--hot:#245e50;--plate:#f8faf4}
+body[data-lab="0"]{--bg:#101b18;--fg:#c9ffce;--hot:#a6fa8f;--plate:#1d3024;--line:#52745c;color-scheme:dark}
+body[data-lab="1"]{--bg:#e6e8ff;--fg:#262547;--hot:#5c43a1;--plate:#f9f8ff;--line:#7877af}
+body[data-lab="2"]{--bg:#121e29;--fg:#deeffa;--hot:#82d6f2;--plate:#213848;--line:#668a9f;color-scheme:dark}
+body[data-lab="3"]{--bg:#d6bd99;--fg:#37271c;--hot:#7c4320;--plate:#f9ead1;--line:#9a7a5e}
+body[data-lab="4"]{--bg:#291d38;--fg:#ffe5ff;--hot:#efa3d2;--plate:#49335b;--line:#b188b8;color-scheme:dark}
+body[data-lab="5"]{--bg:#e2f1ee;--fg:#153937;--hot:#256957;--plate:#f6fffd;--line:#62968a}
+body[data-lab="6"]{--bg:#17292d;--fg:#e2fcf6;--hot:#ffd09b;--plate:#24454a;--line:#718f8e;color-scheme:dark}
+body[data-lab="7"]{--bg:#ffddd7;--fg:#48211f;--hot:#9f312b;--plate:#fff5e7;--line:#ad6e66}
+body[data-lab="8"]{--bg:#1b2340;--fg:#dfebff;--hot:#c3caff;--plate:#2b375d;--line:#7f94bb;color-scheme:dark}
+body[data-lab="9"]{--bg:#efe8d9;--fg:#352f2a;--hot:#884431;--plate:#fffaf0;--line:#9b8a73}
+main{width:min(1080px,calc(100% - 32px));margin:auto;padding:27px 0 44px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--plate);border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;cursor:pointer}
+button.selected{box-shadow:inset 0 0 0 1px var(--hot);border-color:var(--hot)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+button:hover{border-color:var(--hot)}
+.advance,.callout{background:var(--hot);color:var(--bg);font-weight:700}
+body[data-lab="3"] .advance,body[data-lab="1"] .callout,body[data-lab="5"] .advance{color:#fff}
+input[type=range]{accent-color:var(--hot);width:100%;min-width:0}
+a{color:inherit}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.05rem,6.8vw,4.6rem);line-height:1;letter-spacing:-.046em}
+h1:focus{outline:none}
+h2{font-size:clamp(1rem,3vw,1.45rem)}
+small,label{font-size:.82rem}
+.banner,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:.86rem}
+.intro,.title{display:grid;grid-template-columns:1.35fr 1fr;align-items:end;gap:24px;margin:28px 0 24px}
+.intro p,.title p{line-height:1.55}
+.door{min-height:106px;text-align:left;display:grid;align-content:center;gap:6px;padding:13px;background:var(--tint,#e5efeb)}
+.door span{font-size:.85rem}.door strong{font-size:1.03rem}
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.t0{--tint:#d2edd7}.t1{--tint:#e4dfff}.t2{--tint:#dbebf5}.t3{--tint:#f5e7cb}.t4{--tint:#efddef}.t5{--tint:#d9f0e9}.t6{--tint:#e7e1ce}.t7{--tint:#f9d8ce}.t8{--tint:#e0e9ff}.t9{--tint:#efe2d3}
+#evidence{margin:20px 0 12px;padding:10px 0;border-block:1px solid var(--line)}
+#evidence dl{display:grid;grid-template-columns:2fr 1fr;gap:5px 12px;max-width:390px}
+dd{margin:0}
+summary{cursor:pointer}
+footer{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+footer span{margin-right:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.tabs button{padding:.4rem .6rem;font-size:.85rem}
+.series,.slider{display:grid;gap:5px;min-width:0}
+.series select{max-width:100%;min-width:0}
+.reading small,.reading strong{display:block}
+.reading strong{font-size:clamp(1.15rem,4vw,2.3rem);font-family:monospace}
+.scope{border:7px solid #415647;background:#15271c;padding:16px;font-family:Consolas,monospace}
+.scope nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.scope nav strong{font-size:1.35rem;color:var(--hot)}
+.trace{margin:15px 0 0;background:repeating-linear-gradient(0deg,#2b472f 0 1px,transparent 1px 19px)}
+.wave-strip,.frame-labels{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:1px}
+.wave-strip button{height:61px;border-radius:0;padding:2px;display:grid;align-content:end;border:0;border-left:1px solid #416744;background:transparent}
+.wave-strip .high{align-content:start}.wave-strip button b{border-top:3px solid #a6fa8f;display:block;font-size:11px}
+.frame-labels button{padding:4px 0;font-size:.66rem;border-radius:0}.frame-labels .active-bit{background:var(--hot);color:#142219}
+.scope-measure{display:grid;grid-template-columns:1fr 1fr 2fr;gap:9px;align-items:end;margin-top:15px}
+.decoder{display:grid;grid-template-columns:.7fr 1.6fr;gap:16px}
+.decoder aside{display:grid;gap:7px;align-content:start;border-left:5px solid var(--hot);padding-left:12px}
+.decode-card{background:var(--plate);padding:16px;display:grid;gap:9px}
+.outcome b{display:block;font:800 clamp(1.5rem,7vw,4.6rem) monospace;color:var(--hot)}
+.outcome.error b{color:#aa242f}
+.probe-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.probe-row button{padding:4px 0;display:grid;gap:4px}.probe-row small{font-size:.62rem}
+.callout{justify-self:start}
+.hub-board{background:var(--plate);padding:16px;border:1px solid var(--line)}
+.hub-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hub-title>strong{padding:6px 10px;border:1px solid var(--line);border-radius:20px}
+.hub-title>strong.alert{background:#7f242e;color:#ffd9d8}
+.rack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:16px 0}
+.rack div{background:#162b38;border:1px solid var(--line);min-height:68px;display:grid;text-align:center;place-items:center;padding:5px}
+.rack .filled{background:#39758c}.rack div span{font-size:.73rem}
+.hub-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.timeline-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:9px 0}
+.receipt{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.calc{background:var(--plate);padding:16px;border-inline:4px dotted var(--line);font-family:Consolas,monospace}
+.calc p,.paper p{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin:8px 0}
+.calc b,.paper strong{font-size:clamp(1.3rem,5vw,2.9rem)}
+.calc .total,.paper .sum{border-top:2px dashed var(--line);padding-top:8px}
+.receipt-side{display:grid;gap:9px;justify-items:start}
+.butterfly{display:grid;grid-template-columns:1fr .65fr 1fr;gap:8px;background:var(--plate);padding:18px;align-items:center}
+.butterfly .reading{padding:10px 12px;border:1px solid var(--line);margin:6px 0}
+.cross{height:120px;background:linear-gradient(29deg,transparent 48%,var(--hot) 49%,var(--hot) 51%,transparent 52%),linear-gradient(-29deg,transparent 48%,var(--hot) 49%,var(--hot) 51%,transparent 52%);display:grid;align-items:center;justify-items:center}
+.cross span{border-radius:50%;background:var(--plate);width:29px;height:29px;text-align:center;line-height:29px;border:1px solid var(--hot)}
+.butter-controls{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:10px}
+.mix{background:var(--plate);padding:16px;border-left:5px solid var(--hot)}
+.mix-chart{margin:12px 12px 22px;position:relative;height:clamp(130px,21vw,230px);border-bottom:2px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 24px,#cee5e0 25px 26px)}
+.mix-chart span{position:absolute;bottom:-21px;font:12px monospace}
+.mix-chart span:last-child{right:0}.endpoint,.position{position:absolute;display:block;width:12px;height:12px;border-radius:50%;background:var(--hot);left:0;bottom:var(--val)}
+.endpoint.b{left:auto;right:0}.position{left:var(--px);bottom:var(--value);background:#d87a2e;transform:translateX(-50%);width:16px;height:16px}
+.mix-note{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.mix-note strong{font-size:clamp(.88rem,4vw,1.55rem);overflow-wrap:anywhere}
+.rotator{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:12px}
+.array{width:min(100%,400px);aspect-ratio:1;margin:auto;position:relative;border:2px solid var(--line);border-radius:50%;background:repeating-radial-gradient(circle,#24454a 0 calc(14% - 1px),#406265 14%,#24454a calc(14% + 1px) 17%)}
+.array nav span{display:grid;place-items:center;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;width:clamp(27px,8vw,53px);aspect-ratio:1;background:var(--bg)}
+.array span.used{background:#ffd09b;color:#1c2d30}.array span.first{outline:2px solid white;outline-offset:3px}
+.array-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}.array-center small{display:block}.array-center strong{font:bold clamp(1.0rem,4vw,2rem) monospace}
+.dac-console{display:grid;gap:12px;justify-items:start}
+.cash{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.paper{background:var(--plate);padding:14px;border-radius:4px 4px 16px 16px;border-bottom:7px dotted var(--bg);font:1rem Consolas,monospace}
+.tickets{display:grid;gap:7px;align-content:start}.stubs{display:flex;flex-wrap:wrap;gap:5px}
+.patchboard{display:grid;gap:10px;border:1px solid var(--line);background:var(--plate);padding:15px;font-family:Consolas,monospace}
+.patchboard>p:first-child,.wire-selector{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wire-board{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.wire-board button{display:grid;grid-template-rows:auto 31px auto;gap:2px;justify-items:center;padding:4px 0;font-size:.75rem}
+.wire-board i{width:2px;height:100%;background:var(--line);transform:rotate(15deg)}
+.wire-board .routed{background:#4e5992}.wire-board .routed i{background:var(--hot);width:4px;box-shadow:0 0 6px #dce4fc}
+.chart{background:var(--plate);padding:15px;border-top:4px solid var(--hot)}
+.chart-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.stem{display:flex;overflow:auto;height:169px;background:linear-gradient(transparent 48%,var(--line) 49%,transparent 50%);margin:12px 0 5px}
+.stem button{position:relative;flex:1;min-width:12px;padding:0;background:transparent;border-radius:0;border:0;border-right:1px dotted var(--line)}
+.stem button small{position:absolute;bottom:2px;left:0;font-size:.65rem}
+.stem button i{display:block;position:absolute;bottom:51%;height:var(--amplitude);min-height:1px;width:65%;left:17%;background:var(--hot)}
+.stem button i.neg{bottom:auto;top:49%;background:#5d689a}
+.chart-tools{display:grid;grid-template-columns:1.2fr 1fr .4fr;gap:10px}
+@media(max-width:800px){#nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+ main{width:calc(100% - 24px)}
+ #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro,.title,.decoder,.receipt,.cash{grid-template-columns:1fr;gap:10px}
+ .scope{padding:7px;border-width:4px}
+ .scope-measure{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-measure .slider{grid-column:1/-1}
+ .frame-labels button{font-size:.56rem}
+ .wire-board{gap:1px}.wire-board button{font-size:.64rem}
+ .rotator{gap:8px}.chart-tools{grid-template-columns:1fr 1fr}.chart-tools .reading{display:none}
+}
+</style></head><body><main>
+<section id="home"><div class="banner"><b>Thinh-2149 · Đợt 10</b><span>13/12/2026</span></div>
+<header class="intro"><h1 tabindex="-1">UART, SPI &amp; RTL</h1><p>Chọn mạch để xem tín hiệu đã mô phỏng. Mỗi màn hình có cách thao tác riêng.</p></header>
+<div id="nav"></div></section>
+<article id="detail" hidden><nav class="top"><button type="button" id="back" data-lab="-1">← Tất cả demo</button><b id="type"></b></nav>
+<header class="title"><h1 tabindex="-1" id="h1"></h1><p id="desc"></p></header>
+<div id="stage"></div><div id="evidence"></div>
+<footer><span>13/12/2026 · Trace Icarus Verilog</span><a id="download" download="rtl.sv">RTL ↗</a><a id="upstream" hidden>Nguồn RTL gốc ↗</a><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/signed-dc-blocker-q2">Source và testbench ↗</a></footer>
+</article></main><script type="application/json" id="items">[{"design":9,"slug":"signed-dc-blocker-q2","title":"Signed DC blocker Q2","group":"DSP","desc":"Lọc sai phân rồi hồi tiếp hệ số xấp xỉ 3/4 bằng dịch phải số học. Dữ liệu hiển thị là số nguyên có dấu.","labels":["Input signed","Enable","—","Output thấp","Output cao","Sample accepted"],"total":336,"files":{"rtl.sv":"module lab(input wire clk,reset,input wire [7:0] x,y,z,output wire [7:0] a,b,c);\nreg signed [15:0] last;\nreg signed [15:0] filtered;\nwire signed [15:0] input_sample={{8{x[7]}},x};\nwire signed [15:0] decay=filtered-(filtered>>>2);\nalways @(posedge clk) begin\n if(reset) begin last\u003c=0;filtered\u003c=0;end\n else if(y[0]) begin filtered\u003c=input_sample-last+decay;last\u003c=input_sample;end\nend\nassign a=filtered[7:0];\nassign b=filtered[15:8];\nassign c={7'b0,y[0]};\nendmodule\n"},"cases":[{"name":"Bước +80","rows":[[80,1,0,80,0,1],[80,1,0,60,0,1],[80,1,0,45,0,1],[80,1,0,34,0,1],[80,1,0,26,0,1],[80,1,0,20,0,1],[80,1,0,15,0,1],[80,1,0,12,0,1],[80,1,0,9,0,1],[80,1,0,7,0,1],[80,1,0,6,0,1],[80,1,0,5,0,1],[80,1,0,4,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1],[80,1,0,3,0,1]]},{"name":"Bước −80","rows":[[176,1,0,176,255,1],[176,1,0,196,255,1],[176,1,0,211,255,1],[176,1,0,223,255,1],[176,1,0,232,255,1],[176,1,0,238,255,1],[176,1,0,243,255,1],[176,1,0,247,255,1],[176,1,0,250,255,1],[176,1,0,252,255,1],[176,1,0,253,255,1],[176,1,0,254,255,1],[176,1,0,255,255,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1],[176,1,0,0,0,1]]},{"name":"Dấu đổi + giữ","rows":[[100,1,0,100,0,1],[100,1,0,75,0,1],[100,1,0,57,0,1],[100,1,0,43,0,1],[100,1,0,33,0,1],[100,1,0,25,0,1],[100,1,0,19,0,1],[100,1,0,15,0,1],[156,0,0,15,0,0],[156,0,0,15,0,0],[156,0,0,15,0,0],[156,0,0,15,0,0],[156,1,0,68,255,1],[156,1,0,115,255,1],[156,1,0,151,255,1],[156,1,0,178,255,1],[156,1,0,198,255,1],[156,1,0,213,255,1],[156,1,0,224,255,1],[156,1,0,232,255,1],[156,1,0,238,255,1],[156,1,0,243,255,1],[156,1,0,247,255,1],[156,1,0,250,255,1],[156,1,0,252,255,1],[156,1,0,253,255,1],[156,1,0,254,255,1],[156,1,0,255,255,1],[156,1,0,0,0,1],[156,1,0,0,0,1],[156,1,0,0,0,1],[156,1,0,0,0,1]]},{"name":"Quét dài","rows":[[252,79,170,252,255,1],[203,98,79,252,255,0],[252,35,143,253,255,1],[149,200,113,253,255,0],[167,91,5,169,255,1],[212,170,231,169,255,0],[248,204,119,169,255,0],[219,239,141,243,255,1],[226,72,162,243,255,0],[47,132,245,243,255,0],[19,89,64,47,0,1],[81,82,157,47,0,0],[35,232,30,47,0,0],[153,249,209,170,255,1],[123,6,241,170,255,0],[130,100,225,170,255,0],[171,90,174,170,255,0],[140,71,147,179,255,1],[144,1,84,203,255,1],[59,184,33,203,255,0],[241,110,154,203,255,0],[35,153,133,108,0,1],[153,236,126,108,0,0],[151,181,24,197,255,1],[151,248,249,197,255,0],[203,94,107,197,255,0],[51,253,113,112,0,1],[24,22,189,112,0,0],[141,1,9,174,255,1],[101,138,53,174,255,0],[183,8,35,174,255,0],[152,205,49,206,255,1],[150,181,103,217,255,1],[140,63,238,217,255,1],[39,0,172,217,255,0],[254,248,6,217,255,0],[218,120,102,217,255,0],[254,172,127,217,255,0],[184,236,114,217,255,0],[84,7,204,171,0,1],[108,58,168,171,0,0],[195,250,34,171,0,0],[121,100,241,171,0,0],[100,44,87,171,0,0],[101,31,232,146,0,1],[78,215,19,87,0,1],[38,71,162,26,0,1],[223,29,242,205,255,1],[65,81,7,60,0,1],[171,28,75,60,0,0],[135,173,238,115,255,1],[169,230,112,115,255,0],[186,19,45,202,255,1],[165,14,203,202,255,0],[62,85,234,92,0,1],[10,180,235,92,0,0],[25,86,206,92,0,0],[82,31,48,89,0,1],[132,121,152,117,255,1],[210,48,163,117,255,0],[25,239,84,45,0,1],[218,244,233,45,0,0],[51,95,66,60,0,1],[208,16,37,60,0,0],[171,87,161,165,255,1],[190,94,102,165,255,0],[70,123,172,87,0,1],[206,237,183,202,255,1],[189,197,104,199,255,1],[107,184,72,199,255,0],[64,254,141,199,255,0],[169,206,177,199,255,0],[121,153,146,146,0,1],[161,66,165,146,0,0],[201,59,74,190,255,1],[224,6,188,190,255,0],[226,72,232,190,255,0],[57,221,175,63,0,1],[206,71,127,197,255,1],[149,145,254,155,255,1],[132,101,238,164,255,1],[131,175,45,186,255,1],[237,13,213,54,0,1],[61,214,134,54,0,0],[102,19,146,162,0,1],[134,238,19,162,0,0],[174,90,66,162,0,0],[181,120,23,162,0,0],[0,42,41,162,0,0],[22,64,219,162,0,0],[90,141,198,110,0,1],[176,229,79,169,255,1],[160,1,247,175,255,1],[205,118,117,175,255,0],[157,108,165,175,255,0],[73,222,48,175,255,0],[198,72,248,175,255,0],[185,42,8,175,255,0],[231,175,92,11,0,1],[190,17,8,224,255,1],[72,193,6,114,0,1],[192,133,70,206,255,1],[194,132,45,206,255,0],[221,23,105,248,255,1],[128,152,74,248,255,0],[84,102,26,248,255,0],[17,107,124,46,0,1],[148,57,253,166,255,1],[158,171,3,199,255,1],[199,210,107,199,255,0],[92,180,238,199,255,0],[245,93,217,45,0,1],[74,42,151,45,0,0],[255,195,186,44,0,1],[151,200,161,44,0,0],[81,86,37,44,0,0],[40,142,160,44,0,0],[99,105,144,133,0,1],[98,3,125,99,0,1],[154,48,103,99,0,0],[94,117,36,71,0,1],[75,68,34,71,0,0],[231,255,145,191,255,1],[84,70,120,191,255,0],[244,225,199,221,255,1],[74,215,71,60,0,1],[226,79,169,197,255,1],[199,60,68,197,255,0],[241,184,43,197,255,0],[64,165,103,50,0,1],[198,52,175,50,0,0],[208,64,207,50,0,0],[172,65,242,146,255,1],[52,112,54,146,255,0],[40,221,167,42,0,1],[13,195,138,5,0,1],[48,108,61,5,0,0],[159,112,102,5,0,0],[138,4,142,5,0,0],[149,110,62,5,0,0],[19,127,94,10,0,1],[164,191,115,153,255,1],[78,111,235,93,0,1],[216,157,211,208,255,1],[33,44,25,208,255,0],[192,216,91,208,255,0],[96,148,128,208,255,0],[126,94,224,208,255,0],[161,175,255,165,255,1],[227,246,114,165,255,0],[143,161,88,170,255,1],[192,249,144,241,255,1],[155,87,18,208,255,1],[21,247,6,86,0,1],[66,94,212,86,0,0],[81,60,127,86,0,0],[167,70,183,86,0,0],[139,191,212,183,255,1],[81,41,244,144,0,1],[236,37,71,7,0,1],[92,137,213,118,0,1],[216,69,162,213,255,1],[119,248,20,213,255,0],[127,64,146,213,255,0],[130,209,3,138,255,1],[238,178,63,138,255,0],[55,152,101,138,255,0],[98,207,113,136,0,1],[109,237,224,113,0,1],[108,20,230,113,0,0],[102,109,186,78,0,1],[12,63,173,225,255,1],[163,52,226,225,255,0],[53,21,87,18,0,1],[132,96,241,18,0,0],[147,145,245,108,255,1],[138,116,154,108,255,0],[207,9,237,205,255,1],[139,5,50,150,255,1],[201,2,35,150,255,0],[248,74,255,150,255,0],[12,101,196,50,0,1],[125,158,248,50,0,0],[121,225,60,147,0,1],[123,138,103,147,0,0],[106,154,201,147,0,0],[46,33,241,36,0,1],[229,154,153,36,0,0],[170,157,11,151,255,1],[174,36,4,151,255,0],[157,205,211,165,255,1],[17,188,212,165,255,0],[222,184,193,165,255,0],[239,231,233,14,0,1],[84,243,75,112,0,1],[215,154,67,112,0,0],[35,242,93,112,0,0],[84,11,37,84,0,1],[0,248,180,84,0,0],[6,105,48,241,255,1],[206,58,141,241,255,0],[251,108,83,241,255,0],[143,78,254,241,255,0],[80,112,241,241,255,0],[48,208,218,241,255,0],[238,242,247,241,255,0],[119,180,49,241,255,0],[72,16,35,241,255,0],[215,52,117,241,255,0],[21,105,108,4,0,1],[161,44,207,4,0,0],[125,1,131,107,0,1],[183,133,87,139,255,1],[133,155,152,119,255,1],[94,26,116,119,255,0],[18,199,5,39,0,1],[91,167,10,103,0,1],[122,131,191,109,0,1],[129,213,79,89,255,1],[110,202,230,89,255,0],[23,58,197,89,255,0],[193,93,24,195,255,1],[108,19,153,126,0,1],[222,206,87,126,0,0],[59,180,4,126,0,0],[213,217,66,200,255,1],[64,10,241,200,255,0],[147,74,158,200,255,0],[36,152,121,200,255,0],[93,229,193,94,0,1],[66,126,123,94,0,0],[19,50,54,94,0,0],[12,66,231,94,0,0],[32,192,118,94,0,0],[97,116,232,94,0,0],[160,201,157,138,255,1],[133,179,192,141,255,1],[41,217,121,78,0,1],[242,34,73,78,0,0],[3,242,229,78,0,0],[246,180,53,78,0,0],[188,239,117,206,255,1],[244,26,52,206,255,0],[204,255,2,235,255,1],[55,162,102,235,255,0],[250,84,46,235,255,0],[20,42,174,235,255,0],[221,212,188,235,255,0],[101,99,221,138,0,1],[9,205,131,12,0,1],[6,142,13,12,0,0],[226,9,184,226,255,1],[235,13,208,243,255,1],[149,27,28,161,255,1],[247,119,74,27,0,1],[121,60,9,27,0,0]]}]}]</script><script>const $=q=>document.querySelector(q);
+const labs=JSON.parse($('#items').textContent);
+const state={lab:labs.length===1?0:-1,c:0,k:0};
+let objectUrl;
+const lab=()=>labs[state.lab];
+const cases=()=>lab().cases;
+const rows=()=>cases()[state.c].rows;
+const sample=()=>rows()[state.k];
+const H=(v,n=2)=>v.toString(16).toUpperCase().padStart(n,'0');
+const signed=(v,bits=8)=>v>=2**(bits-1)?v-2**bits:v;
+const action=(a,i,label,cls='')=>`<button type="button" class="${cls}" data-${a}="${i}">${label}</button>`;
+const seek=(i,label,cls='')=>action('n',i,label,`${cls} ${state.k===i?'selected':''}`);
+const advance=label=>seek(state.k+1,label,'advance');
+const series=(title='Ca kiểm thử')=>`<label class="series">${title}<select data-select>${cases().map((c,i)=>`<option value="${i}" ${state.c===i?'selected':''}>${c.name}</option>`).join('')}</select></label>`;
+const slider=(title,start=0,end=rows().length-1)=>`<label class="slider">${title} <b>${state.k}</b><input type="range" data-scrub min="${start}" max="${end}" value="${state.k}"></label>`;
+const modeTabs=()=>`<div class="tabs">${cases().map((c,i)=>action('scenario',i,c.name,state.c===i?'selected':'')).join('')}</div>`;
+const block=(label,value)=>`<div class="reading"><small>${label}</small><strong>${value}</strong></div>`;
+const waveform=(data,idx)=>`<div class="wave-strip">${data.map(([v,i])=>seek(i,`<b>${v[idx]}</b>`,v[idx]?'high':'low')).join('')}</div>`;
+const chosen=(n)=>n.toString(2).padStart(8,'0');
+
+function uart(){
+ const r=sample(), span=r[1], b=r[5], minor=state.k%span;
+ return `<section class="scope"><nav><span>UART TX</span><strong>0x55</strong>${series('Thang clock')}</nav>
+ <div class="trace">${waveform(rows().map((v,i)=>[v,i]).filter(([v,i])=>!(i%span)),3)}</div>
+ <div class="frame-labels">${['START','D0','D1','D2','D3','D4','D5','D6','D7','STOP','IDLE'].map((x,i)=>seek(i*span,x,b===i?'active-bit':'')).join('')}</div>
+ <div class="scope-measure">${block('Bit level',r[3])}${block('Clock trong bit',minor+' / '+span)}${slider('Di con trỏ qua cạnh clock')}</div></section>`;
+}
+function baud(){
+ const r=sample(), frame=cases()[state.c].rows.findIndex(v=>v[4]||v[5]);
+ const v=rows()[frame], [byte,t]=v;
+ const rawSampleTimes=[4,12,20,28,36,44,52,60,68,76];
+ return `<section class="decoder"><aside><h2>Đồng hồ của đường gửi</h2>${cases().map((x,i)=>action('scenario',i,x.name,state.c===i?'selected':'')).join('')}</aside>
+ <div class="decode-card"><div class="outcome ${v[5]?'error':''}"><small>KẾT QUẢ Ở CLOCK ${frame}</small><b>${v[5]?'FRAME ERROR':'0x'+H(v[3])}</b><p>Gửi 0x${H(byte)} · TX ${t} clock/bit · RX 8 clock/bit</p></div>
+ <div class="probe-row">${rawSampleTimes.map((time,i)=>seek(time,`<small>${i===0?'START':i===9?'STOP':'D'+(i-1)}</small><strong>${rows()[time][2]}</strong>`)).join('')}</div>
+ <p>Probe clock ${state.k} · mức đường RX ${r[2]}</p>${seek(frame,'Đến cạnh RX báo kết quả','callout')}</div></section>`;
+}
+function fifo(){
+ const data=rows(), r=sample();
+ const full=data.findIndex(v=>v[3]===8), drop=data.findIndex(v=>v[4]), clear=data.findIndex((v,i)=>i>0 && data[i-1][4]&&!v[4]);
+ const key=[['Bắt đầu',0],['FIFO đầy',full],['Tràn đầu',drop],['W1C',clear],['Cuối trace',data.length-1]];
+ return `<section class="hub-board"><div class="hub-title"><div><small>SPI → FIFO → UART</small><h2>APB Status</h2></div><strong class="${r[4]?'alert':''}">${r[4]?'OVERFLOW':'OK'}</strong></div>
+ <div class="rack">${Array.from({length:8},(_,i)=>`<div class="${i<r[3]?'filled':''}"><span>${i+1}</span><b>${i<r[3]?'●':'○'}</b></div>`).join('')}</div>
+ <div class="hub-counts">${block('Đã xếp',r[1])}${block('Đã nhận',r[2])}${block('Bị loại',r[5])}</div>
+ <div class="timeline-tools">${series('Kịch bản tải')}<div class="tabs">${key.filter(([,i])=>i>=0).map(([t,i])=>seek(i,t)).join('')}</div></div>${slider('Clock mô phỏng')}</section>`;
+}
+function checksum(){
+ const r=sample(), left=256*r[0]+r[1], right=257*r[2], sum=left+right;
+ return `<section class="receipt"><div class="calc"><p><span>WORD A</span><b>${H(left,4)}</b></p><p><span>+ WORD B</span><b>${H(right,4)}</b></p><p><span>TỔNG RỘNG</span><b>${H(sum,5)}</b></p><p><span>CARRY QUAY VỀ</span><b>${r[5]}</b></p><p class="total"><span>CHECKSUM</span><b>${H(256*r[3]+r[4],4)}</b></p></div>
+ <div class="receipt-side">${series('Tập toán hạng')}${advance('Tính phép kế →')}${slider('Duyệt phép tính')}</div></section>`;
+}
+function butterfly(){
+ const [x,y,,a,b,m]=sample(), v=[signed(x),signed(y),signed(a+256*(m&1),9),signed(b+256*(m>>1),9)];
+ return `<section class="butter"><div class="butterfly"><div>${block('X',v[0])}${block('Y',v[1])}</div>
+ <div class="cross"><span>+</span><span>−</span></div><div>${block('X + Y',v[2])}${block('X − Y',v[3])}</div></div>
+ <div class="butter-controls">${modeTabs()}${advance('Đổi cặp X/Y')}${slider('Cặp signed')}</div></section>`;
+}
+function interpolate(){
+ const [x,y,z,a,b]=sample();
+ const px=z/255*100, scaled=a+b/256;
+ return `<section class="mix"><div class="mix-chart" style="--px:${px}%;--value:${scaled/255*100}%">
+ <i class="endpoint a" style="--val:${x/255*100}%"></i><i class="endpoint b" style="--val:${y/255*100}%"></i><i class="position"></i><span>PHA 0</span><span>PHA 255</span></div>
+ <div class="mix-note">${block('A',x)}${block('Q0.8',z+'/256')}${block('B',y)}${block('Kết quả',a+' + '+b+'/256')}</div>${slider('Kéo qua các điểm pha đã mô phỏng')}${modeTabs()}</section>`;
+}
+function dac(){
+ const [x,y,,a,b,c]=sample();
+ return `<section class="rotator"><div class="array"><nav>${Array.from({length:8},(_,i)=>`<span class="${a>>i&1?'used':''} ${(b>>3)===i?'first':''}" style="--x:${50+37*Math.sin(i*Math.PI/4)}%;--y:${50-37*Math.cos(i*Math.PI/4)}%"><strong>${i}</strong></span>`).join('')}</nav><div class="array-center"><strong>${c} / 8</strong><small>UNIT ON</small></div></div>
+ <div class="dac-console"><h2>Chuyển lượt các phần tử</h2><p>Con trỏ ${b>>3} → ${b&7} · mã ${x} · ${y&1?'enable':'hold'}</p>${advance('Cạnh cập nhật ↑')}${series('Chuỗi mã DAC')}${slider('Lịch sử thanh ghi')}</div></section>`;
+}
+function bcd(){
+ const [a,b,ci,o,co,invalid]=sample();
+ return `<section class="cash"><div class="paper"><p><span>A</span><strong>${H(a)}</strong></p><p><span>+ B</span><strong>${H(b)}</strong></p><p><span>+ Carry-in</span><strong>${ci}</strong></p><p class="sum"><span>${invalid?'DIGIT SAI':'TỔNG BCD'}</span><strong>${invalid?'×':co+H(o)}</strong></p></div>
+ <div class="tickets"><h2>Bấm một phép cộng</h2><div class="stubs">${rows().slice(0,7).map((v,i)=>seek(i,H(v[0])+' + '+H(v[1]))).join('')}</div>${series('Sổ phép cộng')}${rows().length>7?slider('Dòng'):''}</div></section>`;
+}
+function reverse(i){return parseInt(i.toString(2).padStart(4,'0').split('').reverse().join(''),2);}
+function reorder(){
+ const [x,y,,a,b]=sample(), bits=256*x+y, out=256*a+b, index=Math.max(0,Math.floor(Math.log2(bits||1))), dest=reverse(index);
+ return `<section class="patchboard"><p><strong>Đầu vào 0x${H(bits,4)}</strong> <strong>Đầu ra 0x${H(out,4)}</strong></p>
+ <div class="wire-board">${Array.from({length:16},(_,i)=>{const loc=15-i,k=rows().findIndex(v=>(256*v[0]+v[1])===2**loc);return seek(k<0?state.k:k,`<span>${loc}</span><i></i><span>${reverse(loc)}</span>`,bits>>loc&1?'routed':'');}).join('')}</div>
+ <p>Bit cao nhất: ${index} → ${dest}</p><div class="wire-selector">${series('Loại word')}${rows().length>16?slider('Chọn word'):''}</div></section>`;
+}
+function dc(){
+ const [x,y,,a,b]=sample(), out=signed(256*b+a,16), chart=rows().slice(0,32);
+ return `<section class="chart"><div class="chart-head"><h2>Đáp ứng bước · Q2</h2><span>Đầu vào ${signed(x)} · đầu ra ${out}</span></div>
+ <div class="stem">${chart.map((v,i)=>{const val=signed(256*v[4]+v[3],16);return seek(i,`<i class="${val<0?'neg':''}" style="--amplitude:${Math.min(46,Math.abs(val)*.20)}%"></i><small>${i}</small>`);}).join('')}</div>
+ <div class="chart-tools">${series('Dạng kích')}${slider('Vị trí trong trace')}${block('Clock strobe',y&1?'EN':'HOLD')}</div><p>Dịch phải làm tròn số nguyên, nên có thể còn một mức dư nhỏ sau khi tín hiệu ổn định.</p></section>`;
+}
+const screens=[uart,baud,fifo,checksum,butterfly,interpolate,dac,bcd,reorder,dc];
+const labels=['Máy đo bit','Bàn dò baud','Bảng điều độ FIFO','Phiếu checksum','Bàn butterfly','Thước pha Q0.8','Vòng phần tử DAC','Sổ cộng BCD','Bảng nối bit','Đồ thị khử DC'];
+function render(restore){
+ const inMenu=state.lab<0;
+ $('#home').hidden=!inMenu;
+ $('#detail').hidden=inMenu;
+ document.body.dataset.lab=inMenu?'menu':lab().design;
+ if(inMenu){document.title='RTL & Peripheral · 13/12/2026';return;}
+ const d=lab();
+ document.title=d.title+' · Đợt 10';
+ $('#h1').textContent=d.title;
+ $('#type').textContent=d.group;
+ $('#desc').textContent=d.desc;
+ $('#stage').innerHTML=screens[d.design]();
+ $('#evidence').innerHTML=`<details><summary>${d.total.toLocaleString('vi-VN')} vector đã kiểm thử</summary><dl>${sample().map((v,i)=>d.labels[i]==='—'?'':`<dt>${d.labels[i]}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
+ if(objectUrl)URL.revokeObjectURL(objectUrl);
+ const file=Object.keys(d.files)[0];
+ objectUrl=URL.createObjectURL(new Blob([d.files[file]],{type:'text/plain'}));
+ $('#download').href=objectUrl;
+ $('#download').download=d.slug+'-'+file;
+ $('#upstream').hidden=!d.upstream;
+ if(d.upstream)$('#upstream').href=d.upstream;
+ if(restore)$(restore)?.focus({preventScroll:true});
+}
+$('#nav').innerHTML=labs.map((d,i)=>action('lab',i,`<span>${labels[d.design]}</span><strong>${d.title}</strong>`,'door t'+d.design)).join('');
+if(labs.length===1)$('#back').hidden=true;
+$('#stage').addEventListener('change',e=>{
+ if(e.target.matches('[data-select]')){state.c=Number(e.target.value);state.k=0;render('[data-select]');}
+ if(e.target.matches('[data-scrub]')){state.k=Number(e.target.value);render('[data-scrub]');}
+});
+document.body.addEventListener('click',e=>{
+ const el=e.target.closest('button');
+ if(!el)return;
+ const d=el.dataset;
+ if(d.lab!==undefined){state.lab=Number(d.lab);state.c=0;state.k=0;render();window.scrollTo(0,0);$(state.lab<0?'#home h1':'#h1').focus({preventScroll:true});}
+ else if(d.scenario!==undefined){state.c=Number(d.scenario);state.k=0;render(`[data-scenario="${state.c}"]`);}
+ else if(d.n!==undefined){
+   state.k=Number(d.n)%rows().length;
+   render(el.classList.contains('advance')?'.advance':`[data-n="${state.k}"]`);
+ }
+});
+render();
+</script></body></html>

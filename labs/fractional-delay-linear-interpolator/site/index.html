@@ -1,0 +1,265 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>UART, SPI &amp; RTL · Đợt 10</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:"Segoe UI",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg,#e9eee7);color:var(--fg,#1c3230);--line:#5d746d;--hot:#245e50;--plate:#f8faf4}
+body[data-lab="0"]{--bg:#101b18;--fg:#c9ffce;--hot:#a6fa8f;--plate:#1d3024;--line:#52745c;color-scheme:dark}
+body[data-lab="1"]{--bg:#e6e8ff;--fg:#262547;--hot:#5c43a1;--plate:#f9f8ff;--line:#7877af}
+body[data-lab="2"]{--bg:#121e29;--fg:#deeffa;--hot:#82d6f2;--plate:#213848;--line:#668a9f;color-scheme:dark}
+body[data-lab="3"]{--bg:#d6bd99;--fg:#37271c;--hot:#7c4320;--plate:#f9ead1;--line:#9a7a5e}
+body[data-lab="4"]{--bg:#291d38;--fg:#ffe5ff;--hot:#efa3d2;--plate:#49335b;--line:#b188b8;color-scheme:dark}
+body[data-lab="5"]{--bg:#e2f1ee;--fg:#153937;--hot:#256957;--plate:#f6fffd;--line:#62968a}
+body[data-lab="6"]{--bg:#17292d;--fg:#e2fcf6;--hot:#ffd09b;--plate:#24454a;--line:#718f8e;color-scheme:dark}
+body[data-lab="7"]{--bg:#ffddd7;--fg:#48211f;--hot:#9f312b;--plate:#fff5e7;--line:#ad6e66}
+body[data-lab="8"]{--bg:#1b2340;--fg:#dfebff;--hot:#c3caff;--plate:#2b375d;--line:#7f94bb;color-scheme:dark}
+body[data-lab="9"]{--bg:#efe8d9;--fg:#352f2a;--hot:#884431;--plate:#fffaf0;--line:#9b8a73}
+main{width:min(1080px,calc(100% - 32px));margin:auto;padding:27px 0 44px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--plate);border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;cursor:pointer}
+button.selected{box-shadow:inset 0 0 0 1px var(--hot);border-color:var(--hot)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+button:hover{border-color:var(--hot)}
+.advance,.callout{background:var(--hot);color:var(--bg);font-weight:700}
+body[data-lab="3"] .advance,body[data-lab="1"] .callout,body[data-lab="5"] .advance{color:#fff}
+input[type=range]{accent-color:var(--hot);width:100%;min-width:0}
+a{color:inherit}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.05rem,6.8vw,4.6rem);line-height:1;letter-spacing:-.046em}
+h1:focus{outline:none}
+h2{font-size:clamp(1rem,3vw,1.45rem)}
+small,label{font-size:.82rem}
+.banner,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:.86rem}
+.intro,.title{display:grid;grid-template-columns:1.35fr 1fr;align-items:end;gap:24px;margin:28px 0 24px}
+.intro p,.title p{line-height:1.55}
+.door{min-height:106px;text-align:left;display:grid;align-content:center;gap:6px;padding:13px;background:var(--tint,#e5efeb)}
+.door span{font-size:.85rem}.door strong{font-size:1.03rem}
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.t0{--tint:#d2edd7}.t1{--tint:#e4dfff}.t2{--tint:#dbebf5}.t3{--tint:#f5e7cb}.t4{--tint:#efddef}.t5{--tint:#d9f0e9}.t6{--tint:#e7e1ce}.t7{--tint:#f9d8ce}.t8{--tint:#e0e9ff}.t9{--tint:#efe2d3}
+#evidence{margin:20px 0 12px;padding:10px 0;border-block:1px solid var(--line)}
+#evidence dl{display:grid;grid-template-columns:2fr 1fr;gap:5px 12px;max-width:390px}
+dd{margin:0}
+summary{cursor:pointer}
+footer{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+footer span{margin-right:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.tabs button{padding:.4rem .6rem;font-size:.85rem}
+.series,.slider{display:grid;gap:5px;min-width:0}
+.series select{max-width:100%;min-width:0}
+.reading small,.reading strong{display:block}
+.reading strong{font-size:clamp(1.15rem,4vw,2.3rem);font-family:monospace}
+.scope{border:7px solid #415647;background:#15271c;padding:16px;font-family:Consolas,monospace}
+.scope nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.scope nav strong{font-size:1.35rem;color:var(--hot)}
+.trace{margin:15px 0 0;background:repeating-linear-gradient(0deg,#2b472f 0 1px,transparent 1px 19px)}
+.wave-strip,.frame-labels{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:1px}
+.wave-strip button{height:61px;border-radius:0;padding:2px;display:grid;align-content:end;border:0;border-left:1px solid #416744;background:transparent}
+.wave-strip .high{align-content:start}.wave-strip button b{border-top:3px solid #a6fa8f;display:block;font-size:11px}
+.frame-labels button{padding:4px 0;font-size:.66rem;border-radius:0}.frame-labels .active-bit{background:var(--hot);color:#142219}
+.scope-measure{display:grid;grid-template-columns:1fr 1fr 2fr;gap:9px;align-items:end;margin-top:15px}
+.decoder{display:grid;grid-template-columns:.7fr 1.6fr;gap:16px}
+.decoder aside{display:grid;gap:7px;align-content:start;border-left:5px solid var(--hot);padding-left:12px}
+.decode-card{background:var(--plate);padding:16px;display:grid;gap:9px}
+.outcome b{display:block;font:800 clamp(1.5rem,7vw,4.6rem) monospace;color:var(--hot)}
+.outcome.error b{color:#aa242f}
+.probe-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.probe-row button{padding:4px 0;display:grid;gap:4px}.probe-row small{font-size:.62rem}
+.callout{justify-self:start}
+.hub-board{background:var(--plate);padding:16px;border:1px solid var(--line)}
+.hub-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hub-title>strong{padding:6px 10px;border:1px solid var(--line);border-radius:20px}
+.hub-title>strong.alert{background:#7f242e;color:#ffd9d8}
+.rack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:16px 0}
+.rack div{background:#162b38;border:1px solid var(--line);min-height:68px;display:grid;text-align:center;place-items:center;padding:5px}
+.rack .filled{background:#39758c}.rack div span{font-size:.73rem}
+.hub-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.timeline-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:9px 0}
+.receipt{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.calc{background:var(--plate);padding:16px;border-inline:4px dotted var(--line);font-family:Consolas,monospace}
+.calc p,.paper p{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin:8px 0}
+.calc b,.paper strong{font-size:clamp(1.3rem,5vw,2.9rem)}
+.calc .total,.paper .sum{border-top:2px dashed var(--line);padding-top:8px}
+.receipt-side{display:grid;gap:9px;justify-items:start}
+.butterfly{display:grid;grid-template-columns:1fr .65fr 1fr;gap:8px;background:var(--plate);padding:18px;align-items:center}
+.butterfly .reading{padding:10px 12px;border:1px solid var(--line);margin:6px 0}
+.cross{height:120px;background:linear-gradient(29deg,transparent 48%,var(--hot) 49%,var(--hot) 51%,transparent 52%),linear-gradient(-29deg,transparent 48%,var(--hot) 49%,var(--hot) 51%,transparent 52%);display:grid;align-items:center;justify-items:center}
+.cross span{border-radius:50%;background:var(--plate);width:29px;height:29px;text-align:center;line-height:29px;border:1px solid var(--hot)}
+.butter-controls{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:10px}
+.mix{background:var(--plate);padding:16px;border-left:5px solid var(--hot)}
+.mix-chart{margin:12px 12px 22px;position:relative;height:clamp(130px,21vw,230px);border-bottom:2px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 24px,#cee5e0 25px 26px)}
+.mix-chart span{position:absolute;bottom:-21px;font:12px monospace}
+.mix-chart span:last-child{right:0}.endpoint,.position{position:absolute;display:block;width:12px;height:12px;border-radius:50%;background:var(--hot);left:0;bottom:var(--val)}
+.endpoint.b{left:auto;right:0}.position{left:var(--px);bottom:var(--value);background:#d87a2e;transform:translateX(-50%);width:16px;height:16px}
+.mix-note{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.mix-note strong{font-size:clamp(.88rem,4vw,1.55rem);overflow-wrap:anywhere}
+.rotator{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:12px}
+.array{width:min(100%,400px);aspect-ratio:1;margin:auto;position:relative;border:2px solid var(--line);border-radius:50%;background:repeating-radial-gradient(circle,#24454a 0 calc(14% - 1px),#406265 14%,#24454a calc(14% + 1px) 17%)}
+.array nav span{display:grid;place-items:center;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;width:clamp(27px,8vw,53px);aspect-ratio:1;background:var(--bg)}
+.array span.used{background:#ffd09b;color:#1c2d30}.array span.first{outline:2px solid white;outline-offset:3px}
+.array-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}.array-center small{display:block}.array-center strong{font:bold clamp(1.0rem,4vw,2rem) monospace}
+.dac-console{display:grid;gap:12px;justify-items:start}
+.cash{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.paper{background:var(--plate);padding:14px;border-radius:4px 4px 16px 16px;border-bottom:7px dotted var(--bg);font:1rem Consolas,monospace}
+.tickets{display:grid;gap:7px;align-content:start}.stubs{display:flex;flex-wrap:wrap;gap:5px}
+.patchboard{display:grid;gap:10px;border:1px solid var(--line);background:var(--plate);padding:15px;font-family:Consolas,monospace}
+.patchboard>p:first-child,.wire-selector{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wire-board{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.wire-board button{display:grid;grid-template-rows:auto 31px auto;gap:2px;justify-items:center;padding:4px 0;font-size:.75rem}
+.wire-board i{width:2px;height:100%;background:var(--line);transform:rotate(15deg)}
+.wire-board .routed{background:#4e5992}.wire-board .routed i{background:var(--hot);width:4px;box-shadow:0 0 6px #dce4fc}
+.chart{background:var(--plate);padding:15px;border-top:4px solid var(--hot)}
+.chart-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.stem{display:flex;overflow:auto;height:169px;background:linear-gradient(transparent 48%,var(--line) 49%,transparent 50%);margin:12px 0 5px}
+.stem button{position:relative;flex:1;min-width:12px;padding:0;background:transparent;border-radius:0;border:0;border-right:1px dotted var(--line)}
+.stem button small{position:absolute;bottom:2px;left:0;font-size:.65rem}
+.stem button i{display:block;position:absolute;bottom:51%;height:var(--amplitude);min-height:1px;width:65%;left:17%;background:var(--hot)}
+.stem button i.neg{bottom:auto;top:49%;background:#5d689a}
+.chart-tools{display:grid;grid-template-columns:1.2fr 1fr .4fr;gap:10px}
+@media(max-width:800px){#nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+ main{width:calc(100% - 24px)}
+ #nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro,.title,.decoder,.receipt,.cash{grid-template-columns:1fr;gap:10px}
+ .scope{padding:7px;border-width:4px}
+ .scope-measure{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-measure .slider{grid-column:1/-1}
+ .frame-labels button{font-size:.56rem}
+ .wire-board{gap:1px}.wire-board button{font-size:.64rem}
+ .rotator{gap:8px}.chart-tools{grid-template-columns:1fr 1fr}.chart-tools .reading{display:none}
+}
+</style></head><body><main>
+<section id="home"><div class="banner"><b>Thinh-2149 · Đợt 10</b><span>13/12/2026</span></div>
+<header class="intro"><h1 tabindex="-1">UART, SPI &amp; RTL</h1><p>Chọn mạch để xem tín hiệu đã mô phỏng. Mỗi màn hình có cách thao tác riêng.</p></header>
+<div id="nav"></div></section>
+<article id="detail" hidden><nav class="top"><button type="button" id="back" data-lab="-1">← Tất cả demo</button><b id="type"></b></nav>
+<header class="title"><h1 tabindex="-1" id="h1"></h1><p id="desc"></p></header>
+<div id="stage"></div><div id="evidence"></div>
+<footer><span>13/12/2026 · Trace Icarus Verilog</span><a id="download" download="rtl.sv">RTL ↗</a><a id="upstream" hidden>Nguồn RTL gốc ↗</a><a href="https://github.com/Thinh-2149/digital-design-labs/tree/main/labs/fractional-delay-linear-interpolator">Source và testbench ↗</a></footer>
+</article></main><script type="application/json" id="items">[{"design":5,"slug":"fractional-delay-linear-interpolator","title":"Fractional-delay interpolator","group":"DSP","desc":"Nội suy hai mẫu theo pha Q0.8, giữ riêng phần nguyên và phần dư.","labels":["Mẫu A","Mẫu B","Pha","Phần nguyên","Phần dư","Inexact"],"total":304,"files":{"rtl.sv":"module lab(input wire clk,reset,input wire [7:0] x,y,z,output wire [7:0] a,b,c);\nwire [8:0] w0=9'd256-{1'b0,z};\nwire [16:0] product0=x*w0;\nwire [15:0] product1=y*z;\nwire [16:0] total=product0+product1;\nassign a=total[15:8];\nassign b=total[7:0];\nassign c={7'b0,total[7:0]!=0};\nendmodule\n"},"cases":[{"name":"Dốc lên","rows":[[15,230,0,15,0,0],[15,230,17,29,71,1],[15,230,34,43,142,1],[15,230,51,57,213,1],[15,230,68,72,28,1],[15,230,85,86,99,1],[15,230,102,100,170,1],[15,230,119,114,241,1],[15,230,136,129,56,1],[15,230,153,143,127,1],[15,230,170,157,198,1],[15,230,187,172,13,1],[15,230,204,186,84,1],[15,230,221,200,155,1],[15,230,238,214,226,1],[15,230,255,229,41,1]]},{"name":"Dốc xuống","rows":[[255,0,0,255,0,0],[255,0,17,238,17,1],[255,0,34,221,34,1],[255,0,51,204,51,1],[255,0,68,187,68,1],[255,0,85,170,85,1],[255,0,102,153,102,1],[255,0,119,136,119,1],[255,0,136,119,136,1],[255,0,153,102,153,1],[255,0,170,85,170,1],[255,0,187,68,187,1],[255,0,204,51,204,1],[255,0,221,34,221,1],[255,0,238,17,238,1],[255,0,255,0,255,1]]},{"name":"Mẫu bằng nhau","rows":[[0,0,128,0,0,0],[17,17,128,17,0,0],[34,34,128,34,0,0],[51,51,128,51,0,0],[68,68,128,68,0,0],[85,85,128,85,0,0],[102,102,128,102,0,0],[119,119,128,119,0,0],[136,136,128,136,0,0],[153,153,128,153,0,0],[170,170,128,170,0,0],[187,187,128,187,0,0],[204,204,128,204,0,0],[221,221,128,221,0,0],[238,238,128,238,0,0],[255,255,128,255,0,0]]},{"name":"Quét pha","rows":[[252,79,170,137,30,1],[203,98,79,170,153,1],[252,35,143,130,201,1],[149,200,113,171,131,1],[167,91,5,165,132,1],[212,170,231,174,26,1],[248,204,119,227,140,1],[219,239,141,230,4,1],[226,72,162,128,140,1],[47,132,245,128,89,1],[19,89,64,36,128,1],[81,82,157,81,157,1],[35,232,30,58,22,1],[153,249,209,231,96,1],[123,6,241,12,219,1],[130,100,225,103,162,1],[171,90,174,115,242,1],[140,71,147,100,97,1],[144,1,84,97,20,1],[59,184,33,75,29,1],[241,110,154,162,50,1],[35,153,133,96,78,1],[153,236,126,193,218,1],[151,181,24,153,208,1],[151,248,249,245,89,1],[203,94,107,157,113,1],[51,253,113,140,42,1],[24,22,189,22,134,1],[141,1,9,136,20,1],[101,138,53,108,169,1],[183,8,35,159,19,1],[152,205,49,162,37,1],[150,181,103,162,121,1],[140,63,238,68,106,1],[39,0,172,12,204,1],[254,248,6,253,220,1],[218,120,102,178,244,1],[254,172,127,213,82,1],[184,236,114,207,40,1],[84,7,204,22,164,1],[108,58,168,75,48,1],[195,250,34,202,78,1],[121,100,241,101,59,1],[100,44,87,80,248,1],[101,31,232,37,144,1],[78,215,19,88,43,1],[38,71,162,58,226,1],[223,29,242,39,156,1],[65,81,7,65,112,1],[171,28,75,129,27,1],[135,173,238,170,84,1],[169,230,112,195,176,1],[186,19,45,156,165,1],[165,14,203,45,67,1],[62,85,234,83,6,1],[10,180,235,166,14,1],[25,86,206,74,22,1],[82,31,48,72,112,1],[132,121,152,125,120,1],[210,48,163,106,218,1],[25,239,84,95,56,1],[218,244,233,241,170,1],[51,95,66,62,88,1],[208,16,37,180,64,1],[171,87,161,118,44,1],[190,94,102,151,192,1],[70,123,172,105,156,1],[206,237,183,228,41,1],[189,197,104,192,64,1],[107,184,72,128,168,1],[64,254,141,168,166,1],[169,206,177,194,149,1],[121,153,146,139,64,1],[161,66,165,99,197,1],[201,59,74,159,244,1],[224,6,188,63,232,1],[226,72,232,86,112,1],[57,221,175,169,28,1],[206,71,127,139,7,1],[149,145,254,145,8,1],[132,101,238,103,46,1],[131,175,45,138,188,1],[237,13,213,50,160,1],[61,214,134,141,22,1],[102,19,146,54,170,1],[134,238,19,141,184,1],[174,90,66,152,88,1],[181,120,23,175,133,1],[0,42,41,6,186,1],[22,64,219,57,238,1],[90,141,198,129,114,1],[176,229,79,192,91,1],[160,1,247,6,151,1],[205,118,117,165,61,1],[157,108,165,125,107,1],[73,222,48,100,240,1],[198,72,248,75,240,1],[185,42,8,180,136,1],[231,175,92,210,224,1],[190,17,8,184,152,1],[72,193,6,74,214,1],[192,133,70,175,222,1],[194,132,45,183,26,1],[221,23,105,139,202,1],[128,152,74,134,240,1],[84,102,26,85,212,1],[17,107,124,60,152,1],[148,57,253,58,17,1],[158,171,3,158,39,1],[199,210,107,203,153,1],[92,180,238,173,208,1],[245,93,217,116,40,1],[74,42,151,55,32,1],[255,195,186,211,104,1],[151,200,161,181,209,1],[81,86,37,81,185,1],[40,142,160,103,192,1],[99,105,144,102,96,1],[98,3,125,51,157,1],[154,48,103,111,90,1],[94,117,36,97,60,1],[75,68,34,74,18,1],[231,255,145,244,152,1],[84,70,120,77,112,1],[244,225,199,229,59,1],[74,215,71,113,27,1],[226,79,169,128,245,1],[199,60,68,162,20,1],[241,184,43,231,109,1],[64,165,103,104,163,1],[198,52,175,98,50,1],[208,64,207,91,144,1],[172,65,242,70,218,1],[52,112,54,64,168,1],[40,221,167,158,19,1],[13,195,138,111,28,1],[48,108,61,62,76,1],[159,112,102,140,70,1],[138,4,142,63,172,1],[149,110,62,139,142,1],[19,127,94,58,168,1],[164,191,115,176,33,1],[78,111,235,108,75,1],[216,157,211,167,95,1],[33,44,25,34,19,1],[192,216,91,200,136,1],[96,148,128,122,0,0],[126,94,224,98,0,0],[161,175,255,174,242,1],[227,246,114,235,118,1],[143,161,88,149,48,1],[192,249,144,224,16,1],[155,87,18,150,56,1],[21,247,6,26,76,1],[66,94,212,89,48,1],[81,60,127,70,149,1],[167,70,183,97,169,1],[139,191,212,182,16,1],[81,41,244,42,224,1],[236,37,71,180,207,1],[92,137,213,129,113,1],[216,69,162,122,250,1],[119,248,20,129,20,1],[127,64,146,91,18,1],[130,209,3,130,237,1],[238,178,63,223,60,1],[55,152,101,93,69,1],[98,207,113,146,29,1],[109,237,224,221,0,0],[108,20,230,28,240,1],[102,109,186,107,22,1],[12,63,173,46,119,1],[163,52,226,65,2,1],[53,21,87,42,32,1],[132,96,241,98,28,1],[147,145,245,145,22,1],[138,116,154,124,196,1],[207,9,237,23,178,1],[139,5,50,112,212,1],[201,2,35,173,203,1],[248,74,255,74,174,1],[12,101,196,80,36,1],[125,158,248,156,248,1],[121,225,60,145,96,1],[123,138,103,129,9,1],[106,154,201,143,176,1],[46,33,241,33,195,1],[229,154,153,184,45,1],[170,157,11,169,113,1],[174,36,4,171,216,1],[157,205,211,196,144,1],[17,188,212,158,156,1],[222,184,193,193,90,1],[239,231,233,231,184,1],[84,243,75,130,149,1],[215,154,67,199,9,1],[35,242,93,110,51,1],[84,11,37,73,115,1],[0,248,180,174,96,1],[6,105,48,24,144,1],[206,58,141,124,124,1],[251,108,83,204,163,1],[143,78,254,78,130,1],[80,112,241,110,32,1],[48,208,218,184,64,1],[238,242,247,241,220,1],[119,180,49,130,173,1],[72,16,35,64,88,1],[215,52,117,140,129,1],[21,105,108,56,112,1],[161,44,207,66,101,1],[125,1,131,61,140,1],[183,133,87,166,2,1],[133,155,152,146,16,1],[94,26,116,63,48,1],[18,199,5,21,137,1],[91,167,10,93,248,1],[122,131,191,128,183,1],[129,213,79,154,236,1],[110,202,230,192,168,1],[23,58,197,49,239,1],[193,93,24,183,160,1],[108,19,153,54,207,1],[222,206,87,216,144,1],[59,180,4,60,228,1],[213,217,66,214,8,1],[64,10,241,13,42,1],[147,74,158,101,242,1],[36,152,121,90,212,1],[93,229,193,195,136,1],[66,126,123,94,212,1],[19,50,54,25,138,1],[12,66,231,60,186,1],[32,192,118,105,192,1],[97,116,232,114,56,1],[160,201,157,185,37,1],[133,179,192,167,128,1],[41,217,121,124,48,1],[242,34,73,182,176,1],[3,242,229,216,203,1],[246,180,53,232,86,1],[188,239,117,211,79,1],[244,26,52,199,184,1],[204,255,2,204,102,1],[55,162,102,97,162,1],[250,84,46,220,44,1],[20,42,174,34,244,1],[221,212,188,214,100,1],[101,99,221,99,70,1],[9,205,131,109,76,1],[6,142,13,12,232,1],[226,9,184,70,8,1],[235,13,208,54,160,1],[149,27,28,135,168,1],[247,119,74,210,0,0],[121,60,9,118,219,1]]}]}]</script><script>const $=q=>document.querySelector(q);
+const labs=JSON.parse($('#items').textContent);
+const state={lab:labs.length===1?0:-1,c:0,k:0};
+let objectUrl;
+const lab=()=>labs[state.lab];
+const cases=()=>lab().cases;
+const rows=()=>cases()[state.c].rows;
+const sample=()=>rows()[state.k];
+const H=(v,n=2)=>v.toString(16).toUpperCase().padStart(n,'0');
+const signed=(v,bits=8)=>v>=2**(bits-1)?v-2**bits:v;
+const action=(a,i,label,cls='')=>`<button type="button" class="${cls}" data-${a}="${i}">${label}</button>`;
+const seek=(i,label,cls='')=>action('n',i,label,`${cls} ${state.k===i?'selected':''}`);
+const advance=label=>seek(state.k+1,label,'advance');
+const series=(title='Ca kiểm thử')=>`<label class="series">${title}<select data-select>${cases().map((c,i)=>`<option value="${i}" ${state.c===i?'selected':''}>${c.name}</option>`).join('')}</select></label>`;
+const slider=(title,start=0,end=rows().length-1)=>`<label class="slider">${title} <b>${state.k}</b><input type="range" data-scrub min="${start}" max="${end}" value="${state.k}"></label>`;
+const modeTabs=()=>`<div class="tabs">${cases().map((c,i)=>action('scenario',i,c.name,state.c===i?'selected':'')).join('')}</div>`;
+const block=(label,value)=>`<div class="reading"><small>${label}</small><strong>${value}</strong></div>`;
+const waveform=(data,idx)=>`<div class="wave-strip">${data.map(([v,i])=>seek(i,`<b>${v[idx]}</b>`,v[idx]?'high':'low')).join('')}</div>`;
+const chosen=(n)=>n.toString(2).padStart(8,'0');
+
+function uart(){
+ const r=sample(), span=r[1], b=r[5], minor=state.k%span;
+ return `<section class="scope"><nav><span>UART TX</span><strong>0x55</strong>${series('Thang clock')}</nav>
+ <div class="trace">${waveform(rows().map((v,i)=>[v,i]).filter(([v,i])=>!(i%span)),3)}</div>
+ <div class="frame-labels">${['START','D0','D1','D2','D3','D4','D5','D6','D7','STOP','IDLE'].map((x,i)=>seek(i*span,x,b===i?'active-bit':'')).join('')}</div>
+ <div class="scope-measure">${block('Bit level',r[3])}${block('Clock trong bit',minor+' / '+span)}${slider('Di con trỏ qua cạnh clock')}</div></section>`;
+}
+function baud(){
+ const r=sample(), frame=cases()[state.c].rows.findIndex(v=>v[4]||v[5]);
+ const v=rows()[frame], [byte,t]=v;
+ const rawSampleTimes=[4,12,20,28,36,44,52,60,68,76];
+ return `<section class="decoder"><aside><h2>Đồng hồ của đường gửi</h2>${cases().map((x,i)=>action('scenario',i,x.name,state.c===i?'selected':'')).join('')}</aside>
+ <div class="decode-card"><div class="outcome ${v[5]?'error':''}"><small>KẾT QUẢ Ở CLOCK ${frame}</small><b>${v[5]?'FRAME ERROR':'0x'+H(v[3])}</b><p>Gửi 0x${H(byte)} · TX ${t} clock/bit · RX 8 clock/bit</p></div>
+ <div class="probe-row">${rawSampleTimes.map((time,i)=>seek(time,`<small>${i===0?'START':i===9?'STOP':'D'+(i-1)}</small><strong>${rows()[time][2]}</strong>`)).join('')}</div>
+ <p>Probe clock ${state.k} · mức đường RX ${r[2]}</p>${seek(frame,'Đến cạnh RX báo kết quả','callout')}</div></section>`;
+}
+function fifo(){
+ const data=rows(), r=sample();
+ const full=data.findIndex(v=>v[3]===8), drop=data.findIndex(v=>v[4]), clear=data.findIndex((v,i)=>i>0 && data[i-1][4]&&!v[4]);
+ const key=[['Bắt đầu',0],['FIFO đầy',full],['Tràn đầu',drop],['W1C',clear],['Cuối trace',data.length-1]];
+ return `<section class="hub-board"><div class="hub-title"><div><small>SPI → FIFO → UART</small><h2>APB Status</h2></div><strong class="${r[4]?'alert':''}">${r[4]?'OVERFLOW':'OK'}</strong></div>
+ <div class="rack">${Array.from({length:8},(_,i)=>`<div class="${i<r[3]?'filled':''}"><span>${i+1}</span><b>${i<r[3]?'●':'○'}</b></div>`).join('')}</div>
+ <div class="hub-counts">${block('Đã xếp',r[1])}${block('Đã nhận',r[2])}${block('Bị loại',r[5])}</div>
+ <div class="timeline-tools">${series('Kịch bản tải')}<div class="tabs">${key.filter(([,i])=>i>=0).map(([t,i])=>seek(i,t)).join('')}</div></div>${slider('Clock mô phỏng')}</section>`;
+}
+function checksum(){
+ const r=sample(), left=256*r[0]+r[1], right=257*r[2], sum=left+right;
+ return `<section class="receipt"><div class="calc"><p><span>WORD A</span><b>${H(left,4)}</b></p><p><span>+ WORD B</span><b>${H(right,4)}</b></p><p><span>TỔNG RỘNG</span><b>${H(sum,5)}</b></p><p><span>CARRY QUAY VỀ</span><b>${r[5]}</b></p><p class="total"><span>CHECKSUM</span><b>${H(256*r[3]+r[4],4)}</b></p></div>
+ <div class="receipt-side">${series('Tập toán hạng')}${advance('Tính phép kế →')}${slider('Duyệt phép tính')}</div></section>`;
+}
+function butterfly(){
+ const [x,y,,a,b,m]=sample(), v=[signed(x),signed(y),signed(a+256*(m&1),9),signed(b+256*(m>>1),9)];
+ return `<section class="butter"><div class="butterfly"><div>${block('X',v[0])}${block('Y',v[1])}</div>
+ <div class="cross"><span>+</span><span>−</span></div><div>${block('X + Y',v[2])}${block('X − Y',v[3])}</div></div>
+ <div class="butter-controls">${modeTabs()}${advance('Đổi cặp X/Y')}${slider('Cặp signed')}</div></section>`;
+}
+function interpolate(){
+ const [x,y,z,a,b]=sample();
+ const px=z/255*100, scaled=a+b/256;
+ return `<section class="mix"><div class="mix-chart" style="--px:${px}%;--value:${scaled/255*100}%">
+ <i class="endpoint a" style="--val:${x/255*100}%"></i><i class="endpoint b" style="--val:${y/255*100}%"></i><i class="position"></i><span>PHA 0</span><span>PHA 255</span></div>
+ <div class="mix-note">${block('A',x)}${block('Q0.8',z+'/256')}${block('B',y)}${block('Kết quả',a+' + '+b+'/256')}</div>${slider('Kéo qua các điểm pha đã mô phỏng')}${modeTabs()}</section>`;
+}
+function dac(){
+ const [x,y,,a,b,c]=sample();
+ return `<section class="rotator"><div class="array"><nav>${Array.from({length:8},(_,i)=>`<span class="${a>>i&1?'used':''} ${(b>>3)===i?'first':''}" style="--x:${50+37*Math.sin(i*Math.PI/4)}%;--y:${50-37*Math.cos(i*Math.PI/4)}%"><strong>${i}</strong></span>`).join('')}</nav><div class="array-center"><strong>${c} / 8</strong><small>UNIT ON</small></div></div>
+ <div class="dac-console"><h2>Chuyển lượt các phần tử</h2><p>Con trỏ ${b>>3} → ${b&7} · mã ${x} · ${y&1?'enable':'hold'}</p>${advance('Cạnh cập nhật ↑')}${series('Chuỗi mã DAC')}${slider('Lịch sử thanh ghi')}</div></section>`;
+}
+function bcd(){
+ const [a,b,ci,o,co,invalid]=sample();
+ return `<section class="cash"><div class="paper"><p><span>A</span><strong>${H(a)}</strong></p><p><span>+ B</span><strong>${H(b)}</strong></p><p><span>+ Carry-in</span><strong>${ci}</strong></p><p class="sum"><span>${invalid?'DIGIT SAI':'TỔNG BCD'}</span><strong>${invalid?'×':co+H(o)}</strong></p></div>
+ <div class="tickets"><h2>Bấm một phép cộng</h2><div class="stubs">${rows().slice(0,7).map((v,i)=>seek(i,H(v[0])+' + '+H(v[1]))).join('')}</div>${series('Sổ phép cộng')}${rows().length>7?slider('Dòng'):''}</div></section>`;
+}
+function reverse(i){return parseInt(i.toString(2).padStart(4,'0').split('').reverse().join(''),2);}
+function reorder(){
+ const [x,y,,a,b]=sample(), bits=256*x+y, out=256*a+b, index=Math.max(0,Math.floor(Math.log2(bits||1))), dest=reverse(index);
+ return `<section class="patchboard"><p><strong>Đầu vào 0x${H(bits,4)}</strong> <strong>Đầu ra 0x${H(out,4)}</strong></p>
+ <div class="wire-board">${Array.from({length:16},(_,i)=>{const loc=15-i,k=rows().findIndex(v=>(256*v[0]+v[1])===2**loc);return seek(k<0?state.k:k,`<span>${loc}</span><i></i><span>${reverse(loc)}</span>`,bits>>loc&1?'routed':'');}).join('')}</div>
+ <p>Bit cao nhất: ${index} → ${dest}</p><div class="wire-selector">${series('Loại word')}${rows().length>16?slider('Chọn word'):''}</div></section>`;
+}
+function dc(){
+ const [x,y,,a,b]=sample(), out=signed(256*b+a,16), chart=rows().slice(0,32);
+ return `<section class="chart"><div class="chart-head"><h2>Đáp ứng bước · Q2</h2><span>Đầu vào ${signed(x)} · đầu ra ${out}</span></div>
+ <div class="stem">${chart.map((v,i)=>{const val=signed(256*v[4]+v[3],16);return seek(i,`<i class="${val<0?'neg':''}" style="--amplitude:${Math.min(46,Math.abs(val)*.20)}%"></i><small>${i}</small>`);}).join('')}</div>
+ <div class="chart-tools">${series('Dạng kích')}${slider('Vị trí trong trace')}${block('Clock strobe',y&1?'EN':'HOLD')}</div><p>Dịch phải làm tròn số nguyên, nên có thể còn một mức dư nhỏ sau khi tín hiệu ổn định.</p></section>`;
+}
+const screens=[uart,baud,fifo,checksum,butterfly,interpolate,dac,bcd,reorder,dc];
+const labels=['Máy đo bit','Bàn dò baud','Bảng điều độ FIFO','Phiếu checksum','Bàn butterfly','Thước pha Q0.8','Vòng phần tử DAC','Sổ cộng BCD','Bảng nối bit','Đồ thị khử DC'];
+function render(restore){
+ const inMenu=state.lab<0;
+ $('#home').hidden=!inMenu;
+ $('#detail').hidden=inMenu;
+ document.body.dataset.lab=inMenu?'menu':lab().design;
+ if(inMenu){document.title='RTL & Peripheral · 13/12/2026';return;}
+ const d=lab();
+ document.title=d.title+' · Đợt 10';
+ $('#h1').textContent=d.title;
+ $('#type').textContent=d.group;
+ $('#desc').textContent=d.desc;
+ $('#stage').innerHTML=screens[d.design]();
+ $('#evidence').innerHTML=`<details><summary>${d.total.toLocaleString('vi-VN')} vector đã kiểm thử</summary><dl>${sample().map((v,i)=>d.labels[i]==='—'?'':`<dt>${d.labels[i]}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
+ if(objectUrl)URL.revokeObjectURL(objectUrl);
+ const file=Object.keys(d.files)[0];
+ objectUrl=URL.createObjectURL(new Blob([d.files[file]],{type:'text/plain'}));
+ $('#download').href=objectUrl;
+ $('#download').download=d.slug+'-'+file;
+ $('#upstream').hidden=!d.upstream;
+ if(d.upstream)$('#upstream').href=d.upstream;
+ if(restore)$(restore)?.focus({preventScroll:true});
+}
+$('#nav').innerHTML=labs.map((d,i)=>action('lab',i,`<span>${labels[d.design]}</span><strong>${d.title}</strong>`,'door t'+d.design)).join('');
+if(labs.length===1)$('#back').hidden=true;
+$('#stage').addEventListener('change',e=>{
+ if(e.target.matches('[data-select]')){state.c=Number(e.target.value);state.k=0;render('[data-select]');}
+ if(e.target.matches('[data-scrub]')){state.k=Number(e.target.value);render('[data-scrub]');}
+});
+document.body.addEventListener('click',e=>{
+ const el=e.target.closest('button');
+ if(!el)return;
+ const d=el.dataset;
+ if(d.lab!==undefined){state.lab=Number(d.lab);state.c=0;state.k=0;render();window.scrollTo(0,0);$(state.lab<0?'#home h1':'#h1').focus({preventScroll:true});}
+ else if(d.scenario!==undefined){state.c=Number(d.scenario);state.k=0;render(`[data-scenario="${state.c}"]`);}
+ else if(d.n!==undefined){
+   state.k=Number(d.n)%rows().length;
+   render(el.classList.contains('advance')?'.advance':`[data-n="${state.k}"]`);
+ }
+});
+render();
+</script></body></html>

@@ -200,3 +200,7 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 - [two-port-packet-switch](https://github.com/Thinh-2149/two-port-packet-switch) at [`caf3339d2d96d13d301b16e116f547c21ae8acc7`](https://github.com/Thinh-2149/two-port-packet-switch/tree/caf3339d2d96d13d301b16e116f547c21ae8acc7).
 - [multiplier-operand-isolation](https://github.com/Thinh-2149/multiplier-operand-isolation) at [`da08164026f92286ec2899ad063274dd3658360c`](https://github.com/Thinh-2149/multiplier-operand-isolation/tree/da08164026f92286ec2899ad063274dd3658360c).
 - [pipelined-mac-timing](https://github.com/Thinh-2149/pipelined-mac-timing) at [`9d536da618c1e420c7b0333a4bbd7ad1e42d18b2`](https://github.com/Thinh-2149/pipelined-mac-timing/tree/9d536da618c1e420c7b0333a4bbd7ad1e42d18b2).
+
+## Day 10 · Peripherals and RTL
+
+[Ten interactive demos](https://thinh-2149.github.io/digital-design-labs/experiments/day-10/)
