@@ -69,11 +69,11 @@ for lab in labs/*/; do
         cp index.html vectors.json dist/
         cp trace.vcd vectors.json "$out/"
         ;;
-      sram-self-test|scan-chain-registers|windowed-watchdog|matrix-keypad-scanner|quadrature-decoder|integer-square-root|run-length-encoder|dds-wave-generator|interrupt-controller|byte-copy-dma)
+      sram-self-test|scan-chain-registers|windowed-watchdog|matrix-keypad-scanner|quadrature-decoder|integer-square-root|run-length-encoder|dds-wave-generator|interrupt-controller|byte-copy-dma|content-addressable-memory|signed-booth-multiplier|streaming-histogram|manchester-codec|two-port-packet-switch)
         bash verify.sh
         cp build/*.log build/*.vcd build/samples.csv "$out/"
         ;;
-      clock-domain-mailbox|march-memory-test|scan-fault-coverage|logic-bist-signature|ecc-memory-scrubber)
+      clock-domain-mailbox|march-memory-test|scan-fault-coverage|logic-bist-signature|ecc-memory-scrubber|multiplier-operand-isolation|pipelined-mac-timing)
         mkdir -p dist
         iverilog -g2012 -s experiment -o simulation reference.sv
         vvp simulation | tee "$out/simulation.log"

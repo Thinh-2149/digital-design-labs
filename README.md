@@ -190,3 +190,13 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 ## Day 9 · ALU and RTL
 
 [Explore all ten labs](https://thinh-2149.github.io/digital-design-labs/experiments/day-09/)
+
+## Day 10 · Legacy RTL
+
+- [content-addressable-memory](https://github.com/Thinh-2149/content-addressable-memory) at [`2b63c024280db5faa4ee28b6f6e65ab749d50bd7`](https://github.com/Thinh-2149/content-addressable-memory/tree/2b63c024280db5faa4ee28b6f6e65ab749d50bd7).
+- [signed-booth-multiplier](https://github.com/Thinh-2149/signed-booth-multiplier) at [`c34ed3a0592af0cd7d4e9791526b17918bc6847a`](https://github.com/Thinh-2149/signed-booth-multiplier/tree/c34ed3a0592af0cd7d4e9791526b17918bc6847a).
+- [streaming-histogram](https://github.com/Thinh-2149/streaming-histogram) at [`8945d4a61dc2d91f19c67e64fac780b0f861f95f`](https://github.com/Thinh-2149/streaming-histogram/tree/8945d4a61dc2d91f19c67e64fac780b0f861f95f).
+- [manchester-codec](https://github.com/Thinh-2149/manchester-codec) at [`4caf7409c6d9dbc7616171f938ab9333e992409b`](https://github.com/Thinh-2149/manchester-codec/tree/4caf7409c6d9dbc7616171f938ab9333e992409b).
+- [two-port-packet-switch](https://github.com/Thinh-2149/two-port-packet-switch) at [`caf3339d2d96d13d301b16e116f547c21ae8acc7`](https://github.com/Thinh-2149/two-port-packet-switch/tree/caf3339d2d96d13d301b16e116f547c21ae8acc7).
+- [multiplier-operand-isolation](https://github.com/Thinh-2149/multiplier-operand-isolation) at [`da08164026f92286ec2899ad063274dd3658360c`](https://github.com/Thinh-2149/multiplier-operand-isolation/tree/da08164026f92286ec2899ad063274dd3658360c).
+- [pipelined-mac-timing](https://github.com/Thinh-2149/pipelined-mac-timing) at [`9d536da618c1e420c7b0333a4bbd7ad1e42d18b2`](https://github.com/Thinh-2149/pipelined-mac-timing/tree/9d536da618c1e420c7b0333a4bbd7ad1e42d18b2).
