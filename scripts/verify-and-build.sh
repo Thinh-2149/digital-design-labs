@@ -13,13 +13,14 @@ for lab in labs/*/; do
   mkdir -p "$out" "_site/labs/$slug"
   (
     cd "$lab"
-    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv || -f day08-vectors.csv || -f day09-vectors.csv ]]; then
+    if [[ -f day04-vectors.csv || -f day05-vectors.csv || -f day06-vectors.csv || -f day07-vectors.csv || -f day08-vectors.csv || -f day09-vectors.csv || -f day10-vectors.csv ]]; then
       expected=day04-vectors.csv
       if [[ -f day05-vectors.csv ]]; then expected=day05-vectors.csv; fi
       if [[ -f day06-vectors.csv ]]; then expected=day06-vectors.csv; fi
       if [[ -f day07-vectors.csv ]]; then expected=day07-vectors.csv; fi
       if [[ -f day08-vectors.csv ]]; then expected=day08-vectors.csv; fi
       if [[ -f day09-vectors.csv ]]; then expected=day09-vectors.csv; fi
+      if [[ -f day10-vectors.csv ]]; then expected=day10-vectors.csv; fi
       mkdir -p dist
       sources=(rtl.sv)
       if [[ -f baseline.sv ]]; then sources=(baseline.sv "${sources[@]}"); fi
@@ -31,7 +32,9 @@ for lab in labs/*/; do
         sed -n 's/^ROW //p' "$out/simulation.log"
       } > "$out/vectors.csv"
       diff -u "$expected" "$out/vectors.csv"
-      yosys -p "read_verilog -sv ${sources[*]}; synth -top lab; check -assert; stat" | tee "$out/synthesis.log"
+      top=lab
+      if [[ "$slug" == uart-55-bit-clock || "$slug" == uart-baud-frame-matrix ]]; then top=circuit; fi
+      yosys -p "read_verilog -sv ${sources[*]}; synth -top $top; check -assert; stat" | tee "$out/synthesis.log"
       test -s trace.vcd
       cp trace.vcd "$out/"
       cp site/index.html dist/index.html
@@ -69,11 +72,11 @@ for lab in labs/*/; do
         cp index.html vectors.json dist/
         cp trace.vcd vectors.json "$out/"
         ;;
-      sram-self-test|scan-chain-registers|windowed-watchdog|matrix-keypad-scanner|quadrature-decoder|integer-square-root|run-length-encoder|dds-wave-generator|interrupt-controller|byte-copy-dma)
+      sram-self-test|scan-chain-registers|windowed-watchdog|matrix-keypad-scanner|quadrature-decoder|integer-square-root|run-length-encoder|dds-wave-generator|interrupt-controller|byte-copy-dma|content-addressable-memory|signed-booth-multiplier|streaming-histogram|manchester-codec|two-port-packet-switch)
         bash verify.sh
         cp build/*.log build/*.vcd build/samples.csv "$out/"
         ;;
-      clock-domain-mailbox|march-memory-test|scan-fault-coverage|logic-bist-signature|ecc-memory-scrubber)
+      clock-domain-mailbox|march-memory-test|scan-fault-coverage|logic-bist-signature|ecc-memory-scrubber|multiplier-operand-isolation|pipelined-mac-timing)
         mkdir -p dist
         iverilog -g2012 -s experiment -o simulation reference.sv
         vvp simulation | tee "$out/simulation.log"
@@ -124,3 +127,5 @@ mkdir -p _site/experiments/day-08
 cp site/experiments/day-08/index.html _site/experiments/day-08/index.html
 mkdir -p _site/experiments/day-09
 cp site/experiments/day-09/index.html _site/experiments/day-09/index.html
+mkdir -p _site/experiments/day-10
+cp site/experiments/day-10/index.html _site/experiments/day-10/index.html
