@@ -129,3 +129,8 @@ mkdir -p _site/experiments/day-09
 cp site/experiments/day-09/index.html _site/experiments/day-09/index.html
 mkdir -p _site/experiments/day-10
 cp site/experiments/day-10/index.html _site/experiments/day-10/index.html
+
+# Rerun the approved Day 14 regressions and deploy their replay gallery.
+python3 verification/day-14/verify-all.py | tee build/verification/day-14.log
+mkdir -p _site/experiments/day-14
+cp -a site/experiments/day-14/. _site/experiments/day-14/

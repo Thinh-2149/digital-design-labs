@@ -204,3 +204,7 @@ Each lab runs separately under Icarus Verilog and Yosys. The demos are interacti
 ## Day 10 · Peripherals and RTL
 
 [Ten interactive demos](https://thinh-2149.github.io/digital-design-labs/experiments/day-10/)
+
+## Day 14 · Verification
+
+[Explore ten interactive RTL regressions](https://thinh-2149.github.io/digital-design-labs/experiments/day-14/) · [Run the testbenches](verification/day-14/)
