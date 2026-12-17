@@ -1,0 +1,50 @@
+390px spi-period-clamp | trace progresses, pauses and labels events PASS
+390px spi-period-clamp | case, trace control and pairing PASS
+390px spi-apb-decode | trace progresses, pauses and labels events PASS
+390px spi-apb-decode | case, trace control and pairing PASS
+390px spi-mode0-edges | trace progresses, pauses and labels events PASS
+390px spi-mode0-edges | case, trace control and pairing PASS
+390px spi-reset-restart | trace progresses, pauses and labels events PASS
+390px spi-reset-restart | case, trace control and pairing PASS
+390px uart-short-start | trace progresses, pauses and labels events PASS
+390px uart-short-start | case, trace control and pairing PASS
+390px uart-adjacent-frames | trace progresses, pauses and labels events PASS
+390px uart-adjacent-frames | case, trace control and pairing PASS
+390px fifo-full-exchange | trace progresses, pauses and labels events PASS
+390px fifo-full-exchange | case, trace control and pairing PASS
+390px fifo-cdc-visibility | trace progresses, pauses and labels events PASS
+390px fifo-cdc-visibility | case, trace control and pairing PASS
+390px analyzer-latched-trigger | trace progresses, pauses and labels events PASS
+390px analyzer-latched-trigger | case, trace control and pairing PASS
+390px analyzer-ring-window | trace progresses, pauses and labels events PASS
+390px analyzer-ring-window | case, trace control and pairing PASS
+1366px spi-period-clamp | trace progresses, pauses and labels events PASS
+1366px spi-period-clamp | case, trace control and pairing PASS
+1366px spi-apb-decode | trace progresses, pauses and labels events PASS
+1366px spi-apb-decode | case, trace control and pairing PASS
+1366px spi-mode0-edges | trace progresses, pauses and labels events PASS
+1366px spi-mode0-edges | case, trace control and pairing PASS
+1366px spi-reset-restart | trace progresses, pauses and labels events PASS
+1366px spi-reset-restart | case, trace control and pairing PASS
+1366px uart-short-start | trace progresses, pauses and labels events PASS
+1366px uart-short-start | case, trace control and pairing PASS
+1366px uart-adjacent-frames | trace progresses, pauses and labels events PASS
+1366px uart-adjacent-frames | case, trace control and pairing PASS
+1366px fifo-full-exchange | trace progresses, pauses and labels events PASS
+1366px fifo-full-exchange | case, trace control and pairing PASS
+1366px fifo-cdc-visibility | trace progresses, pauses and labels events PASS
+1366px fifo-cdc-visibility | case, trace control and pairing PASS
+1366px analyzer-latched-trigger | trace progresses, pauses and labels events PASS
+1366px analyzer-latched-trigger | case, trace control and pairing PASS
+1366px analyzer-ring-window | trace progresses, pauses and labels events PASS
+1366px analyzer-ring-window | case, trace control and pairing PASS
+spi-period-clamp | standalone, testbench download and RTL provenance PASS
+spi-apb-decode | standalone, testbench download and RTL provenance PASS
+spi-mode0-edges | standalone, testbench download and RTL provenance PASS
+spi-reset-restart | standalone, testbench download and RTL provenance PASS
+uart-short-start | standalone, testbench download and RTL provenance PASS
+uart-adjacent-frames | standalone, testbench download and RTL provenance PASS
+fifo-full-exchange | standalone, testbench download and RTL provenance PASS
+fifo-cdc-visibility | standalone, testbench download and RTL provenance PASS
+analyzer-latched-trigger | standalone, testbench download and RTL provenance PASS
+analyzer-ring-window | standalone, testbench download and RTL provenance PASS
